@@ -1,12 +1,10 @@
-import { evaluateEntryPriceAndVolumeRules } from './entryRuleDecision';
+import { evaluateEntryVolumeRules } from './entryRuleDecision';
 import * as Rules from '../algorithms/rules';
 import * as RiskManager from '../algorithms/riskManager';
-import * as Vwap from '../algorithms/vwap';
 import * as Firestore from '../firestore';
 import * as Helper from '../utils/helper';
 import * as Models from '../models/models';
 import * as TradingPlansModels from '../models/tradingPlans/tradingPlansModels';
-import * as TradingPlans from '../models/tradingPlans/tradingPlans';
 import * as Watchlist from '../algorithms/watchlist';
 declare let window: Models.MyWindow;
 
@@ -36,7 +34,7 @@ export const checkBasicGlobalEntryRules = (symbol: string, isLong: boolean,
         Firestore.logError(`checkRule: Daily max loss exceeded`, logTags);
         return 0;
     }
-    let { secondsSinceMarketOpen } = getCommonInfo(symbol, isLong);
+    let secondsSinceMarketOpen = Helper.getSecondsSinceMarketOpen(Helper.getCurrentMarketTime());
     let liquidityScale = Models.getLiquidityScale(symbol);
     if (liquidityScale == 0) {
         Firestore.logError(`blocked because less than $20M traded after open, be carefull`, logTags);
@@ -55,14 +53,10 @@ export const checkBasicGlobalEntryRules = (symbol: string, isLong: boolean,
     if (Models.hasEntryOrdersInSameDirection(symbol, isLong)) {
         Firestore.logInfo(`had entries in the same direction, old entries will be cancelled`, logTags);
     }
-    let openPrice = Models.getOpenPrice(symbol);
 
     let initialSize = liquidityScale * RiskManager.getRiskMultiplerForNextEntry(symbol, isLong, entryPrice, basePlan, logTags);
-    const topPlan = TradingPlans.getTradingPlans(symbol);
-    const decision = evaluateEntryPriceAndVolumeRules({
-        isLong, entryPrice, initialSize, openPrice, secondsSinceMarketOpen,
-        vwap: Models.getCurrentVwap(symbol), atr: topPlan.atr.average,
-        watchAreas: topPlan.analysis.watchAreas,
+    const decision = evaluateEntryVolumeRules({
+        initialSize,
         volumes: Models.getVolumesSinceOpen(symbol).map(volume => volume.value),
     });
     decision.messages.forEach(message => Firestore.logError(message, logTags));
@@ -137,17 +131,4 @@ const checkParitalEntryForExistingPosition = (symbol: string, isLong: boolean,
     }
 
     return true;
-}
-
-
-const getCommonInfo = (symbol: string, isLong: boolean) => {
-    let plan = TradingPlans.getTradingPlans(symbol);
-    return {
-        tradingPlans: plan,
-        atr: plan.atr,
-        averageRange: plan.atr.average,
-        currentVwap: Models.getCurrentVwap(symbol),
-        premarketVwapTrend: Vwap.getStrongPremarketVwapTrend(symbol),
-        secondsSinceMarketOpen: Helper.getSecondsSinceMarketOpen(Helper.getCurrentMarketTime()),
-    }
 }

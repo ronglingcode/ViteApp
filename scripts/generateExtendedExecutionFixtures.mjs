@@ -37,7 +37,7 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
         submitEntryResult: { tradeBookID: direction(isLong).tradebookID },
         plan: { planConfigs: { sizingCount: direction(isLong).partialsCount } } });
     const plan = { symbol: 'AAPL', long: { enabled: true, entryAreas: context.longEntryAreas ?? [{ low: 0, high: 999999 }] }, short: { enabled: true, entryAreas: context.shortEntryAreas ?? [{ low: 0, high: 999999 }] }, atr: { average: context.atr },
-        analysis: { watchAreas: context.watchAreas } };
+        analysis: {} };
     const model = {
         OrderType: { MARKET: 'MARKET', STOP: 'STOP', LIMIT: 'LIMIT' },
         getPositionNetQuantity: () => state.netQuantity,

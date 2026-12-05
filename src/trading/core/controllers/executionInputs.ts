@@ -47,7 +47,6 @@ export function createExecutionInputs(symbol: string, plan: TradingPlans, market
             realizedPnl: ledger.realizedPnL, dailyMaxLoss: policy.dailyMaxLoss, riskDollars: policy.riskDollars,
             liquidityScale: market.liquidityScale, secondsSinceMarketOpen: marketTime(now).minutesSinceMarketOpen * 60,
             openPrice: market.openPrice, vwap: market.vwap, atr: plan.atr.average,
-            watchAreas: plan.analysis.watchAreas ?? [],
             volumes: market.candles.filter(candle => !marketTime(candle.datetime).isPremarket).map(candle => candle.volume),
             highOfDay: market.highOfDay, lowOfDay: market.lowOfDay,
             customEntryPrice: manual.customEntryPrice ?? 0, customStopLong: manual.customStopLong ?? 0, customStopShort: manual.customStopShort ?? 0,

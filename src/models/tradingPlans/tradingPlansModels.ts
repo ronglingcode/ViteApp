@@ -14,7 +14,6 @@ export const isRetestWaitMode = (value: unknown): value is RetestWaitMode =>
 
 export interface Analysis {
     gap: Gap,
-    watchAreas: number[],
     waitForBidRetest: RetestWaitMode,
     waitForOfferRetest: RetestWaitMode,
 }

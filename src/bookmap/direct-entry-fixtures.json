@@ -67,7 +67,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -661,7 +660,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -1255,7 +1253,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -1447,7 +1444,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -1729,7 +1725,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -2011,7 +2006,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -2248,7 +2242,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -2485,7 +2478,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -2857,7 +2849,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -3229,7 +3220,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -3826,7 +3816,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           80000,
@@ -4108,7 +4097,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -4704,7 +4692,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -5298,7 +5285,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -5897,7 +5883,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -6496,7 +6481,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -7096,7 +7080,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -7690,7 +7673,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -8284,7 +8266,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -8878,7 +8859,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -9472,7 +9452,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -10068,7 +10047,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -10662,7 +10640,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -11259,7 +11236,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -11586,7 +11562,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           80000,
@@ -11891,7 +11866,7 @@
     }
   },
   {
-    "name": "opposing vwap halves risk only with watch areas",
+    "name": "VWAP proximity keeps full risk",
     "state": {
       "symbol": "AAPL",
       "revision": 1,
@@ -11958,9 +11933,6 @@
         "openPrice": 10,
         "vwap": 10.1,
         "atr": 1,
-        "watchAreas": [
-          20
-        ],
         "volumes": [
           500000,
           300000,
@@ -11995,9 +11967,6 @@
     },
     "key": "",
     "error": false,
-    "multiplier": 0.5,
-    "count": 5,
-    "shares": 980,
     "requests": [
       {
         "method": "POST",
@@ -12013,13 +11982,218 @@
                 "symbol": "AAPL"
               },
               "instruction": "BUY",
-              "quantity": 980
+              "quantity": 1960
             }
           ],
           "orderType": "STOP",
           "orderStrategyType": "TRIGGER",
           "stopPrice": 10.01,
           "childOrderStrategies": [
+            {
+              "orderStrategyType": "OCO",
+              "childOrderStrategies": [
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "STOP",
+                  "orderStrategyType": "SINGLE",
+                  "stopPrice": 9.49
+                },
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "LIMIT",
+                  "orderStrategyType": "SINGLE",
+                  "price": 11.54
+                }
+              ]
+            },
+            {
+              "orderStrategyType": "OCO",
+              "childOrderStrategies": [
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "STOP",
+                  "orderStrategyType": "SINGLE",
+                  "stopPrice": 9.49
+                },
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "LIMIT",
+                  "orderStrategyType": "SINGLE",
+                  "price": 11.54
+                }
+              ]
+            },
+            {
+              "orderStrategyType": "OCO",
+              "childOrderStrategies": [
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "STOP",
+                  "orderStrategyType": "SINGLE",
+                  "stopPrice": 9.49
+                },
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "LIMIT",
+                  "orderStrategyType": "SINGLE",
+                  "price": 11.54
+                }
+              ]
+            },
+            {
+              "orderStrategyType": "OCO",
+              "childOrderStrategies": [
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "STOP",
+                  "orderStrategyType": "SINGLE",
+                  "stopPrice": 9.49
+                },
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "LIMIT",
+                  "orderStrategyType": "SINGLE",
+                  "price": 11.54
+                }
+              ]
+            },
+            {
+              "orderStrategyType": "OCO",
+              "childOrderStrategies": [
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "STOP",
+                  "orderStrategyType": "SINGLE",
+                  "stopPrice": 9.49
+                },
+                {
+                  "session": "NORMAL",
+                  "duration": "DAY",
+                  "orderLegCollection": [
+                    {
+                      "orderLegType": "EQUITY",
+                      "instrument": {
+                        "assetType": "EQUITY",
+                        "symbol": "AAPL"
+                      },
+                      "instruction": "SELL",
+                      "quantity": 196
+                    }
+                  ],
+                  "orderType": "LIMIT",
+                  "orderStrategyType": "SINGLE",
+                  "price": 11.54
+                }
+              ]
+            },
             {
               "orderStrategyType": "OCO",
               "childOrderStrategies": [
@@ -12234,10 +12408,30 @@
       "useMarketOrder": false,
       "entryPrice": 10,
       "stopOutPrice": 9.5,
-      "multiplier": 0.5,
+      "multiplier": 1,
       "submitEntryResult": {
-        "totalQuantity": 980,
+        "totalQuantity": 1960,
         "profitTargets": [
+          {
+            "target": 11.54,
+            "quantity": 196
+          },
+          {
+            "target": 11.54,
+            "quantity": 196
+          },
+          {
+            "target": 11.54,
+            "quantity": 196
+          },
+          {
+            "target": 11.54,
+            "quantity": 196
+          },
+          {
+            "target": 11.54,
+            "quantity": 196
+          },
           {
             "target": 11.54,
             "quantity": 196
@@ -12332,7 +12526,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -12927,7 +13120,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -13523,7 +13715,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -14119,7 +14310,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -14715,7 +14905,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -15310,7 +15499,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -15935,7 +16123,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -16530,7 +16717,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -17132,7 +17318,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -17236,7 +17421,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -17340,7 +17524,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -17444,113 +17627,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
-        "volumes": [
-          500000,
-          300000,
-          250000
-        ],
-        "highOfDay": 10,
-        "lowOfDay": 9.5,
-        "customEntryPrice": 0,
-        "customStopLong": 9.5,
-        "customStopShort": 10.5,
-        "fixedQuantity": 0,
-        "availableBuyingPower": 1000000,
-        "longEntryAreas": [
-          {
-            "low": 0,
-            "high": 999999
-          }
-        ],
-        "shortEntryAreas": [
-          {
-            "low": 0,
-            "high": 999999
-          }
-        ]
-      }
-    },
-    "action": {
-      "tradebook_id": "RangeBoundBidReversal",
-      "entry_method": "1 R",
-      "symbol": "AAPL",
-      "priceUnit": "real"
-    },
-    "key": "",
-    "error": true
-  },
-  {
-    "name": "opposing watch area",
-    "state": {
-      "symbol": "AAPL",
-      "revision": 1,
-      "observedAt": 1,
-      "quoteObservedAt": 1,
-      "netQuantity": 0,
-      "currentPrice": 10,
-      "bid": 10,
-      "ask": 10,
-      "batchCount": 10,
-      "splitPartials": false,
-      "hasPlan": false,
-      "coreRuleEnabled": true,
-      "rulesSupported": true,
-      "entries": [],
-      "pairs": [],
-      "entryContext": {
-        "observedAt": 1,
-        "definitions": [
-          {
-            "tradebookID": "RangeBoundBidReversal",
-            "isLong": true,
-            "enabled": true,
-            "basePlan": {
-              "planConfigs": {
-                "sizingCount": 10
-              },
-              "coreTarget": 12,
-              "coreCount": 3
-            },
-            "entryAreas": [
-              {
-                "low": 0,
-                "high": 999999
-              }
-            ]
-          },
-          {
-            "tradebookID": "RangeBoundOfferReversal",
-            "isLong": false,
-            "enabled": true,
-            "basePlan": {
-              "planConfigs": {
-                "sizingCount": 10
-              },
-              "coreTarget": 12,
-              "coreCount": 3
-            },
-            "entryAreas": [
-              {
-                "low": 0,
-                "high": 999999
-              }
-            ]
-          }
-        ],
-        "attendanceAllowed": true,
-        "watchlistBlockReason": "",
-        "realizedPnl": 0,
-        "dailyMaxLoss": 4000,
-        "riskDollars": 1000,
-        "liquidityScale": 1,
-        "secondsSinceMarketOpen": 300,
-        "openPrice": 10,
-        "vwap": 10,
-        "atr": 1,
-        "watchAreas": [
-          10.1
-        ],
         "volumes": [
           500000,
           300000,
@@ -17654,7 +17730,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -17758,7 +17833,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,
@@ -17863,7 +17937,6 @@
         "openPrice": 10,
         "vwap": 10,
         "atr": 1,
-        "watchAreas": [],
         "volumes": [
           500000,
           300000,

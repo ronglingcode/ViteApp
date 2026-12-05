@@ -9,7 +9,7 @@ const context = { observedAt: 1, definitions: [definition('RangeBoundBidReversal
     attendanceAllowed: true, watchlistBlockReason: '', realizedPnl: 0, dailyMaxLoss: 4000, riskDollars: 1000,
     liquidityScale: 1, secondsSinceMarketOpen: 300, openPrice: 10, vwap: 10, atr: 1,
     longEntryAreas: [{ low: 0, high: 999999 }], shortEntryAreas: [{ low: 0, high: 999999 }],
-    watchAreas: [], volumes: [500000, 300000, 250000],
+    volumes: [500000, 300000, 250000],
     highOfDay: 10, lowOfDay: 9.5, customEntryPrice: 0, customStopLong: 9.5, customStopShort: 10.5,
     fixedQuantity: 0, availableBuyingPower: 1_000_000 };
 const state = { symbol: 'AAPL', revision: 1, observedAt: 1, quoteObservedAt: 1,
@@ -68,7 +68,7 @@ add('manual prices do not require day levels', f => { f.state.entryContext.highO
 add('protective stop side is left to broker', f => { f.state.entryContext.customStopLong = 10.5; }, { stopOutPrice: 10.5, orderStop: 10.49, shares: 2040 });
 add('liquidity downgrade reduces risk and pairs', f => { f.state.entryContext.liquidityScale = 0.35; }, { multiplier: 0.35, count: 4, shares: 686 });
 add('thin volume halves initial risk', f => { f.state.entryContext.volumes = [500000, 80000, 60000]; }, { multiplier: 0.5, count: 5, shares: 980 });
-add('opposing vwap halves risk only with watch areas', f => { f.state.entryContext.watchAreas = [20]; f.state.entryContext.vwap = 10.1; }, { multiplier: 0.5, count: 5, shares: 980 });
+add('VWAP proximity keeps full risk', f => { f.state.entryContext.vwap = 10.1; });
 add('fixed quantity keeps requested pair count and uses slipped stop for targets', f => { f.state.entryContext.fixedQuantity = 23; }, { shares: 23 });
 add('buying power halves integral legs while keeping the plan risk multiplier', f => { f.state.entryContext.availableBuyingPower = 15000; }, { shares: 980, halfBuyingPower: true });
 // Native execution warns and dispatches; the broker owns these rejection decisions.
@@ -85,7 +85,6 @@ for (const [name, edit] of [
     ['daily loss at limit', f => { f.state.entryContext.realizedPnl = -4000; }],
     ['watchlist limit', f => { f.state.entryContext.watchlistBlockReason = 'too many symbols'; }],
     ['liquidity unavailable', f => { f.state.entryContext.liquidityScale = 0; }],
-    ['opposing watch area', f => { f.state.entryContext.watchAreas = [10.1]; }],
     ['outside configured entry areas', f => { f.state.entryContext.longEntryAreas = f.state.entryContext.definitions[0].entryAreas = [{ low: 11, high: 12 }]; }],
     ['retest blocked', f => { f.action.retest_blocked = true; }],
     ['wrong chart side', f => { f.key = 'KeyS'; f.action.source = 'bookmap_chart_hotkey'; f.action.price = 10; }],

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { calculateEntryTargets } from '../algorithms/entryTargets.ts';
 import { sharesForRisk } from '../algorithms/riskSizing.ts';
 import { createBracketedEquityEntry } from '../api/schwab/entryOrderFactory.ts';
-import { evaluateEntryPriceAndVolumeRules } from '../controllers/entryRuleDecision.ts';
+import { evaluateEntryVolumeRules } from '../controllers/entryRuleDecision.ts';
 import ts from 'typescript';
 import * as Sizing from '../trading/core/algorithms/entrySizing.ts';
 import { nativeViews } from '../trading/core/controllers/nativeViews.ts';
@@ -45,7 +45,7 @@ test('native entry fixtures agree with production risk, rule, target and bracket
         assert.equal(quantity, entry.submitEntryResult.totalQuantity, fixture.name);
         assert.deepEqual(targets, entry.submitEntryResult.profitTargets, fixture.name);
         assert.deepEqual(createBracketedEquityEntry('AAPL', entry.isLong, body.orderType, quantity, orderPrice, targets, orderStop), body, fixture.name);
-        const decision = evaluateEntryPriceAndVolumeRules({ ...context, entryPrice: 10, isLong: entry.isLong, initialSize: context.liquidityScale });
+        const decision = evaluateEntryVolumeRules({ volumes: context.volumes, initialSize: context.liquidityScale });
         const methodMatch = fixture.action.entry_method?.trim().match(/(?:^|\s)(\d+(?:\.\d+)?)\s*R$/i);
         const methodMultiplier = methodMatch && Number(methodMatch[1]) > 0 ? Number(methodMatch[1]) : 1;
         assert.equal(decision.multiplier * methodMultiplier, entry.multiplier, fixture.name);
@@ -140,4 +140,14 @@ test('live wall-reversal entries use manual areas instead of setup support or re
         plan[isLong ? 'long' : 'short'].entryAreas = [];
         assert.equal(book.getAllowedReasonForEntryPrice(20).allowed, false);
     }
+});
+
+test('volume sizing needs no price levels and preserves the thin-volume reduction', () => {
+    const full = evaluateEntryVolumeRules({ initialSize: 0.4, volumes: [500000, 300000, 250000] });
+    assert.equal(full.multiplier, 0.4);
+    assert.deepEqual(full.messages, []);
+    const thin = evaluateEntryVolumeRules({ initialSize: 0.4, volumes: [500000, 80000, 60000] });
+    assert.equal(thin.multiplier, 0.2);
+    assert.match(thin.messages[0], /minimum volume/);
+    assert.equal(evaluateEntryVolumeRules({ initialSize: 0.4, volumes: [] }).multiplier, 0.4);
 });

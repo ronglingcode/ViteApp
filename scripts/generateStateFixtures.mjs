@@ -50,7 +50,7 @@ store('core update changes active and captured plan', saved, [['updateCorePlan',
 store('bad core count rejected', saved, [['updateCorePlan', 'AAPL', true, 14, 8]]);
 store('core target wrong direction rejected', saved, [['updateCorePlan', 'AAPL', true, 9, 2]]);
 const finalTargets = [{ partialCount: 5, rrr: 1, level: 0, atr: 0, text: 'first' }, { partialCount: 5, rrr: 2, level: 0, atr: 0, text: 'second' }];
-const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 }, watchAreas: [] }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, firstTargetToAdd: 'vwap', finalTargets, gapAndGoPlan: { ...entry.basePlan, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
+const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 } }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, firstTargetToAdd: 'vwap', finalTargets, gapAndGoPlan: { ...entry.basePlan, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
 add('valid plan with live add target before history loads', 'config', 'validateTradingPlan', [plan]);
 const automaticLongPlan = { ...plan, long: { ...plan.long, firstTargetToAdd: '-1' } };
 const automaticShortPlan = { ...plan, symbol: 'PCVX', long: { ...plan.long, enabled: false }, short: { enabled: true, firstTargetToAdd: '-1', finalTargets, gapAndCrapPlan: { ...entry.basePlan, earnings: true } } };
