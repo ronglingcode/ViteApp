@@ -702,12 +702,10 @@ export const drawRiskLevels = (symbol: string) => {
 }
 
 const drawRiskLevelForShort = (symbol: string, widget: Models.ChartWidget) => {
-    let topPlan = TradingPlans.getTradingPlans(symbol);
-    let defaultRiskLevels = topPlan.analysis.defaultRiskLevels;
     let entryPrice = Models.getCurrentPrice(symbol);
     let symbolData = Models.getSymbolData(symbol);
     let stopOutPrice = symbolData.highOfDay;
-    let riskLevel = Models.chooseRiskLevel(symbol, false, entryPrice, stopOutPrice, defaultRiskLevels);
+    let riskLevel = Models.chooseRiskLevel(symbol, false, entryPrice, stopOutPrice);
 
     if (widget.riskLevelForShort) {
         let currentLevel = widget.riskLevelForShort.options().price;
@@ -721,12 +719,10 @@ const drawRiskLevelForShort = (symbol: string, widget: Models.ChartWidget) => {
         widget.candleSeries, riskLevel, "risk for short", "red", null, false, "solid");
 }
 const drawRiskLevelForLong = (symbol: string, widget: Models.ChartWidget) => {
-    let topPlan = TradingPlans.getTradingPlans(symbol);
-    let defaultRiskLevels = topPlan.analysis.defaultRiskLevels;
     let entryPrice = Models.getCurrentPrice(symbol);
     let symbolData = Models.getSymbolData(symbol);
     let stopOutPrice = symbolData.lowOfDay;
-    let riskLevel = Models.chooseRiskLevel(symbol, true, entryPrice, stopOutPrice, defaultRiskLevels);
+    let riskLevel = Models.chooseRiskLevel(symbol, true, entryPrice, stopOutPrice);
     if (widget.riskLevelForLong) {
         let currentLevel = widget.riskLevelForLong.options().price;
         if (currentLevel != riskLevel) {

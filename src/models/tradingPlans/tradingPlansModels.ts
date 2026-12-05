@@ -17,8 +17,6 @@ export interface Analysis {
     singleMomentumKeyLevel: LevelArea[],
     watchAreas: number[],
     noTradeZones: LevelArea[],
-    /** Default risk level labels for chooseRiskLevel (moved from BasePlan). */
-    defaultRiskLevels: string[],
     waitForBidRetest: RetestWaitMode,
     waitForOfferRetest: RetestWaitMode,
 }

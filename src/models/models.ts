@@ -1195,14 +1195,10 @@ export const getRiskLevelPrice = (symbol: string, isLong: boolean, defaultPrice:
 }
 
 export const chooseRiskLevel = (symbol: string, isLong: boolean, entryPrice: number,
-    stopLossLevel: number, defaultRiskLevels?: string[]): number => {
+    stopLossLevel: number): number => {
     let currentVwap = getCurrentVwap(symbol);
     let manualRiskLevel = getManualRiskLevel(symbol);
     let levels = [currentVwap];
-    let translated = getDefaultRiskLevels(symbol, defaultRiskLevels);
-    if (translated.length > 0) {
-        levels.push(...translated);
-    }
 
     if (isLong) {
         if (manualRiskLevel && manualRiskLevel < entryPrice && manualRiskLevel < stopLossLevel) {
@@ -2103,30 +2099,6 @@ export const getCandlesSinceOpenForTimeframe = (symbol: string, timeframe: numbe
 
 export const getFirstNewLowsHigherTimeframeEntryMethods = (): string[] => {
     return [CommonEntryMethods.FirstNewLowM5, CommonEntryMethods.FirstNewLowM15, CommonEntryMethods.FirstNewLowM30];
-}
-
-export const translateLevels = (symbol: string, levels: string[]) => {
-    let result: number[] = [];
-    let symbolData = getSymbolData(symbol);
-    for (let i = 0; i < levels.length; i++) {
-        let level = levels[i];
-        if (level == "pm high") {
-            result.push(symbolData.premktHigh);
-        } else if (level == "pm low") {
-            result.push(symbolData.premktLow);
-        } else {
-            result.push(Number(level));
-        }
-    }
-    return result;
-}
-
-/** Get default risk levels as number[]; uses translateLevels so string keys like "pm high" are resolved. */
-export const getDefaultRiskLevels = (symbol: string, defaultRiskLevels: string[] | undefined): number[] => {
-    if (!defaultRiskLevels || defaultRiskLevels.length === 0) {
-        return [];
-    }
-    return translateLevels(symbol, defaultRiskLevels);
 }
 
 export enum TradebookFamilyName {
