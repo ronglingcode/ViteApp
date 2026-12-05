@@ -622,9 +622,7 @@
         "tradeBookID": ""
       },
       "plan": {
-        "planConfigs": {
-          "requireReversal": true
-        },
+        "planConfigs": {},
         "coreTarget": 0,
         "coreCount": 0,
         "runnerCount": 0,
@@ -669,9 +667,7 @@
         "tradeBookID": ""
       },
       "plan": {
-        "planConfigs": {
-          "requireReversal": true
-        },
+        "planConfigs": {},
         "coreTarget": 0,
         "coreCount": 0,
         "runnerCount": 0,
@@ -692,7 +688,6 @@
         "multiplier": 0.5,
         "basePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -749,7 +744,6 @@
       },
       "plan": {
         "planConfigs": {
-          "requireReversal": true,
           "sizingCount": 5
         },
         "coreTarget": 13,
@@ -772,7 +766,6 @@
         "multiplier": 0.5,
         "basePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -829,7 +822,6 @@
       },
       "plan": {
         "planConfigs": {
-          "requireReversal": true,
           "sizingCount": 5
         },
         "coreTarget": 13,
@@ -860,7 +852,6 @@
           "multiplier": 0.5,
           "basePlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -926,7 +917,6 @@
             },
             "plan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -964,9 +954,7 @@
               "tradeBookID": ""
             },
             "plan": {
-              "planConfigs": {
-                "requireReversal": true
-              },
+              "planConfigs": {},
               "coreTarget": 0,
               "coreCount": 0,
               "runnerCount": 0,
@@ -976,7 +964,6 @@
           "peakRiskMultiple": 0,
           "activeBasePlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -1042,7 +1029,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -1080,9 +1066,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -1092,7 +1076,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -1152,7 +1135,6 @@
             },
             "plan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -1190,9 +1172,7 @@
               "tradeBookID": ""
             },
             "plan": {
-              "planConfigs": {
-                "requireReversal": true
-              },
+              "planConfigs": {},
               "coreTarget": 0,
               "coreCount": 0,
               "runnerCount": 0,
@@ -1202,7 +1182,6 @@
           "peakRiskMultiple": 0,
           "activeBasePlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -1268,7 +1247,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -1306,9 +1284,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -1318,7 +1294,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -1392,7 +1367,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -1430,9 +1404,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -1442,7 +1414,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -1502,7 +1473,6 @@
             },
             "plan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -1540,9 +1510,7 @@
               "tradeBookID": ""
             },
             "plan": {
-              "planConfigs": {
-                "requireReversal": true
-              },
+              "planConfigs": {},
               "coreTarget": 0,
               "coreCount": 0,
               "runnerCount": 0,
@@ -1552,7 +1520,6 @@
           "peakRiskMultiple": 0,
           "activeBasePlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -1618,7 +1585,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -1656,9 +1622,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -1668,7 +1632,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -1738,7 +1701,6 @@
             },
             "plan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -1776,9 +1738,7 @@
               "tradeBookID": ""
             },
             "plan": {
-              "planConfigs": {
-                "requireReversal": true
-              },
+              "planConfigs": {},
               "coreTarget": 0,
               "coreCount": 0,
               "runnerCount": 0,
@@ -1788,7 +1748,6 @@
           "peakRiskMultiple": 0,
           "activeBasePlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -1854,7 +1813,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -1892,9 +1850,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -1904,7 +1860,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -1972,7 +1927,6 @@
             },
             "plan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 14,
@@ -2010,9 +1964,7 @@
               "tradeBookID": ""
             },
             "plan": {
-              "planConfigs": {
-                "requireReversal": true
-              },
+              "planConfigs": {},
               "coreTarget": 0,
               "coreCount": 0,
               "runnerCount": 0,
@@ -2022,7 +1974,6 @@
           "peakRiskMultiple": 0,
           "activeBasePlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 14,
@@ -2088,7 +2039,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -2126,9 +2076,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -2138,7 +2086,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -2215,7 +2162,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -2253,9 +2199,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -2265,7 +2209,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -2337,7 +2280,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -2397,7 +2339,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -2453,7 +2394,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -2511,7 +2451,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -2571,7 +2510,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -2631,7 +2569,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -2682,7 +2619,6 @@
           "finalTargets": [],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -2742,7 +2678,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -2765,7 +2700,6 @@
         "enabled": true,
         "basePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -2808,7 +2742,6 @@
         },
         "rangeBoundReversalPlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -2866,7 +2799,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -2882,7 +2814,6 @@
         },
         "rangeBoundReversalPlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -2942,7 +2873,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3003,7 +2933,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -3073,7 +3002,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3125,7 +3053,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3156,7 +3083,6 @@
               ],
               "gapAndCrapPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3214,7 +3140,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -3266,7 +3191,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -3297,7 +3221,6 @@
             ],
             "gapAndCrapPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -3364,7 +3287,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3416,7 +3338,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3468,7 +3389,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3520,7 +3440,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3584,7 +3503,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -3636,7 +3554,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -3688,7 +3605,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -3740,7 +3656,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -3813,7 +3728,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3865,7 +3779,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3917,7 +3830,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -3988,7 +3900,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -4040,7 +3951,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -4092,7 +4002,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -4144,7 +4053,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -4216,7 +4124,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -4268,7 +4175,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -4299,7 +4205,6 @@
               ],
               "gapAndCrapPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -4364,7 +4269,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -4438,7 +4342,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -4615,7 +4518,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -4653,9 +4555,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -4665,7 +4565,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -4828,7 +4727,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -4872,7 +4770,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -4910,9 +4807,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -4936,7 +4831,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -4990,7 +4884,6 @@
         },
         "activeBasePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -5050,7 +4943,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -5227,7 +5119,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -5271,7 +5162,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -5283,7 +5173,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -5446,7 +5335,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -5490,7 +5378,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -5534,7 +5421,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -5560,7 +5446,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -5614,7 +5499,6 @@
         },
         "activeBasePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -5674,7 +5558,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -5951,9 +5834,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -5989,9 +5870,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -6027,9 +5906,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -6053,7 +5930,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -6157,7 +6033,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -6296,7 +6171,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -6334,9 +6208,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -6346,7 +6218,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -6469,7 +6340,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -6513,7 +6383,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -6551,9 +6420,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -6577,7 +6444,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -6631,7 +6497,6 @@
         },
         "activeBasePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -7394,7 +7259,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -7609,7 +7473,6 @@
                 },
                 "plan": {
                   "planConfigs": {
-                    "requireReversal": true,
                     "sizingCount": 5
                   },
                   "coreTarget": 13,
@@ -7647,9 +7510,7 @@
                   "tradeBookID": ""
                 },
                 "plan": {
-                  "planConfigs": {
-                    "requireReversal": true
-                  },
+                  "planConfigs": {},
                   "coreTarget": 0,
                   "coreCount": 0,
                   "runnerCount": 0,
@@ -7659,7 +7520,6 @@
               "peakRiskMultiple": 0,
               "activeBasePlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -7997,7 +7857,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -8212,7 +8071,6 @@
                 },
                 "plan": {
                   "planConfigs": {
-                    "requireReversal": true,
                     "sizingCount": 5
                   },
                   "coreTarget": 13,
@@ -8256,7 +8114,6 @@
                 },
                 "plan": {
                   "planConfigs": {
-                    "requireReversal": true,
                     "sizingCount": 5
                   },
                   "coreTarget": 13,
@@ -8268,7 +8125,6 @@
               "peakRiskMultiple": 0,
               "activeBasePlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -8606,7 +8462,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -9085,7 +8940,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -9262,7 +9116,6 @@
                 },
                 "plan": {
                   "planConfigs": {
-                    "requireReversal": true,
                     "sizingCount": 5
                   },
                   "coreTarget": 13,
@@ -9300,9 +9153,7 @@
                   "tradeBookID": ""
                 },
                 "plan": {
-                  "planConfigs": {
-                    "requireReversal": true
-                  },
+                  "planConfigs": {},
                   "coreTarget": 0,
                   "coreCount": 0,
                   "runnerCount": 0,
@@ -9312,7 +9163,6 @@
               "peakRiskMultiple": 0,
               "activeBasePlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -9643,7 +9493,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -9681,9 +9530,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -9693,7 +9540,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -9724,7 +9570,6 @@
           "multiplier": 0.5,
           "basePlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -9790,7 +9635,6 @@
             },
             "plan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -9828,9 +9672,7 @@
               "tradeBookID": ""
             },
             "plan": {
-              "planConfigs": {
-                "requireReversal": true
-              },
+              "planConfigs": {},
               "coreTarget": 0,
               "coreCount": 0,
               "runnerCount": 0,
@@ -9840,7 +9682,6 @@
           "peakRiskMultiple": 0,
           "activeBasePlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -9879,9 +9720,7 @@
               "tradeBookID": ""
             },
             "plan": {
-              "planConfigs": {
-                "requireReversal": true
-              },
+              "planConfigs": {},
               "coreTarget": 0,
               "coreCount": 0,
               "runnerCount": 0,
@@ -9923,7 +9762,6 @@
             },
             "plan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -9935,7 +9773,6 @@
           "peakRiskMultiple": 0,
           "activeBasePlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -10001,7 +9838,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -10182,7 +10018,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -10220,9 +10055,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -10232,7 +10065,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -10271,9 +10103,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -10315,7 +10145,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -10327,7 +10156,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -10480,7 +10308,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -10524,7 +10351,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -10562,9 +10388,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -10588,7 +10412,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -10642,7 +10465,6 @@
         },
         "activeBasePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -10702,7 +10524,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -10733,7 +10554,6 @@
           ],
           "gapAndCrapPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -10910,7 +10730,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -10948,9 +10767,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -10960,7 +10777,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -10999,9 +10815,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -11043,7 +10857,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -11055,7 +10868,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -11208,7 +11020,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -11246,9 +11057,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -11290,7 +11099,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -11316,7 +11124,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -11370,7 +11177,6 @@
         },
         "activeBasePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -11430,7 +11236,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -11607,7 +11412,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -11645,9 +11449,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -11657,7 +11459,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -11823,7 +11624,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -11867,7 +11667,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -11905,9 +11704,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -11931,7 +11728,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -11985,7 +11781,6 @@
         },
         "activeBasePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -12045,7 +11840,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -12222,7 +12016,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -12260,9 +12053,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -12272,7 +12063,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -12432,9 +12222,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -12470,9 +12258,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -12508,9 +12294,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -12534,7 +12318,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -12638,7 +12421,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -12815,7 +12597,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -12853,9 +12634,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -12865,7 +12644,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -13025,9 +12803,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -13063,9 +12839,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -13101,9 +12875,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -13127,7 +12899,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -13231,7 +13002,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -13408,7 +13178,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -13446,9 +13215,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -13458,7 +13225,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -13618,9 +13384,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -13656,9 +13420,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -13694,9 +13456,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -13720,7 +13480,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -13824,7 +13583,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -14001,7 +13759,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -14039,9 +13796,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -14051,7 +13806,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -14218,7 +13972,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -14262,7 +14015,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -14300,9 +14052,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -14326,7 +14076,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -14380,7 +14129,6 @@
         },
         "activeBasePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -14762,7 +14510,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -14822,7 +14569,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -14853,7 +14599,6 @@
           ],
           "gapAndCrapPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -14911,7 +14656,6 @@
               ],
               "gapAndGoPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -14942,7 +14686,6 @@
               ],
               "gapAndCrapPlan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -14999,7 +14742,6 @@
             ],
             "gapAndGoPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -15030,7 +14772,6 @@
             ],
             "gapAndCrapPlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -15094,7 +14835,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15154,7 +14894,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15214,7 +14953,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15274,7 +15012,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15334,7 +15071,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15394,7 +15130,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15453,7 +15188,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15513,7 +15247,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15690,7 +15423,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -15728,9 +15460,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -15740,7 +15470,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -15903,7 +15632,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15947,7 +15675,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -15985,9 +15712,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -16011,7 +15736,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -16065,7 +15789,6 @@
         },
         "activeBasePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,
@@ -16125,7 +15848,6 @@
           ],
           "gapAndGoPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -16156,7 +15878,6 @@
           ],
           "gapAndCrapPlan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -16329,7 +16050,6 @@
               },
               "plan": {
                 "planConfigs": {
-                  "requireReversal": true,
                   "sizingCount": 5
                 },
                 "coreTarget": 13,
@@ -16367,9 +16087,7 @@
                 "tradeBookID": ""
               },
               "plan": {
-                "planConfigs": {
-                  "requireReversal": true
-                },
+                "planConfigs": {},
                 "coreTarget": 0,
                 "coreCount": 0,
                 "runnerCount": 0,
@@ -16379,7 +16097,6 @@
             "peakRiskMultiple": 0,
             "activeBasePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -16536,9 +16253,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -16580,7 +16295,6 @@
           },
           "plan": {
             "planConfigs": {
-              "requireReversal": true,
               "sizingCount": 5
             },
             "coreTarget": 13,
@@ -16618,9 +16332,7 @@
             "tradeBookID": ""
           },
           "plan": {
-            "planConfigs": {
-              "requireReversal": true
-            },
+            "planConfigs": {},
             "coreTarget": 0,
             "coreCount": 0,
             "runnerCount": 0,
@@ -16644,7 +16356,6 @@
             "enabled": true,
             "basePlan": {
               "planConfigs": {
-                "requireReversal": true,
                 "sizingCount": 5
               },
               "coreTarget": 13,
@@ -16698,7 +16409,6 @@
         },
         "activeBasePlan": {
           "planConfigs": {
-            "requireReversal": true,
             "sizingCount": 5
           },
           "coreTarget": 13,

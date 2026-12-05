@@ -27,7 +27,7 @@ add('added partial stack after a reload', 'ledger', 'addedPartialStack', [trade,
 add('empty add stack', 'ledger', 'addedPartialStack', [undefined, 100]);
 add('default long state', 'state', 'defaultBreakout', [true, base + 123]);
 add('default short state', 'state', 'defaultBreakout', [false, base + 456]);
-const entry = { isLong: true, useMarketOrder: true, entryPrice: 10, stopOutPrice: 9, multiplier: 0.5, basePlan: { planConfigs: { requireReversal: true, sizingCount: 5 }, coreTarget: 13, coreCount: 3, runnerCount: 0, runnerTriggerCondition: '' }, submitEntryResult: { totalQuantity: 100, isSingleOrder: false, profitTargets: [{ target: 11, quantity: 100 }], tradeBookID: 'GapGiveAndGoBookmapReversal' } };
+const entry = { isLong: true, useMarketOrder: true, entryPrice: 10, stopOutPrice: 9, multiplier: 0.5, basePlan: { planConfigs: { sizingCount: 5 }, coreTarget: 13, coreCount: 3, runnerCount: 0, runnerTriggerCondition: '' }, submitEntryResult: { totalQuantity: 100, isSingleOrder: false, profitTargets: [{ target: 11, quantity: 100 }], tradeBookID: 'GapGiveAndGoBookmapReversal' } };
 add('accepted long state and timestamp', 'state', 'acceptedBreakout', [entry, base + 123]);
 add('accepted short state and pullback', 'state', 'acceptedBreakout', [{ ...entry, isLong: false, stopOutPrice: 11 }, base + 456]);
 function store(name, restored, actions = []) {

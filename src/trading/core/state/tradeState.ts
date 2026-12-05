@@ -8,7 +8,7 @@ export function defaultBreakout(isLong: boolean, now: number): StateObject {
         maxPullbackAllowed: 0, maxPullbackReached: 0, adjustedTargetDueToMaxPullback: false, exitDescription: '',
         stopTightenPhase: 'idle', coreTargetReminderShown: false,
         submitEntryResult: { isSingleOrder: false, profitTargets: [], totalQuantity: 0, tradeBookID: '' },
-        plan: { planConfigs: { requireReversal: true }, coreTarget: 0, coreCount: 0, runnerCount: 0, runnerTriggerCondition: '' },
+        plan: { planConfigs: {}, coreTarget: 0, coreCount: 0, runnerCount: 0, runnerTriggerCondition: '' },
     };
 }
 export function defaultSymbolState(now: number): StateObject {
