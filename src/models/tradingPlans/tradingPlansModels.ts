@@ -15,23 +15,12 @@ export const isRetestWaitMode = (value: unknown): value is RetestWaitMode =>
 export interface Analysis {
     gap: Gap,
     singleMomentumKeyLevel: LevelArea[],
-    /**
-     * 1: use premarket high, -1: use premarket low, 0: not use premarket levels
-     */
-    usePremarketKeyLevel: number,
-    zoneNearEdge: ZoneNearEdge,
-    dualMomentumKeyLevels: number[],
     watchAreas: number[],
     noTradeZones: LevelArea[],
     /** Default risk level labels for chooseRiskLevel (moved from BasePlan). */
     defaultRiskLevels: string[],
     waitForBidRetest: RetestWaitMode,
     waitForOfferRetest: RetestWaitMode,
-}
-export interface ZoneNearEdge {
-    zoneIsFar: boolean,
-    high: number,
-    low: number,
 }
 export interface Gap {
     pdc: number,

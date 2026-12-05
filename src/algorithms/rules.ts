@@ -343,48 +343,6 @@ export const isReverseOfMomentumCandle = (symbol: string, isLong: boolean, isMar
     }
 }
 
-/**
- * Zone is far: default to false, when set to true, this is not used
- * When open near above zone, long only
- * When open near below zone, short only
- * When open inside zone and gap up, short only
- * When open inside zone and gap down, long only
- * @returns reason why it's not allowed. empty string if it's allowed.
- */
-export const getDisallowedReasonBasedOnOpenPriceZone = (
-    symbol: string, isLong: boolean, openPrice: number, plan: TradingPlansModels.TradingPlans) => {
-    if (plan.analysis.zoneNearEdge.zoneIsFar) {
-        return "";
-    }
-    if (openPrice >= plan.analysis.zoneNearEdge.high) {
-        if (isLong) {
-            return "";
-        } else {
-            return "open near above zone";
-        }
-    }
-    if (openPrice <= plan.analysis.zoneNearEdge.low) {
-        if (isLong) {
-            return "open near below zone";
-        } else {
-            return "";
-        }
-    }
-    let isGapUp = openPrice > plan.analysis.gap.pdc;
-    if (isGapUp) {
-        if (isLong) {
-            return "gap up into zone";
-        } else {
-            return "";
-        }
-    } else {
-        if (isLong) {
-            return "";
-        } else {
-            return "gap down into zone";
-        }
-    }
-}
 export const shouldAllowEarlyEntry = (symbol: string, secondsSinceMarketOpen: number) => {
     let result: Models.CheckRulesResult = {
         allowed: true,

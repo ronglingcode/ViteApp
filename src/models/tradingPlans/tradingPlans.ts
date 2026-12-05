@@ -17,38 +17,11 @@ export const getTradingPlansForSingleDirection = (symbol: string, isLong: boolea
 }
 
 export const getSingleMomentumLevel = (plan: TradingPlansModels.TradingPlans) => {
-    let usePremarketLevel = plan.analysis.usePremarketKeyLevel;
-    let symbolData = Models.getSymbolData(plan.symbol);
-    if (symbolData.premktHigh > 0 && symbolData.premktLow > 0) {
-        if (usePremarketLevel == 1) {
-            let leveArea: TradingPlansModels.LevelArea = {
-                high: symbolData.premktHigh,
-                low: symbolData.premktHigh,
-            }
-            return leveArea;
-        } else if (usePremarketLevel == -1) {
-            let leveArea: TradingPlansModels.LevelArea = {
-                high: symbolData.premktLow,
-                low: symbolData.premktLow,
-            }
-            return leveArea;
-        }
-    }
-    let level = plan.analysis.singleMomentumKeyLevel;
-    return level[0];
+    return plan.analysis.singleMomentumKeyLevel[0];
 }
 export const hasSingleMomentumLevel = (plan: TradingPlansModels.TradingPlans) => {
     let level = getSingleMomentumLevel(plan);
     return level && level.high > 0 && level.low > 0;
-}
-
-export const getDualMomentumLevels = (plan: TradingPlansModels.TradingPlans) => {
-    let analysis = plan.analysis;
-    let levels = analysis.dualMomentumKeyLevels;
-    return {
-        levelHigh: Math.max(...levels),
-        levelLow: Math.min(...levels)
-    };
 }
 
 export const getTradingPlansWithoutDefault = (symbol: string) => {
