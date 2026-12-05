@@ -73,8 +73,21 @@ export enum PriceIndicator {
 
 export type PriceReference = `${number}` | PriceIndicator;
 
+/** Inclusive manual entry interval. Use a very small/large bound for an open end. */
+export interface EntryArea {
+    low: number,
+    high: number,
+}
+
 export interface SingleDirectionPlans {
     enabled: boolean,
+    /**
+     * Allowed entry prices for this direction in Bookmap. Any one area may match.
+     * Required; initialize to []. Empty lists block all entries in this direction.
+     * Configured areas replace setup support/resistance entry boundaries.
+     * Bounds must be finite numbers; low <= high. No midpoint is calculated.
+     */
+    entryAreas: EntryArea[],
     firstTargetToAdd: PriceReference,
     finalTargets: SingleExitTarget[],
     /* used strategies begin */
@@ -210,10 +223,8 @@ export interface LevelArea {
 
 export interface SupportResistanceArea extends LevelArea {
     /**
-     * When true, the entry price must be inside the inclusive [low, high] range.
-     * When false or omitted, the range is only visual and entry uses the defensive edge:
-     * longs must be at or above low, while shorts must be at or below high.
-     * This flag affects entry validation only; it does not change how the zone is painted.
+     * Legacy setup boundary flag. Bookmap now uses direction.entryAreas for entry
+     * validation and chart zones; this flag does not restrict those manual areas.
      */
     requireEntryWithinRange?: boolean,
 }

@@ -89,6 +89,8 @@ export const fetchConfigData = async () => {
         tradingPlans = (data.plans as TradingPlansModels.TradingPlans[]).map(plan => ({
             ...plan,
             bookmapPatternsToMonitor: plan.bookmapPatternsToMonitor ?? [],
+            long: plan.long ? { ...plan.long, entryAreas: plan.long.entryAreas ?? [] } : plan.long,
+            short: plan.short ? { ...plan.short, entryAreas: plan.short.entryAreas ?? [] } : plan.short,
         }));
         stockSelections = data.stockSelections as string[];
         activeProfileName = data.activeProfileName;
