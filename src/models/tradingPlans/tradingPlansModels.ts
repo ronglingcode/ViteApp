@@ -34,7 +34,6 @@ export interface TradingPlans {
     /** An empty list hides fixed-share entry buttons. */
     fixedShares?: number[],
     keyLevels: keyLevels,
-    defaultConfigs: PlanConfigs,
     rangeBoundReversalPlan?: RangeBoundReversalPlan,
     long: SingleDirectionPlans,
     short: SingleDirectionPlans,
@@ -100,7 +99,8 @@ export interface keyLevels {
 export interface BasePlan {
     /** Halfway to the nearest target edge. Below is late for shorts; above is late for longs. */
     midpointCheck: number,
-    planConfigs: PlanConfigs,
+    /** Runtime-only partial count, populated when an entry is submitted. */
+    planConfigs?: PlanConfigs,
     timeframe?: number,
     entryMethod?: string,
     coreTarget: number,

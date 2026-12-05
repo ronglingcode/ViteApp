@@ -94,7 +94,7 @@ test('symbol share options reach the executor through execution inputs', () => {
     assert.deepEqual(snapshot.entryContext.fixedShares, [100, 50]);
 });
 
-test('live ViteApp share buttons submit exact quantities and ten partials', () => {
+test('live entries default to ten partials and preserve actual captured counts', () => {
     const source = readFileSync(new URL('../controllers/orderFlow.ts', import.meta.url), 'utf8');
     const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } });
     const flow: any = {}, requests: any[] = [];
@@ -103,9 +103,10 @@ test('live ViteApp share buttons submit exact quantities and ten partials', () =
         './entryAreaRules': { requireEntryPrice: (_: string, side: boolean, price: number) => { AreaRules.checkEntryAreas([{ low: 9, high: 11 }], price, side); return price; }, bufferedEntryPrice: (_: string, side: boolean, price: number, buffered: number) => AreaRules.entryAreaOrderPrice([{ low: 9, high: 11 }], price, buffered, side) },
         '../models/models': { OrderType: { STOP: 'STOP', LIMIT: 'LIMIT', MARKET: 'MARKET' }, getCurrentPrice: () => 10, getFixedQuantityFromInput: () => 999 },
         '../config/config': { getProfileSettingsForSymbol: () => ({ isEquity: true }) },
-        '../firestore': { logInfo: () => {} },
-        '../algorithms/riskManager': { addCents: (price: number) => price + 0.01, minusCents: (price: number) => price - 0.01 },
-        '../algorithms/takeProfit': { BatchCount: 5, getEntryProfitTargets: (_: string, quantity: number, entry: number, stop: number, isLong: boolean, walls: any, __: any, count: number) => calculateEntryTargets(quantity, entry, stop, isLong, walls, count) },
+        '../firestore': { logInfo: () => {}, logError: () => {}, logDebug: () => {} },
+        '../trading/core/controllers/workflows': { buyingPowerTargets: (targets: any[]) => ({ targets, totalQuantity: targets.reduce((sum, target) => sum + target.quantity, 0), insufficient: false }) },
+        '../algorithms/riskManager': { calculateTotalShares: () => 1000, getAvailableBuyingPower: () => 1000000, addCents: (price: number) => price + 0.01, minusCents: (price: number) => price - 0.01 },
+        '../algorithms/takeProfit': { BatchCount: 5, getPartialsCountForRiskMultiplier: (multiple: number) => Math.max(1, Math.round(10 * multiple)), getEntryProfitTargets: (_: string, quantity: number, entry: number, stop: number, isLong: boolean, walls: any, __: any, count: number) => calculateEntryTargets(quantity, entry, stop, isLong, walls, count) },
         '../api/broker': { submitEntryOrderWithMultipleBrackets: (_: string, quantity: number, isLong: boolean, type: string, entry: number, targets: any[]) => requests.push({ quantity, isLong, type, targets }) },
     };
     new Function('require', 'exports', compiled.outputText)((id: string) => mocks[id] ?? {}, flow);
@@ -119,6 +120,23 @@ test('live ViteApp share buttons submit exact quantities and ten partials', () =
         assert.equal(plan.planConfigs.sizingCount, 10);
         assert.equal(request.type, market ? 'MARKET' : 'STOP');
     }
+    const dailyPlan: any = {};
+    flow.submitBreakoutOrders('AAPL', 10, 9, 9, true, 1, dailyPlan, 'test', {}, '');
+    assert.equal(requests.at(-1).targets.length, 10);
+    assert.equal(dailyPlan.planConfigs.sizingCount, 10);
+    const savedTrade: any = { planConfigs: { sizingCount: 5 } };
+    flow.submitBreakoutOrders('AAPL', 10, 9, 9, true, 1, savedTrade, 'test', {}, '');
+    assert.equal(requests.at(-1).targets.length, 5);
+    assert.equal(savedTrade.planConfigs.sizingCount, 5);
+    const reducedTrade: any = {};
+    flow.submitBreakoutOrders('AAPL', 10, 9, 9, true, 0.5, reducedTrade, 'test', {}, '', { entryMethod: '0.5 R' });
+    assert.equal(requests.at(-1).targets.length, 5);
+    assert.equal(reducedTrade.planConfigs.sizingCount, 5);
+    mocks['../models/models'].getFixedQuantityFromInput = () => 5;
+    const smallTrade: any = {};
+    flow.submitBreakoutOrders('AAPL', 10, 9, 9, true, 1, smallTrade, 'test', {}, '');
+    assert.equal(requests.at(-1).targets.length, 5);
+    assert.equal(smallTrade.planConfigs.sizingCount, 5);
 });
 
 test('live wall-reversal entries use manual areas instead of setup support or resistance', () => {

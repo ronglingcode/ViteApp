@@ -1,7 +1,7 @@
 import * as Calculator from '../utils/calculator';
 import * as EntryAreaRules from './entryAreaRules';
 import * as SelectedStop from './selectedStop';
-import { fixedSharesFromMethod, FIXED_SHARE_PARTIALS } from '../trading/core/algorithms/entrySizing';
+import { fixedSharesFromMethod, FIXED_SHARE_PARTIALS, DEFAULT_ENTRY_PARTIALS } from '../trading/core/algorithms/entrySizing';
 import { buyingPowerTargets } from '../trading/core/controllers/workflows';
 import * as RiskManager from '../algorithms/riskManager';
 import * as TakeProfit from '../algorithms/takeProfit';
@@ -32,8 +32,10 @@ export const submitAddPartial = async (
 };
 
 const getPartialsCountFromPlan = (plan: TradingPlansModels.BasePlan) => {
-    let count = plan.planConfigs.sizingCount;
-    return count && count > 0 ? count : TakeProfit.BatchCount;
+    const count = plan.planConfigs?.sizingCount;
+    const actual = count && count > 0 ? count : DEFAULT_ENTRY_PARTIALS;
+    (plan.planConfigs ??= {}).sizingCount = actual;
+    return actual;
 }
 
 /**
@@ -46,7 +48,7 @@ const getPartialsCountForEntry = (plan: TradingPlansModels.BasePlan, multiplier:
     if (count < requestedCount) {
         Firestore.logError(`entry downgraded to ${multiplier}R, `
             + `exit pairs reduced from ${requestedCount} to ${count}`, logTags);
-        plan.planConfigs.sizingCount = count;
+        (plan.planConfigs ??= {}).sizingCount = count;
     }
     return count;
 };
@@ -70,7 +72,7 @@ export const submitBreakoutOrders = (
     let fixedQuantity = requestedShares ?? (method ? 0 : Models.getFixedQuantityFromInput(symbol));
     if (requestedShares !== undefined) {
         partialsCount = FIXED_SHARE_PARTIALS;
-        plan.planConfigs.sizingCount = partialsCount;
+        (plan.planConfigs ??= {}).sizingCount = partialsCount;
     }
     if (fixedQuantity > 0) {
         Firestore.logInfo(`fix quantity ${fixedQuantity}`, logTags);
@@ -81,6 +83,7 @@ export const submitBreakoutOrders = (
             entryParameters?.bookmapOrderbook,
             partialsCount, requestedShares !== undefined
         );
+        (plan.planConfigs ??= {}).sizingCount = submitEntryResult.profitTargets.length;
         return submitEntryResult;
     } else {
         //Firestore.logInfo(`fixed risk ${multiplier}`, logTags);
@@ -92,6 +95,7 @@ export const submitBreakoutOrders = (
             partialsCount
         );
         Firestore.logDebug(`entry with quantity ${submitEntryResult.totalQuantity}`, logTags);
+        (plan.planConfigs ??= {}).sizingCount = submitEntryResult.profitTargets.length;
         return submitEntryResult;
     }
 };
@@ -109,7 +113,7 @@ export const submitMarketEntryOrders = (
     let fixedQuantity = requestedShares ?? (method ? 0 : Models.getFixedQuantityFromInput(symbol));
     if (requestedShares !== undefined) {
         partialsCount = FIXED_SHARE_PARTIALS;
-        plan.planConfigs.sizingCount = partialsCount;
+        (plan.planConfigs ??= {}).sizingCount = partialsCount;
     }
     if (fixedQuantity > 0) {
         let submitEntryResult = submitEntryOrdersWithFixedQuantity(
@@ -118,6 +122,7 @@ export const submitMarketEntryOrders = (
             entryParameters?.bookmapOrderbook,
             partialsCount, requestedShares !== undefined
         );
+        (plan.planConfigs ??= {}).sizingCount = submitEntryResult.profitTargets.length;
         return submitEntryResult;
     } else {
         partialsCount = getPartialsCountForEntry(plan, multiplier, logTags);
@@ -128,6 +133,7 @@ export const submitMarketEntryOrders = (
             entryParameters?.bookmapOrderbook,
             partialsCount
         );
+        (plan.planConfigs ??= {}).sizingCount = submitEntryResult.profitTargets.length;
         return submitEntryResult;
     }
 }

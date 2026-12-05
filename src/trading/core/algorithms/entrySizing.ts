@@ -1,3 +1,4 @@
+export const DEFAULT_ENTRY_PARTIALS = 10;
 export const FIXED_SHARE_PARTIALS = 10;
 
 export function fixedShareOptions(values: number[] | undefined): number[] {

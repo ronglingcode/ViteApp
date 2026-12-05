@@ -4,10 +4,15 @@ import type { TradingPlans, BasePlan } from '../../../models/tradingPlans/tradin
 export const maxTradableStocksCount = 4;
 
 export interface TradebookDefinition { tradebookID: string; isLong: boolean; enabled: boolean; basePlan: BasePlan; entryAreas: TradingPlans['long']['entryAreas'] }
+function dailySetupPlan(base: BasePlan): BasePlan {
+    const plan = { ...base };
+    delete plan.planConfigs;
+    return plan;
+}
 export function createTradebookDefinitions(plan: TradingPlans): TradebookDefinition[] {
     const definitions: TradebookDefinition[] = [];
     const add = (id: string, isLong: boolean, basePlan: BasePlan | undefined) => {
-        if ((isLong ? plan.long : plan.short).enabled !== false && basePlan && Object.keys(basePlan).length > 0) definitions.push({ tradebookID: id, isLong, enabled: true, basePlan, entryAreas: ((isLong ? plan.long : plan.short).entryAreas ?? []).map(area => ({ ...area })) });
+        if ((isLong ? plan.long : plan.short).enabled !== false && basePlan && Object.keys(basePlan).length > 0) definitions.push({ tradebookID: id, isLong, enabled: true, basePlan: dailySetupPlan(basePlan), entryAreas: ((isLong ? plan.long : plan.short).entryAreas ?? []).map(area => ({ ...area })) });
     };
     if (plan.long.enabled !== false) {
         add('GapGiveAndGoBookmapReversal', true, plan.long.gapAndGoPlan);

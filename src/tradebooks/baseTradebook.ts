@@ -1,3 +1,4 @@
+import { DEFAULT_ENTRY_PARTIALS } from '../trading/core/algorithms/entrySizing';
 import * as Firestore from '../firestore';
 import * as Models from '../models/models';
 import * as Helper from '../utils/helper';
@@ -13,7 +14,7 @@ export abstract class Tradebook {
     protected htmlContainer: HTMLElement | null = null;
     protected buttonLinked = false;
     protected enabled: boolean = false;
-    public sizingCount: number = 10;
+    public sizingCount: number = DEFAULT_ENTRY_PARTIALS;
     public enableByDefault: boolean = false;
     constructor(
         public readonly symbol: string,
@@ -174,7 +175,7 @@ export abstract class Tradebook {
             return;
         }
 
-        basePlan.planConfigs.sizingCount = partialsCount;
+        (basePlan.planConfigs ??= {}).sizingCount = partialsCount;
         if (entryParameters?.entryMethod) {
             basePlan.entryMethod = entryParameters.entryMethod;
         }

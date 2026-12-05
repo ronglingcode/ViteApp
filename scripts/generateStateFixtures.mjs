@@ -49,11 +49,15 @@ store('accepted add preserves active state', saved, [['acceptEntry', 'AAPL', { p
 store('core update changes active and captured plan', saved, [['updateCorePlan', 'AAPL', true, 14, 2]]);
 store('bad core count rejected', saved, [['updateCorePlan', 'AAPL', true, 14, 8]]);
 store('core target wrong direction rejected', saved, [['updateCorePlan', 'AAPL', true, 9, 2]]);
+const dailyBasePlan = { ...entry.basePlan }; delete dailyBasePlan.planConfigs;
 const finalTargets = [{ partialCount: 5, rrr: 1, level: 0, atr: 0, text: 'first' }, { partialCount: 5, rrr: 2, level: 0, atr: 0, text: 'second' }];
-const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 } }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, firstTargetToAdd: 'vwap', finalTargets, gapAndGoPlan: { ...entry.basePlan, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
+const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 } }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, firstTargetToAdd: 'vwap', finalTargets, gapAndGoPlan: { ...dailyBasePlan, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
 add('valid plan with live add target before history loads', 'config', 'validateTradingPlan', [plan]);
+const legacyDaily = structuredClone(plan); legacyDaily.long.gapAndGoPlan.planConfigs = { sizingCount: 2 };
+assert.equal(Config.createTradebookDefinitions(legacyDaily)[0].basePlan.planConfigs, undefined);
+assert.equal(legacyDaily.long.gapAndGoPlan.planConfigs.sizingCount, 2);
 const automaticLongPlan = { ...plan, long: { ...plan.long, firstTargetToAdd: '-1' } };
-const automaticShortPlan = { ...plan, symbol: 'PCVX', long: { ...plan.long, enabled: false }, short: { enabled: true, firstTargetToAdd: '-1', finalTargets, gapAndCrapPlan: { ...entry.basePlan, earnings: true } } };
+const automaticShortPlan = { ...plan, symbol: 'PCVX', long: { ...plan.long, enabled: false }, short: { enabled: true, firstTargetToAdd: '-1', finalTargets, gapAndCrapPlan: { ...dailyBasePlan, earnings: true } } };
 add('missing core thesis', 'config', 'validateTradingPlan', [{ ...plan, corePlan: 'short' }]);
 add('missing analysis', 'config', 'validateTradingPlan', [{ ...plan, analysis: {} }]);
 add('missing atr', 'config', 'validateTradingPlan', [{ ...plan, atr: {} }]);
@@ -65,7 +69,7 @@ assert.equal(Config.validateTradingPlan(noLegacyBounds), '');
 assert.equal(Config.createTradebookDefinitions(noLegacyBounds).length, 1);
 add('missing final targets', 'config', 'validateTradingPlan', [{ ...plan, long: { ...plan.long, finalTargets: [] } }]);
 add('tradebook definitions', 'config', 'createTradebookDefinitions', [plan]);
-const range = { ...entry.basePlan, previousConsolidationArea: { low: 8, high: 12 } };
+const range = { ...dailyBasePlan, previousConsolidationArea: { low: 8, high: 12 } };
 add('disabled directions do not construct range entries', 'config', 'createTradebookDefinitions', [{ ...plan, long: { enabled: false }, rangeBoundReversalPlan: range }]);
 add('range reversal needs no support or resistance bounds', 'config', 'validateTradingPlan', [{ ...plan, rangeBoundReversalPlan: range }]);
 assert.equal(Config.createTradebookDefinitions({ ...plan, long: { ...plan.long, enabled: false }, rangeBoundReversalPlan: range }).length, 0);
@@ -97,6 +101,7 @@ function inputs(name, netQuantity, restored, options = {}) {
     fixtures.push({ name, kind: 'inputs', args, result }); return result;
 }
 const longInputs = inputs('local execution inputs long with captured sizing and stop-only pair', 90, saved);
+assert.equal(longInputs.entryContext.longState.partialsCount, 5);
 assert.equal(longInputs.entryContext.availableBuyingPower, 97500 - 90 * 11);
 assert.equal(longInputs.pairs[0].parentOrderID, 'two'); assert.equal(longInputs.pairs[0].originalPartial, 3);
 assert.deepEqual(longInputs.entryContext.volumes, [2000]); assert.equal(longInputs.entryContext.addTargetLong, 10.5);
