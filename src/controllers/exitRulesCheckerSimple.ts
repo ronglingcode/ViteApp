@@ -141,7 +141,6 @@ export const getCommonInfo = (symbol: string) => {
         symbolState: symbolState,
         breakoutTradeState: breakoutTradeState,
         exitPairsCount: exitPairs.length,
-        todayRange: Models.getTodayRange(atr),
         averageRange: atr.average,
         simpleExitRules: true,
         atr: atr,

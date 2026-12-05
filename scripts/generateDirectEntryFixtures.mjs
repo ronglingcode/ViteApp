@@ -8,7 +8,7 @@ const definition = (tradebookID, isLong) => ({ tradebookID, isLong, enabled: tru
 const context = { observedAt: 1, definitions: [definition('RangeBoundBidReversal', true), definition('RangeBoundOfferReversal', false)],
     attendanceAllowed: true, watchlistBlockReason: '', realizedPnl: 0, dailyMaxLoss: 4000, riskDollars: 1000,
     liquidityScale: 1, secondsSinceMarketOpen: 300, openPrice: 10, vwap: 10, atr: 1,
-    maxQuantity: 0, watchAreas: [], noTradeZones: [], volumes: [500000, 300000, 250000],
+    watchAreas: [], noTradeZones: [], volumes: [500000, 300000, 250000],
     highOfDay: 10, lowOfDay: 9.5, customEntryPrice: 0, customStopLong: 9.5, customStopShort: 10.5,
     fixedQuantity: 0, availableBuyingPower: 1_000_000 };
 const state = { symbol: 'AAPL', revision: 1, observedAt: 1, quoteObservedAt: 1,
@@ -73,7 +73,7 @@ add('buying power halves integral legs while keeping the plan risk multiplier', 
 // Native execution warns and dispatches; the broker owns these rejection decisions.
 add('native buying power exhausted warns and dispatches half size', f => { f.state.entryContext.availableBuyingPower = 1; }, { shares: 980, halfBuyingPower: true });
 add('native fractional half legs passed to broker', f => { f.state.entryContext.fixedQuantity = 23; f.state.entryContext.availableBuyingPower = 200; }, { shares: 11.5, halfBuyingPower: true });
-add('ATR cap applies before even target split', f => { f.state.entryContext.maxQuantity = 27; }, { shares: 27 });
+add('legacy ATR quantity cap is ignored', f => { f.state.entryContext.maxQuantity = 27; });
 add('Bookmap walls deduplicate sort and fill remaining with 3R', f => { f.action.orderbook = { priceUnit: 'real', effectiveWallThreshold: 5000,
     largeAsks: [[10.4, 6000], [10.3, 5000], [10.3, 7000], [10.5, 4000], [10.6, 8000], [10.7, 9000]], largeBids: [] }; });
 add('quote makes breakout limit', f => { f.state.currentPrice = 10.1; }, { type: 'LIMIT' });

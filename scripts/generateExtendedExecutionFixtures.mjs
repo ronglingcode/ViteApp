@@ -17,7 +17,7 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
     state.netQuantity = 1000; state.averagePrice = 10;
     context.lowOfDay = 9.5; context.highOfDay = 10.5;
     Object.assign(context, { reloadIsLong: true, lastExitSize: 0, crosshairPrice: 10,
-        todayRange: 1, allowAddIfBelow: 1000, maxRiskMultipleWithExistingPosition: 1.2,
+        allowAddIfBelow: 1000, maxRiskMultipleWithExistingPosition: 1.2,
         activeBasePlan: clone(context.definitions[0].basePlan), addTargetLong: 20, addTargetShort: 1,
         isGappedUp: true, premarketHigh: 11, premarketLow: 9,
         longState: { initialQuantity: 1000, partialsCount: 10, addCount: 0, tradebookID: 'RangeBoundBidReversal', stopTightenPhase: 'idle' },
@@ -36,7 +36,7 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
     const tradeState = isLong => ({ initialQuantity: direction(isLong).initialQuantity,
         submitEntryResult: { tradeBookID: direction(isLong).tradebookID },
         plan: { planConfigs: { sizingCount: direction(isLong).partialsCount } } });
-    const plan = { atr: { average: context.atr, mutiplier: context.todayRange / context.atr, maxQuantity: context.maxQuantity },
+    const plan = { atr: { average: context.atr },
         analysis: { watchAreas: context.watchAreas, noTradeZones: context.noTradeZones } };
     const model = {
         OrderType: { MARKET: 'MARKET', STOP: 'STOP', LIMIT: 'LIMIT' },
@@ -50,7 +50,7 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
         getCurrentPrice: () => state.currentPrice, getSymbolData: () => context,
         getRealizedProfitLoss: () => context.realizedPnl,
         getLastExitSize: () => context.lastExitSize, isLongForReload: () => context.reloadIsLong,
-        generateLogTags: () => ({}), getTodayRange: () => context.todayRange,
+        generateLogTags: () => ({}),
         getCurrentVwap: () => context.vwap, getAtr: () => plan.atr,
         getFixedQuantityFromInput: () => context.fixedQuantity,
         getBrokerAccount: () => ({ currentBalance: context.availableBuyingPower / 3.9, positions: new Map() }),
@@ -121,8 +121,6 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
         'controllers/entryRulesChecker', 'algorithms/riskManager', 'algorithms/riskSizing', 'trading/core/algorithms/riskSizing', 'trading/core/algorithms/entrySizing', 'trading/core/controllers/workflows', 'trading/core/marketdata/marketClock', 'tradebooks/tradebookIds']);
     const rules = {
         isOverDailyMaxLoss: () => context.realizedPnl <= -context.dailyMaxLoss,
-        isEntryMoreThanHalfDailyRange: (_, isLong, entry) => context.todayRange !== 0 && context.secondsSinceMarketOpen >= 0
-            && Math.abs(entry - context[isLong ? 'lowOfDay' : 'highOfDay']) / context.todayRange >= 0.5,
     };
     mocks['algorithms/rules'] = rules;
     function load(id) {
@@ -170,9 +168,17 @@ await capture('reload new risk includes pending entries', 'KeyA', state => {
 await capture('reload respects 52 percent risk budget', 'KeyA', state => {
     state.pairs.forEach(pair => { pair.STOP.price = 7.9; });
 }, true);
-await capture('reload after third add respects half daily range', 'KeyA', state => {
+await capture('reload after third add allows half-ATR distance', 'KeyA', state => {
     state.pairs.forEach(pair => { pair.STOP.price = 8.9; }); state.entryContext.longState.addCount = 3;
 }, true);
+assert.equal(fixtures.at(-1).error, false, 'third add may reload at half-ATR distance');
+await capture('short reload after third add allows beyond half-ATR distance', 'KeyA', state => {
+    state.netQuantity = -1000; state.entryContext.reloadIsLong = false;
+    state.entryContext.shortState.addCount = 3;
+    state.entryContext.highOfDay = 11;
+    state.pairs.forEach(pair => { pair.LIMIT.isBuy = pair.STOP.isBuy = true; pair.LIMIT.price = 8; pair.STOP.price = 11.1; });
+}, true);
+assert.equal(fixtures.at(-1).error, false, 'third short add may reload beyond half-ATR distance');
 await capture('reload flat last trade uses one risk target', 'KeyA', state => { state.netQuantity = 0; state.pairs = []; }, true);
 await capture('swap closes and reenters original long direction', 'KeyW');
 await capture('swap closes and reenters original short direction', 'KeyW', state => {

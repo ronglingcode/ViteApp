@@ -36,7 +36,7 @@ export function validateTradingPlan(plan: TradingPlans): string {
     const symbol = plan.symbol, raw = plan as any;
     if (typeof plan.corePlan !== 'string' || plan.corePlan.trim().length <= 50) return `${symbol} core plan must contain more than 50 characters`;
     if (!plan.analysis?.gap?.pdc) return `${symbol} missing gap pdc`;
-    if (!plan.atr || !(plan.atr.average > 0) || !(plan.atr.mutiplier > 0) || !(plan.atr.minimumMultipler > 0)) return `${symbol} missing atr`;
+    if (!Number.isFinite(plan.atr?.average) || !(plan.atr?.average > 0)) return `${symbol} missing atr`;
     const areaError = (area: SupportResistanceArea | undefined, name: string, requireRange = false) => {
         if (!area || !Number.isFinite(area.low) || !Number.isFinite(area.high) || Math.min(area.low, area.high) <= 0 || requireRange && area.low === area.high) return `${symbol} missing ${name}`;
         if (area.requireEntryWithinRange !== undefined && typeof area.requireEntryWithinRange !== 'boolean') return `${symbol} ${name} requireEntryWithinRange must be a boolean`;

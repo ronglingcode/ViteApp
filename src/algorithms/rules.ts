@@ -267,26 +267,6 @@ export const isEntryPriceInMomentum = (isLong: boolean, entryPrice: number, mome
         return entryPrice <= momemtumStartPrice;
 }
 
-export const isEntryMoreThanHalfDailyRange = (symbol: string,
-    isLong: boolean, entryPrice: number, dailyRange: number,
-    logTags: Models.LogTags) => {
-    if (dailyRange == 0)
-        return false;
-
-    let secondsSinceMarketOpen = Helper.getSecondsSinceMarketOpen(Helper.getCurrentMarketTime());
-    if (secondsSinceMarketOpen < 0) {
-        return false;
-    }
-    let symbolData = Models.getSymbolData(symbol);
-    let stopPrice = isLong ? symbolData.lowOfDay : symbolData.highOfDay;
-    let range = Math.abs(entryPrice - stopPrice);
-    let ratio = range / dailyRange;
-    if (ratio >= 0.5) {
-        Firestore.logError(`cannot reload when more than half ATR`, logTags);
-        return true;
-    }
-    return false;
-}
 export const isSpreadTooLarge = (symbol: string) => {
     if (!window.HybridApp.Settings.checkSpread) {
         return false;

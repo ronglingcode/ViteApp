@@ -34,9 +34,7 @@ test('native entry fixtures agree with production risk, rule, target and bracket
         const count = fixture.count ?? 10;
         const fixedQuantity = Sizing.fixedSharesFromMethod(fixture.action.entry_method) ?? (!fixture.action.entry_method ? context.fixedQuantity : 0);
         const targetRisk = fixedQuantity > 0 ? orderStop : entry.stopOutPrice;
-        let quantity = fixedQuantity > 0 ? fixedQuantity : Math.min(
-            context.maxQuantity > 0 ? context.maxQuantity : Infinity,
-            sharesForRisk(Math.abs(orderPrice - targetRisk), entry.multiplier, context.riskDollars));
+        let quantity = fixedQuantity > 0 ? fixedQuantity : sharesForRisk(Math.abs(orderPrice - targetRisk), entry.multiplier, context.riskDollars);
         const targets = calculateEntryTargets(quantity, orderPrice, targetRisk, entry.isLong, fixture.action.orderbook, count);
         if (fixture.halfBuyingPower) {
             quantity /= 2;

@@ -143,14 +143,6 @@ export const submitEntryOrdersWithFixedRisk = (
     stopOutPrice = afterSplippage.stopOutPrice;
 
     let totalShares = RiskManager.calculateTotalShares(symbol, entryPrice, riskLevel, setupQuality, multiplier);
-    let topPlan = TradingPlans.getTradingPlans(symbol);
-    let atr = topPlan.atr;
-    if (atr.maxQuantity > 0) {
-        if (totalShares > atr.maxQuantity) {
-            Firestore.logError(`totalShares ${totalShares} > atr.maxQuantity ${atr.maxQuantity}`, logTags);
-            totalShares = atr.maxQuantity;
-        }
-    }
     let profitTargets = TakeProfit.getEntryProfitTargets(
         symbol, totalShares, entryPrice, riskLevel, isLong, bookmapOrderbook, logTags, partialsCount);
     let submitResult = submitEntryOrders(symbol, isLong, orderType, entryPrice, stopOutPrice, profitTargets, tradebookID, logTags, orderIdToReplace);

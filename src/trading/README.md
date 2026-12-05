@@ -95,3 +95,11 @@ Setup, exact operation coverage, deliberate exclusions and the durable resume lo
 [standalone operations](../../../bookmap-plugin/docs/direct-broker-execution.md),
 [design](../../../bookmap-plugin/docs/standalone-native-trading-plan.md),
 [progress](../../../bookmap-plugin/docs/standalone-native-trading-progress.md).
+
+## ATR configuration
+
+Each stock supplies only `atr: { average: 8.7 }`. ATR remains an input to
+entry rules such as watch-level proximity and VWAP sizing. Adds and reloads
+have no half-ATR distance restriction, and no expected daily range is calculated.
+There is no ATR configuration share-count cap; risk and buying-power sizing
+still apply. Legacy ATR multiplier and quantity-cap fields are ignored.

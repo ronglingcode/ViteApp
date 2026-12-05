@@ -1758,9 +1758,6 @@ export const getAtr = (symbol: string) => {
     let p = TradingPlans.getTradingPlans(symbol);
     return p.atr;
 }
-export const getTodayRange = (atr: TradingPlansModels.AverageTrueRange) => {
-    return Helper.roundToCents(atr.average * atr.mutiplier);
-}
 
 export const isLongForReload = (symbol: string) => {
     let netQuantity = getPositionNetQuantity(symbol);

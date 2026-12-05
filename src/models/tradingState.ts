@@ -15,9 +15,6 @@ declare let window: Models.MyWindow;
 const getDefaultAtr = () => {
     let result: TradingPlansModels.AverageTrueRange = {
         average: 0,
-        mutiplier: 0,
-        minimumMultipler: 1,
-        maxQuantity: 0,
     }
     return result;
 }
@@ -209,15 +206,10 @@ export const getAtrInTrade = (symbol: string) => {
     let readOnlyState = internalTradingState.readOnlyStateBySymbol.get(symbol);
     let result: TradingPlansModels.AverageTrueRange = {
         average: 100,
-        mutiplier: 1,
-        minimumMultipler: 1,
-        maxQuantity: 0,
     };
     if (readOnlyState) {
         let atr = readOnlyState.atr;
         result.average = atr.average;
-        result.mutiplier = atr.mutiplier;
-        result.minimumMultipler = atr.minimumMultipler;
     }
     return result;
 }

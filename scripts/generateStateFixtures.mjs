@@ -39,7 +39,7 @@ function store(name, restored, actions = []) {
     } catch (e) { fixture.error = e.message; }
     fixtures.push(fixture); return fixture.result;
 }
-const saved = store('new state and accepted entry', null, [['acceptEntry', 'AAPL', entry, { average: 1, mutiplier: 2, minimumMultipler: 1, maxQuantity: 1000 }, base + 123]]);
+const saved = store('new state and accepted entry', null, [['acceptEntry', 'AAPL', entry, { average: 1 }, base + 123]]);
 assert.equal(saved.stateBySymbol.AAPL.breakoutTradeStateForLong.initialQuantity, 100);
 assert.equal(saved.stateBySymbol.AAPL.breakoutTradeStateForLong.plan.planConfigs.sizingCount, 5);
 store('same day restores captured plan', saved);
@@ -50,7 +50,7 @@ store('core update changes active and captured plan', saved, [['updateCorePlan',
 store('bad core count rejected', saved, [['updateCorePlan', 'AAPL', true, 14, 8]]);
 store('core target wrong direction rejected', saved, [['updateCorePlan', 'AAPL', true, 9, 2]]);
 const finalTargets = [{ partialCount: 5, rrr: 1, level: 0, atr: 0, text: 'first' }, { partialCount: 5, rrr: 2, level: 0, atr: 0, text: 'second' }];
-const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 }, watchAreas: [], noTradeZones: [] }, atr: { average: 1, mutiplier: 2, minimumMultipler: 1, maxQuantity: 1000 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, firstTargetToAdd: 'vwap', finalTargets, gapAndGoPlan: { ...entry.basePlan, support: { low: 9, high: 10 }, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
+const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 }, watchAreas: [], noTradeZones: [] }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, firstTargetToAdd: 'vwap', finalTargets, gapAndGoPlan: { ...entry.basePlan, support: { low: 9, high: 10 }, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
 add('valid plan with live add target before history loads', 'config', 'validateTradingPlan', [plan]);
 const automaticLongPlan = { ...plan, long: { ...plan.long, firstTargetToAdd: '-1' } };
 const automaticShortPlan = { ...plan, symbol: 'PCVX', long: { ...plan.long, enabled: false }, short: { enabled: true, firstTargetToAdd: '-1', finalTargets, gapAndCrapPlan: { ...entry.basePlan, resistance: { low: 11, high: 12 }, earnings: true } } };

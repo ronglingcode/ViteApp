@@ -5,7 +5,6 @@ import * as Vwap from '../algorithms/vwap';
 import * as Firestore from '../firestore';
 import * as Helper from '../utils/helper';
 import * as Models from '../models/models';
-import * as TradingState from '../models/tradingState';
 import * as TradingPlansModels from '../models/tradingPlans/tradingPlansModels';
 import * as TradingPlans from '../models/tradingPlans/tradingPlans';
 import * as Watchlist from '../algorithms/watchlist';
@@ -93,7 +92,6 @@ export const checkPartialEntry = (symbol: string, isLong: boolean, quantity: num
     if (isBlockedByWatchlistLimitRule(logTags)) {
         return false;
     }
-    let { todayRange } = getCommonInfo(symbol, isLong);
 
 
     if (RiskManager.isOverDailyMaxLossFromRealizedProfitLossAndExistingPosition(symbol, logTags)) {
@@ -121,11 +119,6 @@ export const checkPartialEntry = (symbol: string, isLong: boolean, quantity: num
             Firestore.logError(`adding will exceed daily max loss limit to ${potentialLoss}`, logTags);
             return false;
         }
-    }
-
-    let addCount = TradingState.getAddCount(symbol, isLong);
-    if (addCount > 2 && Rules.isEntryMoreThanHalfDailyRange(symbol, isLong, entryPrice, todayRange, logTags)) {
-        return false;
     }
 
     let q = Models.getPositionNetQuantity(symbol);
@@ -167,7 +160,6 @@ const getCommonInfo = (symbol: string, isLong: boolean) => {
     return {
         tradingPlans: plan,
         atr: plan.atr,
-        todayRange: Models.getTodayRange(plan.atr),
         averageRange: plan.atr.average,
         currentVwap: Models.getCurrentVwap(symbol),
         premarketVwapTrend: Vwap.getStrongPremarketVwapTrend(symbol),

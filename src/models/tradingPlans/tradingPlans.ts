@@ -121,7 +121,7 @@ export const getKeyAreasToDraw = (symbol: string) => {
  */
 export const validateTradingPlans = (symbol: string, tradingPlans: TradingPlansModels.TradingPlans) => {
     let atr = tradingPlans.atr;
-    if (atr.average <= 0 || atr.mutiplier <= 0 || atr.minimumMultipler <= 0) {
+    if (!Number.isFinite(atr?.average) || !(atr?.average > 0)) {
         return "missing atr";
     }
     let longPlanInvalidReason = validateTradingPlansForOneDirection(tradingPlans.long, true);
