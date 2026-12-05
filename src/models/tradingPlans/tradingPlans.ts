@@ -16,14 +16,6 @@ export const getTradingPlansForSingleDirection = (symbol: string, isLong: boolea
         return plans.short;
 }
 
-export const getSingleMomentumLevel = (plan: TradingPlansModels.TradingPlans) => {
-    return plan.analysis.singleMomentumKeyLevel[0];
-}
-export const hasSingleMomentumLevel = (plan: TradingPlansModels.TradingPlans) => {
-    let level = getSingleMomentumLevel(plan);
-    return level && level.high > 0 && level.low > 0;
-}
-
 export const getTradingPlansWithoutDefault = (symbol: string) => {
     let stocksTradingPlans = window.HybridApp.TradingPlans;
     for (let i = 0; i < stocksTradingPlans.length; i++) {

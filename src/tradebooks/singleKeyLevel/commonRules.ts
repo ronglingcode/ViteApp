@@ -9,7 +9,6 @@ export const validateCommonEntryRules = (symbol: string, isLong: boolean,
     useMarketOrder: boolean,
     keyLevel: TradingPlansModels.LevelArea,
     basePlan: TradingPlansModels.BasePlan,
-    shouldCheckEntryDistance: boolean,
     shouldCheckVwap: boolean,
     logTags: Models.LogTags) => {
     // 1. entry price is outside key level
@@ -19,7 +18,7 @@ export const validateCommonEntryRules = (symbol: string, isLong: boolean,
         return 0;
     };
     let initialSize = EntryRulesChecker.checkBasicGlobalEntryRules(
-        symbol, isLong, entryPrice, stopOutPrice, useMarketOrder, basePlan, shouldCheckEntryDistance, logTags);
+        symbol, isLong, entryPrice, stopOutPrice, useMarketOrder, basePlan, logTags);
     let finalSize = initialSize;
 
     // VWAP check

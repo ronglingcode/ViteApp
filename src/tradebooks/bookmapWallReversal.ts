@@ -117,7 +117,7 @@ export class BookmapWallReversal extends Tradebook {
 
         let allowedSize = EntryRulesChecker.checkBasicGlobalEntryRules(
             symbol, this.isLong, entryPrice, stopOutPrice, useMarketOrder,
-            this.basePlan, false, logTags);
+            this.basePlan, logTags);
 
         if (allowedSize === 0) {
             Firestore.logError(`${symbol} not allowed entry`, logTags);

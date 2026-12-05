@@ -1889,49 +1889,6 @@ export const isSnapMode = () => {
     }
 }
 
-export const hasPriceBeenInTradableArea = (symbol: string, isLong: boolean) => {
-    let area = getTradableArea(symbol, isLong);
-    let symbolData = getSymbolData(symbol);
-    if (symbolData.highOfDay < area.low || symbolData.lowOfDay > area.high) {
-        return false;
-    } else {
-        return true;
-    }
-}
-
-
-export const getTradableArea = (symbol: string, isLong: boolean) => {
-    let p = TradingPlans.getTradingPlans(symbol);
-    let keyArea = TradingPlans.getSingleMomentumLevel(p);
-    let keyLevel = isLong ? keyArea.high : keyArea.low;
-    let atr = p.atr.average;
-    let multipler = p.marketCapInMillions > 100000 ? 0.5 : 1;
-    if (isLong) {
-        return {
-            high: Helper.roundPrice(symbol, keyLevel + atr * multipler),
-            low: keyLevel,
-            distanceToVwap: Helper.roundPrice(symbol, atr / 4),
-        }
-    } else {
-        return {
-            high: keyLevel,
-            low: Helper.roundPrice(symbol, keyLevel - atr * multipler),
-            distanceToVwap: Helper.roundPrice(symbol, atr / 4),
-        }
-    }
-}
-/**
- * @returns 0 if not in tradable area, 1 if in tradable area
- */
-export const isPriceInTradableArea = (symbol: string, isLong: boolean, price: number) => {
-    let tradableArea = getTradableArea(symbol, isLong);
-    if (tradableArea.low <= price && price <= tradableArea.high) {
-        return 1;
-    } else {
-        return 0;
-    }
-}
-
 export type BookmapOrderbookLevel = [number, number];
 
 export interface BookmapOrderbookSnapshot {

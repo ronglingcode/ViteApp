@@ -28,7 +28,6 @@ const isBlockedByWatchlistLimitRule = (logTags: Models.LogTags) => {
  */
 export const checkBasicGlobalEntryRules = (symbol: string, isLong: boolean,
     entryPrice: number, stopOutPrice: number, useMarketOrder: boolean, basePlan: TradingPlansModels.BasePlan,
-    shouldCheckEntryDistance: boolean,
     logTags: Models.LogTags,) => {
     if (isBlockedByWatchlistLimitRule(logTags)) {
         return 0;
@@ -57,20 +56,8 @@ export const checkBasicGlobalEntryRules = (symbol: string, isLong: boolean,
         Firestore.logInfo(`had entries in the same direction, old entries will be cancelled`, logTags);
     }
     let openPrice = Models.getOpenPrice(symbol);
-    let isEntryPriceInTradableArea = Models.isPriceInTradableArea(symbol, isLong, entryPrice);
-    let isOpenInTradableArea = Models.isPriceInTradableArea(symbol, isLong, openPrice);
-    let hasBeenInTradableArea = Models.hasPriceBeenInTradableArea(symbol, isLong);
 
     let initialSize = liquidityScale * RiskManager.getRiskMultiplerForNextEntry(symbol, isLong, entryPrice, basePlan, logTags);
-    let finalSize = initialSize;
-    if (shouldCheckEntryDistance) {
-        if (isEntryPriceInTradableArea == 0 &&
-            isOpenInTradableArea == 0 &&
-            !hasBeenInTradableArea) {
-            finalSize = initialSize * 0.5;
-            Firestore.logError(`checkRule: not in tradable area, using 50% size`, logTags);
-        }
-    }
     const topPlan = TradingPlans.getTradingPlans(symbol);
     const decision = evaluateEntryPriceAndVolumeRules({
         isLong, entryPrice, initialSize, openPrice, secondsSinceMarketOpen,
@@ -78,13 +65,11 @@ export const checkBasicGlobalEntryRules = (symbol: string, isLong: boolean,
         watchAreas: topPlan.analysis.watchAreas,
         volumes: Models.getVolumesSinceOpen(symbol).map(volume => volume.value),
     });
-    // The distance reduction is independent; later volume/VWAP reductions use initialSize.
-    if (decision.messages.length > 0) finalSize = decision.multiplier;
     decision.messages.forEach(message => Firestore.logError(message, logTags));
     if (decision.multiplier === 0) return 0;
     Rules.checkPullbackRequirement(symbol, isLong);
 
-    return finalSize;
+    return decision.multiplier;
 }
 
 export const checkPartialEntry = (symbol: string, isLong: boolean, quantity: number,
