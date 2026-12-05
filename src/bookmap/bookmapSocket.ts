@@ -1,3 +1,4 @@
+import { entryAreaZones } from '../trading/core/configuration/entryAreas';
 import { plannedTargetLevels, midpointCheckLevels } from '../trading/core/controllers/nativeViews';
 /**
  * WebSocket client for the Bookmap Active Trader plugin.
@@ -839,44 +840,8 @@ const getBookmapKeyZonesForSymbol = (symbol: string): BookmapKeyZone[] => {
         addBookmapKeyZone(zones, seen, zone, zone.label, zone.color);
     }
 
-    const rangeBoundPlan = plan?.rangeBoundReversalPlan;
-    if (rangeBoundPlan) {
-        addBookmapKeyZone(zones, seen, rangeBoundPlan.support, "support", "green");
-        addBookmapKeyZone(zones, seen, rangeBoundPlan.resistance, "resistance", "red");
-    }
-
-    addGapTradePlanKeyZones(zones, seen, plan);
+    if (plan) zones.push(...entryAreaZones(plan));
     return zones;
-};
-
-const addGapTradePlanKeyZones = (
-    zones: BookmapKeyZone[],
-    seen: Set<string>,
-    plan: TradingPlansModels.TradingPlans | undefined,
-) => {
-    if (!plan) {
-        return;
-    }
-
-    const gapAndGoPlan = plan.long.gapAndGoPlan;
-    if (gapAndGoPlan) {
-        addBookmapKeyZone(zones, seen, gapAndGoPlan.support, "gap & go support", "green");
-    }
-
-    const gapDownAndGoUpPlan = plan.long.gapDownAndGoUpPlan;
-    if (gapDownAndGoUpPlan) {
-        addBookmapKeyZone(zones, seen, gapDownAndGoUpPlan.support, "gap down & go up support", "green");
-    }
-
-    const gapAndCrapPlan = plan.short.gapAndCrapPlan;
-    if (gapAndCrapPlan) {
-        addBookmapKeyZone(zones, seen, gapAndCrapPlan.resistance, "gap & crap resistance", "red");
-    }
-
-    const gapDownAndGoDownPlan = plan.short.gapDownAndGoDownPlan;
-    if (gapDownAndGoDownPlan) {
-        addBookmapKeyZone(zones, seen, gapDownAndGoDownPlan.resistance, "gap down & go down resistance", "red");
-    }
 };
 
 const addBookmapKeyZone = (

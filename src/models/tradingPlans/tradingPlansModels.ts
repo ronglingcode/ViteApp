@@ -16,7 +16,6 @@ export interface Analysis {
     gap: Gap,
     singleMomentumKeyLevel: LevelArea[],
     watchAreas: number[],
-    noTradeZones: LevelArea[],
     waitForBidRetest: RetestWaitMode,
     waitForOfferRetest: RetestWaitMode,
 }
@@ -69,7 +68,7 @@ export interface EntryArea {
 export interface SingleDirectionPlans {
     enabled: boolean,
     /**
-     * Allowed entry prices for this direction in Bookmap. Any one area may match.
+     * Allowed entry prices for this direction in both trading bots. Any one area may match.
      * Required; initialize to []. Empty lists block all entries in this direction.
      * Configured areas replace setup support/resistance entry boundaries.
      * Bounds must be finite numbers; low <= high. No midpoint is calculated.
@@ -117,10 +116,6 @@ export interface ShortMomentumPlan extends BasePlan {
 
 }
 export interface RangeBoundReversalPlan extends BasePlan {
-    /** Support zone for long Bookmap bid reversals. */
-    support: SupportResistanceArea,
-    /** Resistance zone for short Bookmap offer rejections. */
-    resistance: SupportResistanceArea,
     previousConsolidationArea: LevelArea,
 }
 export interface PlanConfigs {
@@ -128,8 +123,6 @@ export interface PlanConfigs {
     requireReversal: boolean,
 }
 export interface GapAndGoPlan extends LongMomentumPlan {
-    /** the min support on daily chart, below it, we cannot long */
-    support: SupportResistanceArea,
     /**
      * Evidence that the gap may start a higher-timeframe reversal from major support.
      * Example: "30-35 held several times on the zoomed-out daily chart".
@@ -149,8 +142,6 @@ export interface GapAndGoPlan extends LongMomentumPlan {
     allTimeHigh?: number,
 }
 export interface GapAndCrapPlan extends ShortMomentumPlan {
-    /** the max resistance on daily chart, above it, we cannot short. -1: no limit when it's not based on resistance, but more due to extended rally */
-    resistance: SupportResistanceArea,
     /** the number of days in a row that form this heavy supply zone */
     heavySupplyZoneDays?: number,
     /** the length of such recent rally */
@@ -167,7 +158,6 @@ export interface GapDownAndGoDownPlan extends ShortMomentumPlan {
     nearBelowConsolidationRange?: LevelArea,
     nearBelowConsolidationRangeTop?: number,
     buyersTrappedBelowThisLevel?: number,
-    resistance: SupportResistanceArea,
     /**
      * Evidence that the gap may start a higher-timeframe reversal from major resistance.
      * Example: "the weekly supply zone rejected several prior rallies".
@@ -177,7 +167,6 @@ export interface GapDownAndGoDownPlan extends ShortMomentumPlan {
     previousInsideDay?: number,
 }
 export interface GapDownAndGoUpPlan extends LongMomentumPlan {
-    support: SupportResistanceArea,
     nearAboveSupport?: LevelArea,
     nearAboveKeyEventLevel?: number,
 }
@@ -206,12 +195,4 @@ export interface LevelArea {
     high: number,
     low: number,
     label?: string,
-}
-
-export interface SupportResistanceArea extends LevelArea {
-    /**
-     * Legacy setup boundary flag. Bookmap now uses direction.entryAreas for entry
-     * validation and chart zones; this flag does not restrict those manual areas.
-     */
-    requireEntryWithinRange?: boolean,
 }

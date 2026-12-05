@@ -1,3 +1,4 @@
+import * as EntryAreaRules from './entryAreaRules';
 import * as SelectedStop from './selectedStop';
 import { fallbackProfitReset, profitResetTargets } from '../trading/core/controllers/workflows.ts';
 import * as Chart from "../ui/chart";
@@ -352,6 +353,7 @@ export const swapPositionKeyPressed = async (symbol: string) => {
         return;
     }
     let oldPlan = symbolState.activeBasePlan;
+    if (EntryAreaRules.allowedEntryPrice(symbol, isLong, newEntryPrice, true, logTags) === undefined) return;
 
     let hasEntry = Models.hasEntryOrdersInSameDirection(symbol, isLong);
     if (hasEntry) {
@@ -462,6 +464,7 @@ export const reloadPartialAtMarket = async (symbol: string) => {
 const canReloadPartial = (
     symbol: string, isLong: boolean, quantity: number, entryPrice: number,
     stopOutPrice: number, logTags: Models.LogTags) => {
+    if (EntryAreaRules.allowedEntryPrice(symbol, isLong, entryPrice, false, logTags) === undefined) return false;
     let breakoutTradeState = TradingState.getBreakoutTradeState(symbol, isLong);
     let tradebookID = breakoutTradeState.submitEntryResult.tradeBookID;
     let activeTradebook = tradebookID
@@ -509,6 +512,9 @@ const canReloadPartial = (
 
 const reloadPartial = async (
     symbol: string, isLong: boolean, entryPrice: number, orderType: Models.OrderType, logTags: Models.LogTags) => {
+    const checkedPrice = EntryAreaRules.allowedEntryPrice(symbol, isLong, entryPrice, orderType === Models.OrderType.MARKET, logTags);
+    if (checkedPrice === undefined) return;
+    entryPrice = checkedPrice;
     const selected = SelectedStop.prepare(symbol, isLong, entryPrice, logTags);
     if (!selected) return;
     let stopOutPrice = selected.price;
@@ -653,6 +659,7 @@ export const addPullbackPartials = (symbol: string, isLong: boolean,
     for (let i = 0; i < entries.length; i++) {
         let pullbackEntry = entries[i];
         let pullbackExit = exits[i];
+        if (EntryAreaRules.allowedEntryPrice(symbol, isLong, pullbackEntry, false, logTags) === undefined) continue;
         Broker.submitEntryOrderWithBracket(
             symbol, quantity, isLong, Models.OrderType.LIMIT, pullbackEntry, pullbackExit, stopLoss, logTags
         )

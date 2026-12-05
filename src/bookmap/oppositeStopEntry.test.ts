@@ -1,3 +1,4 @@
+import * as AreaRules from '../trading/core/configuration/entryAreas.ts';
 import { SelectedStop, StopClaims } from '../trading/core/controllers/selectedStop.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import { createBracketedEquityEntry } from '../api/schwab/entryOrderFactory.ts';
 import { createClosingEquityOrder } from '../api/schwab/closingOrderFactory.ts';
 
 // Exercise the live entry handler and order flow with a recording broker only.
-function capture(isLong: boolean, opposite: boolean, quote: number, armed = true) {
+function capture(isLong: boolean, opposite: boolean, quote: number, armed = true, areas: unknown = [{ low: 0, high: 100 }], market = false) {
     const requests: any[] = [];
     const selection = new SelectedStop(), claims = new StopClaims(selection);
     if (armed) selection.select('AAPL', isLong ? 9 : 13);
@@ -21,6 +22,8 @@ function capture(isLong: boolean, opposite: boolean, quote: number, armed = true
             try { return claims.prepare(tags, symbol, side, entry); } catch { return undefined; }
         } },
         '../trading/core/algorithms/entrySizing': Sizing,
+        '../trading/core/configuration/entryAreas': AreaRules,
+        '../models/tradingPlans/tradingPlans': { getTradingPlans: () => ({ symbol: 'AAPL', long: { enabled: true, entryAreas: areas }, short: { enabled: true, entryAreas: areas } }) },
         '../models/models': {
             OrderType: { STOP: 'STOP', LIMIT: 'LIMIT' },
             getSymbolData: () => ({ bidPrice: quote, askPrice: quote }),
@@ -28,7 +31,7 @@ function capture(isLong: boolean, opposite: boolean, quote: number, armed = true
             getExitPairs: () => pairs, getEntryOrdersInSameDirection: () => [],
             getFixedQuantityFromInput: () => 20,
         },
-        '../firestore': { logInfo: () => {} },
+        '../firestore': { logInfo: () => {}, logError: () => {} },
         '../models/tradingState': { onPlaceBreakoutTrade: () => {} },
         '../config/config': { getProfileSettingsForSymbol: () => ({ isEquity: true }) },
         '../algorithms/takeProfit': { BatchCount: 10,
@@ -48,6 +51,7 @@ function capture(isLong: boolean, opposite: boolean, quote: number, armed = true
     const modules: Record<string, any> = {};
     const paths: Record<string, string> = {
         './orderFlow': '../controllers/orderFlow.ts',
+        './entryAreaRules': '../controllers/entryAreaRules.ts',
         '../utils/calculator': '../utils/calculator.ts',
         '../algorithms/riskManager': '../algorithms/riskManager.ts',
     };
@@ -65,7 +69,9 @@ function capture(isLong: boolean, opposite: boolean, quote: number, armed = true
     }
     // Risk sizing is fixed here; the production cent-offset helpers still run.
     load('../algorithms/riskManager').getAvailableBuyingPower = () => 1_000_000;
-    load('entryHandler', '../controllers/entryHandler.ts').breakoutEntryWithoutRules(
+    const handler = load('entryHandler', '../controllers/entryHandler.ts');
+    if (market) handler.marketEntryWithoutRules('AAPL', isLong, isLong ? 9 : 13, isLong ? 9 : 13, {}, 1, { planConfigs: { sizingCount: 10 } }, 'test');
+    else handler.breakoutEntryWithoutRules(
         'AAPL', isLong, 11, isLong ? 9 : 13, isLong ? 9 : 13, {}, 1,
         { planConfigs: { sizingCount: 10 } }, 'test', '');
     return requests;
@@ -93,4 +99,22 @@ for (const isLong of [false, true]) {
 
 for (const side of [false, true]) test(`missing selected stop blocks ${side ? 'long' : 'short'} before opposite-position changes`, () => {
     assert.deepEqual(capture(side, true, side ? 10 : 12, false), []);
+});
+
+for (const isLong of [true, false]) {
+    test(`entry areas block ${isLong ? 'long' : 'short'} before opposite stops or entries change`, () => {
+        assert.deepEqual(capture(isLong, true, isLong ? 10 : 12, true, []), []);
+        assert.deepEqual(capture(isLong, true, isLong ? 10 : 12, true, [{ low: 20, high: 30 }]), []);
+    });
+    test(`entry areas cap the ${isLong ? 'long' : 'short'} order buffer at its inclusive edge`, () => {
+        const price = 11;
+        const requests = capture(isLong, false, price, true, [{ low: price, high: price }]);
+        assert.equal(requests.length, 1);
+        assert.equal(requests[0].body.stopPrice, price);
+    });
+}
+
+for (const isLong of [true, false]) test(`market ${isLong ? 'long' : 'short'} quote outside entry areas blocks before flattening`, () => {
+    const areas = [{ low: isLong ? 9.9 : 11.9, high: isLong ? 10.1 : 12.1 }];
+    assert.deepEqual(capture(isLong, true, isLong ? 10.2 : 11.8, true, areas, true), []);
 });

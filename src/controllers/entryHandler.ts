@@ -1,3 +1,4 @@
+import * as EntryAreaRules from './entryAreaRules';
 import * as Models from '../models/models';
 import * as Helper from '../utils/helper';
 import * as Firestore from '../firestore';
@@ -67,6 +68,7 @@ export const breakoutEntryWithoutRules = (symbol: string, isLong: boolean,
     entryParameters?: Models.TradebookEntryParameters
 ) => {
     entryPrice = Calculator.updateStopPriceFromCurrentQuote(symbol, entryPrice, isLong);
+    if (EntryAreaRules.allowedEntryPrice(symbol, isLong, entryPrice, false, logTags) === undefined) return;
     const selected = SelectedStop.prepare(symbol, isLong, entryPrice, logTags);
     if (!selected) return;
     stopOutPrice = riskLevel = selected.price;
@@ -102,6 +104,9 @@ export const marketEntryWithoutRules = (symbol: string, isLong: boolean,
     let bookmapEstimatedEntryPrice = entryParameters?.bookmapEstimatedEntryPrice;
     let estimatedEntryPrice = Calculator.selectMarketEntryEstimate(
         viteAppEstimatedEntryPrice, bookmapEstimatedEntryPrice, isLong) ?? viteAppEstimatedEntryPrice;
+    const checkedPrice = EntryAreaRules.allowedEntryPrice(symbol, isLong, estimatedEntryPrice, true, logTags);
+    if (checkedPrice === undefined) return;
+    estimatedEntryPrice = checkedPrice;
     const selected = SelectedStop.prepare(symbol, isLong, estimatedEntryPrice, logTags);
     if (!selected) return;
     stopOutPrice = riskLevel = selected.price;

@@ -75,7 +75,7 @@ export const checkBasicGlobalEntryRules = (symbol: string, isLong: boolean,
     const decision = evaluateEntryPriceAndVolumeRules({
         isLong, entryPrice, initialSize, openPrice, secondsSinceMarketOpen,
         vwap: Models.getCurrentVwap(symbol), atr: topPlan.atr.average,
-        watchAreas: topPlan.analysis.watchAreas, noTradeZones: topPlan.analysis.noTradeZones,
+        watchAreas: topPlan.analysis.watchAreas,
         volumes: Models.getVolumesSinceOpen(symbol).map(volume => volume.value),
     });
     // The distance reduction is independent; later volume/VWAP reductions use initialSize.

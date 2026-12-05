@@ -1,3 +1,5 @@
+import * as Calculator from '../utils/calculator';
+import * as EntryAreaRules from './entryAreaRules';
 import * as SelectedStop from './selectedStop';
 import { fixedSharesFromMethod, FIXED_SHARE_PARTIALS } from '../trading/core/algorithms/entrySizing';
 import { buyingPowerTargets } from '../trading/core/controllers/workflows';
@@ -20,6 +22,7 @@ export const submitAddPartial = async (
     symbol: string, entryPrice: number, stopOutPrice: number, isLong: boolean, quantity: number,
     orderType: Models.OrderType, logTags: Models.LogTags,
 ) => {
+    entryPrice = EntryAreaRules.requireEntryPrice(symbol, isLong, entryPrice, orderType === Models.OrderType.MARKET);
     // use 5R for target because sometimes reload at very close to stop price
     let targetPrice = getTargetPriceForReload(symbol, isLong, entryPrice, stopOutPrice);
     Broker.submitEntryOrderWithBracket(
@@ -137,6 +140,7 @@ export const submitEntryOrdersWithFixedRisk = (
     bookmapOrderbook?: Models.BookmapOrderbookSnapshot,
     partialsCount: number = TakeProfit.BatchCount
 ) => {
+    entryPrice = EntryAreaRules.requireEntryPrice(symbol, isLong, entryPrice, orderType === Models.OrderType.MARKET);
     let isEquity = Config.getProfileSettingsForSymbol(symbol).isEquity;
     let afterSplippage = addSlippage(symbol, isLong, entryPrice, stopOutPrice, isEquity);
     entryPrice = afterSplippage.entryPrice;
@@ -158,6 +162,7 @@ export const submitEntryOrdersWithFixedQuantity = (
     partialsCount: number = TakeProfit.BatchCount,
     exactQuantity = false
 ) => {
+    entryPrice = EntryAreaRules.requireEntryPrice(symbol, isLong, entryPrice, orderType === Models.OrderType.MARKET);
     let isEquity = Config.getProfileSettingsForSymbol(symbol).isEquity;
     let afterSplippage = addSlippage(symbol, isLong, entryPrice, stopOutPrice, isEquity);
     entryPrice = afterSplippage.entryPrice;
@@ -172,6 +177,7 @@ export const submitEntryOrdersWithFixedQuantity = (
 };
 
 const addSlippage = (symbol: string, isLong: boolean, entryPrice: number, stopOutPrice: number, isEquity: boolean) => {
+    const originalEntry = entryPrice;
     if (isEquity) {
         // add 1 cent for slippage
         if (isLong) {
@@ -180,6 +186,7 @@ const addSlippage = (symbol: string, isLong: boolean, entryPrice: number, stopOu
             entryPrice = RiskManager.minusCents(entryPrice, 1);
         }
     }
+    entryPrice = EntryAreaRules.bufferedEntryPrice(symbol, isLong, originalEntry, entryPrice);
     return {
         "entryPrice": entryPrice,
         "stopOutPrice": stopOutPrice,
@@ -192,6 +199,7 @@ export const submitEntryOrders = (symbol: string, isLong: boolean,
     logTags: Models.LogTags,
     orderIdToReplace: string, exactQuantity = false) => {
 
+    EntryAreaRules.requireEntryPrice(symbol, isLong, entryPrice, orderType === Models.OrderType.MARKET);
     const allocation = exactQuantity
         ? { targets: profitTargets, totalQuantity: profitTargets.reduce((sum, target) => sum + target.quantity, 0), insufficient: false }
         : buyingPowerTargets(profitTargets, entryPrice, RiskManager.getAvailableBuyingPower());
@@ -355,6 +363,9 @@ export const replaceEntryWithNewStopByCancelAndResubmit = (symbol: string, isLon
     entryPrice: number, newStopLoss: number,
     initialSizeMultiplier: number, plan: TradingPlansModels.BasePlan,
     tradebookID: string, logTags: Models.LogTags) => {
+    const checked = EntryAreaRules.allowedEntryPrice(symbol, isLong, Calculator.updateStopPriceFromCurrentQuote(symbol, entryPrice, isLong), false, logTags);
+    if (checked === undefined) return;
+    entryPrice = checked;
     if (!SelectedStop.prepare(symbol, isLong, entryPrice, logTags)) return;
     Firestore.logDebug('update entry orders by cancel and resubmit', logTags);
     Broker.cancelBreakoutEntryOrders(symbol);

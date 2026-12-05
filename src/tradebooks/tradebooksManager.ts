@@ -22,26 +22,26 @@ const isDirectionEnabled = (directionPlan: TradingPlansModels.SingleDirectionPla
 
 export const createTradebooksForGapAndGo = (symbol: string, gapAndGoPlan: TradingPlansModels.GapAndGoPlan, tradebooksMap: Map<string, Tradebook>) => {
     let gapGiveAndGo = new BookmapWallReversal(
-        symbol, TradebookID.GapGiveAndGoBookmapReversal, gapAndGoPlan, gapAndGoPlan.support,
+        symbol, TradebookID.GapGiveAndGoBookmapReversal, gapAndGoPlan,
     );
     tradebooksMap.set(TradebookID.GapGiveAndGoBookmapReversal, gapGiveAndGo);
 };
 export const createTradebooksForGapAndCrap = (symbol: string, gapAndCrapPlan: TradingPlansModels.GapAndCrapPlan, tradebooksMap: Map<string, Tradebook>) => {
     let bookmapReversal1 = new BookmapWallReversal(
-        symbol, TradebookID.GapAndCrapOfferStepDownReappear, gapAndCrapPlan, gapAndCrapPlan.resistance);
+        symbol, TradebookID.GapAndCrapOfferStepDownReappear, gapAndCrapPlan);
     tradebooksMap.set(bookmapReversal1.getID(), bookmapReversal1);
 
 }
 
 export const createTradebooksForGapDownAndGoDown = (symbol: string, gapPlan: TradingPlansModels.GapDownAndGoDownPlan, tradebooksMap: Map<string, Tradebook>) => {
     let gapDownAndGoDownBookmapReversal1 = new BookmapWallReversal(
-        symbol, TradebookID.GapDownAndGoDownOfferStepDownReappear, gapPlan, gapPlan.resistance);
+        symbol, TradebookID.GapDownAndGoDownOfferStepDownReappear, gapPlan);
     tradebooksMap.set(gapDownAndGoDownBookmapReversal1.getID(), gapDownAndGoDownBookmapReversal1);
 }
 
 export const createTradebooksForGapDownAndGoUp = (symbol: string, gapPlan: TradingPlansModels.GapDownAndGoUpPlan, tradebooksMap: Map<string, Tradebook>) => {
     let gapDownAndGoUpBookmapWallReversal = new BookmapWallReversal(
-        symbol, TradebookID.GapDownAndGoUpBookmapReversal, gapPlan, gapPlan.support);
+        symbol, TradebookID.GapDownAndGoUpBookmapReversal, gapPlan);
     tradebooksMap.set(gapDownAndGoUpBookmapWallReversal.getID(), gapDownAndGoUpBookmapWallReversal);
 }
 
@@ -49,41 +49,21 @@ export const createTradebooksForRangeBoundReversal = (
     symbol: string,
     rangeBoundPlan: TradingPlansModels.RangeBoundReversalPlan,
     tradebooksMap: Map<string, Tradebook>) => {
-    let rawSupport = rangeBoundPlan.support;
-    let rawResistance = rangeBoundPlan.resistance;
-    if (!rawSupport || !Number.isFinite(rawSupport.low) || !Number.isFinite(rawSupport.high) ||
-        !rawResistance || !Number.isFinite(rawResistance.low) || !Number.isFinite(rawResistance.high)) {
-        return;
+    const plan = TradingPlans.getTradingPlans(symbol);
+    if (plan.long.enabled !== false) {
+        const bidReversal = new BookmapWallReversal(symbol, TradebookID.RangeBoundBidReversal, rangeBoundPlan);
+        tradebooksMap.set(bidReversal.getID(), bidReversal);
     }
-    let support: TradingPlansModels.SupportResistanceArea = {
-        ...rawSupport,
-        low: Math.min(rawSupport.low, rawSupport.high),
-        high: Math.max(rawSupport.low, rawSupport.high),
-    };
-    let resistance: TradingPlansModels.SupportResistanceArea = {
-        ...rawResistance,
-        low: Math.min(rawResistance.low, rawResistance.high),
-        high: Math.max(rawResistance.low, rawResistance.high),
-    };
-    if (support.low <= 0 || support.low === support.high ||
-        resistance.low <= 0 || resistance.low === resistance.high ||
-        support.high >= resistance.low) {
-        return;
+    if (plan.short.enabled !== false) {
+        const offerRejection = new BookmapWallReversal(symbol, TradebookID.RangeBoundOfferReversal, rangeBoundPlan);
+        tradebooksMap.set(offerRejection.getID(), offerRejection);
     }
-
-    let bidReversal = new BookmapWallReversal(
-        symbol, TradebookID.RangeBoundBidReversal, rangeBoundPlan, support);
-    tradebooksMap.set(bidReversal.getID(), bidReversal);
-
-    let offerRejection = new BookmapWallReversal(
-        symbol, TradebookID.RangeBoundOfferReversal, rangeBoundPlan, resistance);
-    tradebooksMap.set(offerRejection.getID(), offerRejection);
 }
 
 export const createAllTradebooks = (symbol: string) => {
     const tradebooksMap = new Map<string, Tradebook>();
     for (const definition of createTradebookDefinitions(TradingPlans.getTradingPlans(symbol))) {
-        tradebooksMap.set(definition.tradebookID, new BookmapWallReversal(symbol, definition.tradebookID, definition.basePlan, definition.entryArea));
+        tradebooksMap.set(definition.tradebookID, new BookmapWallReversal(symbol, definition.tradebookID, definition.basePlan));
     }
     return tradebooksMap;
 };

@@ -50,20 +50,25 @@ store('core update changes active and captured plan', saved, [['updateCorePlan',
 store('bad core count rejected', saved, [['updateCorePlan', 'AAPL', true, 14, 8]]);
 store('core target wrong direction rejected', saved, [['updateCorePlan', 'AAPL', true, 9, 2]]);
 const finalTargets = [{ partialCount: 5, rrr: 1, level: 0, atr: 0, text: 'first' }, { partialCount: 5, rrr: 2, level: 0, atr: 0, text: 'second' }];
-const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 }, watchAreas: [], noTradeZones: [] }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, firstTargetToAdd: 'vwap', finalTargets, gapAndGoPlan: { ...entry.basePlan, support: { low: 9, high: 10 }, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
+const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 }, watchAreas: [] }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, firstTargetToAdd: 'vwap', finalTargets, gapAndGoPlan: { ...entry.basePlan, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
 add('valid plan with live add target before history loads', 'config', 'validateTradingPlan', [plan]);
 const automaticLongPlan = { ...plan, long: { ...plan.long, firstTargetToAdd: '-1' } };
-const automaticShortPlan = { ...plan, symbol: 'PCVX', long: { ...plan.long, enabled: false }, short: { enabled: true, firstTargetToAdd: '-1', finalTargets, gapAndCrapPlan: { ...entry.basePlan, resistance: { low: 11, high: 12 }, earnings: true } } };
+const automaticShortPlan = { ...plan, symbol: 'PCVX', long: { ...plan.long, enabled: false }, short: { enabled: true, firstTargetToAdd: '-1', finalTargets, gapAndCrapPlan: { ...entry.basePlan, earnings: true } } };
 add('missing core thesis', 'config', 'validateTradingPlan', [{ ...plan, corePlan: 'short' }]);
 add('missing analysis', 'config', 'validateTradingPlan', [{ ...plan, analysis: {} }]);
 add('missing atr', 'config', 'validateTradingPlan', [{ ...plan, atr: {} }]);
 add('missing rationale', 'config', 'validateTradingPlan', [{ ...plan, long: { ...plan.long, gapAndGoPlan: { ...plan.long.gapAndGoPlan, recentPullback: 0 } } }]);
-add('entry flag must be boolean', 'config', 'validateTradingPlan', [{ ...plan, long: { ...plan.long, gapAndGoPlan: { ...plan.long.gapAndGoPlan, support: { low: 9, high: 10, requireEntryWithinRange: 'false' } } } }]);
+add('manual entry areas must have finite ordered bounds', 'config', 'validateTradingPlan', [{ ...plan, long: { ...plan.long, entryAreas: [{ low: 11, high: 10 }] } }]);
+const noLegacyBounds = structuredClone(plan);
+noLegacyBounds.long.entryAreas = [{ low: 9, high: 11 }];
+assert.equal(Config.validateTradingPlan(noLegacyBounds), '');
+assert.equal(Config.createTradebookDefinitions(noLegacyBounds).length, 1);
 add('missing final targets', 'config', 'validateTradingPlan', [{ ...plan, long: { ...plan.long, finalTargets: [] } }]);
 add('tradebook definitions', 'config', 'createTradebookDefinitions', [plan]);
-const range = { ...entry.basePlan, support: { low: 9, high: 8, requireEntryWithinRange: true }, resistance: { low: 11, high: 12 }, previousConsolidationArea: { low: 8, high: 12 } };
-add('range normalized and constructed even for disabled directions', 'config', 'createTradebookDefinitions', [{ ...plan, long: { enabled: false }, rangeBoundReversalPlan: range }]);
-add('range overlap rejected', 'config', 'validateTradingPlan', [{ ...plan, rangeBoundReversalPlan: { ...range, resistance: { low: 8, high: 10 } } }]);
+const range = { ...entry.basePlan, previousConsolidationArea: { low: 8, high: 12 } };
+add('disabled directions do not construct range entries', 'config', 'createTradebookDefinitions', [{ ...plan, long: { enabled: false }, rangeBoundReversalPlan: range }]);
+add('range reversal needs no support or resistance bounds', 'config', 'validateTradingPlan', [{ ...plan, rangeBoundReversalPlan: range }]);
+assert.equal(Config.createTradebookDefinitions({ ...plan, long: { ...plan.long, enabled: false }, rangeBoundReversalPlan: range }).length, 0);
 add('stock selections config', 'config', 'readTradingConfig', [{ plans: [plan], stockSelections: ['AAPL'], activeProfileName: 'schwab' }]);
 const secondPlan = { ...automaticShortPlan, symbol: 'TSLA' };
 const twoStockConfig = { plans: [plan, secondPlan], stockSelections: ['AAPL', 'TSLA'], activeProfileName: 'schwab' };
@@ -122,8 +127,6 @@ add('no initial quantity partial fallback', 'workflow', 'completedPartials', [0,
 for (const input of fixtures.filter(f => f.kind === 'inputs')) {
     const args = structuredClone(input.args), view = { type: 'account_ready', symbol: args[0], timestamp: args[10], plan: args[1], market: args[2], account: args[4], ledger: args[5], state: args[6], policy: { ...args[12], coreTargetEnabled: true }, history: { dailyBars: [{ high: 12, low: 8, close: 10 }] } };
     view.plan.keyLevels = { otherLevels: [{ price: 10.5, label: 'key' }, { price: 10.5, label: 'duplicate' }, { price: -1 }], zones: [{ low: 11, high: 9, label: 'zone', color: 'red' }, { low: 9, high: 11 }, { low: 0, high: 1 }] };
-    // Browser and native views have different default zone labels; use an explicit shared label.
-    view.plan.long.gapAndGoPlan.support.label = 'support';
     view.plan.analysis.waitForBidRetest = 'yes'; view.plan.analysis.waitForOfferRetest = 'warning';
     view.account.executions = { AAPL: [{ price: 11, quantity: 30, isBuy: false, positionEffectIsOpen: false, timestamp: args[10] }] };
     const projected = add('local views: ' + input.name, 'views', 'nativeViews', [view]);

@@ -1,3 +1,5 @@
+import * as AreaRules from '../trading/core/configuration/entryAreas.ts';
+import { checkEntryAreas } from '../trading/core/configuration/entryAreas.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -49,11 +51,15 @@ test('native entry fixtures agree with production risk, rule, target and bracket
         assert.equal(decision.multiplier * methodMultiplier, entry.multiplier, fixture.name);
     }
 });
-test('entry area and no-trade-zone boundary behavior remains precise', () => {
-    const input = { isLong: true, entryPrice: 10, initialSize: 1, openPrice: 10, secondsSinceMarketOpen: 100,
-        vwap: 10, atr: 1, watchAreas: [], noTradeZones: [{ low: 10, high: 11 }], volumes: [] };
-    assert.equal(evaluateEntryPriceAndVolumeRules(input).multiplier, 1);
-    assert.equal(evaluateEntryPriceAndVolumeRules({ ...input, entryPrice: 10.01 }).multiplier, 0);
+test('entry areas include both bounds and reject gaps and empty directions', () => {
+    const areas = [{ low: 10, high: 11 }, { low: 12, high: 13 }];
+    for (const isLong of [true, false]) {
+        for (const price of [10, 10.01, 11, 12, 13]) assert.doesNotThrow(() => checkEntryAreas(areas, price, isLong));
+        for (const price of [9.99, 11.01, 11.99, 13.01]) assert.throws(() => checkEntryAreas(areas, price, isLong));
+        assert.throws(() => checkEntryAreas([], 10, isLong));
+        assert.throws(() => checkEntryAreas(undefined, 10, isLong));
+        assert.throws(() => checkEntryAreas([{ low: 11, high: 10 }], 10, isLong));
+    }
 });
 
 test('configured share options preserve order and ten integer partials', () => {
@@ -94,6 +100,7 @@ test('live ViteApp share buttons submit exact quantities and ten partials', () =
     const flow: any = {}, requests: any[] = [];
     const mocks: Record<string, any> = {
         '../trading/core/algorithms/entrySizing': Sizing,
+        './entryAreaRules': { requireEntryPrice: (_: string, side: boolean, price: number) => { AreaRules.checkEntryAreas([{ low: 9, high: 11 }], price, side); return price; }, bufferedEntryPrice: (_: string, side: boolean, price: number, buffered: number) => AreaRules.entryAreaOrderPrice([{ low: 9, high: 11 }], price, buffered, side) },
         '../models/models': { OrderType: { STOP: 'STOP', LIMIT: 'LIMIT', MARKET: 'MARKET' }, getCurrentPrice: () => 10, getFixedQuantityFromInput: () => 999 },
         '../config/config': { getProfileSettingsForSymbol: () => ({ isEquity: true }) },
         '../firestore': { logInfo: () => {} },
@@ -111,5 +118,26 @@ test('live ViteApp share buttons submit exact quantities and ten partials', () =
         assert.equal(request.targets.length, 10);
         assert.equal(plan.planConfigs.sizingCount, 10);
         assert.equal(request.type, market ? 'MARKET' : 'STOP');
+    }
+});
+
+test('live wall-reversal entries use manual areas instead of setup support or resistance', () => {
+    const compiled = ts.transpileModule(readFileSync(new URL('../tradebooks/bookmapWallReversal.ts', import.meta.url), 'utf8'),
+        { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } });
+    const exported: any = {};
+    const plan: any = { long: { entryAreas: [{ low: 20, high: 21 }] }, short: { entryAreas: [{ low: 20, high: 21 }] } };
+    const mocks: Record<string, any> = {
+        './baseTradebook': { Tradebook: class {} },
+        '../trading/core/configuration/entryAreas': AreaRules,
+        '../models/tradingPlans/tradingPlans': { getTradingPlans: () => plan },
+    };
+    new Function('require', 'exports', compiled.outputText)((id: string) => mocks[id] ?? {}, exported);
+    for (const isLong of [true, false]) {
+        const book = Object.create(exported.BookmapWallReversal.prototype);
+        Object.assign(book, { symbol: 'AAPL', isLong, entryArea: { low: 9, high: 11, requireEntryWithinRange: true } });
+        assert.equal(book.getAllowedReasonForEntryPrice(20).allowed, true);
+        assert.equal(book.getAllowedReasonForEntryPrice(10).allowed, false);
+        plan[isLong ? 'long' : 'short'].entryAreas = [];
+        assert.equal(book.getAllowedReasonForEntryPrice(20).allowed, false);
     }
 });

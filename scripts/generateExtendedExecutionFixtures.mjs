@@ -36,8 +36,8 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
     const tradeState = isLong => ({ initialQuantity: direction(isLong).initialQuantity,
         submitEntryResult: { tradeBookID: direction(isLong).tradebookID },
         plan: { planConfigs: { sizingCount: direction(isLong).partialsCount } } });
-    const plan = { atr: { average: context.atr },
-        analysis: { watchAreas: context.watchAreas, noTradeZones: context.noTradeZones } };
+    const plan = { symbol: 'AAPL', long: { enabled: true, entryAreas: context.longEntryAreas ?? [{ low: 0, high: 999999 }] }, short: { enabled: true, entryAreas: context.shortEntryAreas ?? [{ low: 0, high: 999999 }] }, atr: { average: context.atr },
+        analysis: { watchAreas: context.watchAreas } };
     const model = {
         OrderType: { MARKET: 'MARKET', STOP: 'STOP', LIMIT: 'LIMIT' },
         getPositionNetQuantity: () => state.netQuantity,
@@ -57,7 +57,7 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
         getWatchlist: () => [],
     };
     // Names expected by the live symbol-data readers.
-    Object.assign(context, { premktHigh: context.premarketHigh, premktLow: context.premarketLow });
+    Object.assign(context, { premktHigh: context.premarketHigh, premktLow: context.premarketLow, askPrice: state.ask, bidPrice: state.bid });
     const helper = {
         roundPrice: (_, value) => Math.round(value * 100) / 100,
         getCurrentMarketTime: () => new Date(0), getSecondsSinceMarketOpen: () => context.secondsSinceMarketOpen,
@@ -85,8 +85,8 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
             const def = context.definitions.find(item => item.tradebookID === id);
             if (!def) return undefined;
             return { getAllowedReasonForEntryPrice: value => {
-                const { low, high, requireEntryWithinRange } = def.entryArea;
-                return { allowed: requireEntryWithinRange ? value >= low && value <= high : def.isLong ? value >= low : value <= high, reason: 'entry boundary' };
+                const areas = def.isLong ? plan.long.entryAreas : plan.short.entryAreas;
+                return { allowed: areas.some(area => value >= area.low && value <= area.high), reason: 'entry areas' };
             }, getAllowedReasonToAddPartial: () => ({ allowed: true }) };
         } },
         'ui/chart': { getStopLossPrice: (_, isLong) => context[isLong ? 'customStopLong' : 'customStopShort'] || context[isLong ? 'lowOfDay' : 'highOfDay'],
@@ -118,7 +118,7 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
         },
     };
     const real = new Set(['controllers/handler', 'controllers/orderFlow', 'controllers/entryHandler',
-        'controllers/entryRulesChecker', 'algorithms/riskManager', 'algorithms/riskSizing', 'trading/core/algorithms/riskSizing', 'trading/core/algorithms/entrySizing', 'trading/core/controllers/workflows', 'trading/core/marketdata/marketClock', 'tradebooks/tradebookIds']);
+        'controllers/entryRulesChecker', 'controllers/entryAreaRules', 'trading/core/configuration/entryAreas', 'algorithms/riskManager', 'algorithms/riskSizing', 'trading/core/algorithms/riskSizing', 'trading/core/algorithms/entrySizing', 'trading/core/controllers/workflows', 'trading/core/marketdata/marketClock', 'tradebooks/tradebookIds']);
     const rules = {
         isOverDailyMaxLoss: () => context.realizedPnl <= -context.dailyMaxLoss,
     };
@@ -136,6 +136,7 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
     }
     const handler = load('controllers/handler');
     if (key === 'KeyA') await handler.reloadPartialPressed('AAPL', shift, price);
+    else if (key === 'RefreshEntryStop') load('controllers/orderFlow').replaceEntryWithNewStopByCancelAndResubmit('AAPL', true, 10, 9, 1, context.activeBasePlan, '', {});
     else await handler.swapPositionKeyPressed('AAPL');
     while (timers.length) timers.shift()();
     fixtures.push({ name, state, action: { symbol: 'AAPL', keyCode: key, shiftKey: shift, price }, requests, error: requests.length === 0, messages });
@@ -150,7 +151,7 @@ await capture('short market reload', 'KeyA', state => {
 await capture('reload cancels earliest when four entries exist', 'KeyA', state => {
     state.entries = [1, 2, 3, 4].map(number => ({ orderID: `${number}`, orderType: 'LIMIT', quantity: 10, price: 9.8, exitStopPrice: 9.5, isBuy: true }));
 }, true);
-await capture('reload boundary blocks low risk override', 'KeyA', state => { state.entryContext.definitions[0].entryArea.low = 11; }, true);
+await capture('reload boundary blocks low risk override', 'KeyA', state => { state.entryContext.longEntryAreas = [{ low: 11, high: 12 }]; }, true);
 await capture('reload low risk overrides tighten discipline', 'KeyA', state => { state.entryContext.longState.stopTightenPhase = 'needs_tighten'; }, true);
 await capture('reload high risk requires tightening', 'KeyA', state => {
     state.pairs.forEach(pair => { pair.STOP.price = 8.9; }); state.entryContext.longState.stopTightenPhase = 'needs_tighten';
@@ -189,6 +190,29 @@ await capture('swap pending entry keeps final pair', 'KeyW', state => {
 });
 await capture('swap requires active plan', 'KeyW', state => { delete state.entryContext.activeBasePlan; });
 await capture('swap requires position', 'KeyW', state => { state.netQuantity = 0; state.pairs = []; });
+// Entry areas precede low-risk overrides, missing tradebooks, and closing/canceling mutations.
+for (const isLong of [true, false]) for (const market of [true, false]) {
+    await capture(`${isLong ? 'long' : 'short'} ${market ? 'market' : 'limit'} reload blocks empty areas before low-risk override`, 'KeyA', state => {
+        state.netQuantity = isLong ? 1000 : -1000;
+        state.entryContext.reloadIsLong = isLong;
+        state.entryContext[isLong ? 'longEntryAreas' : 'shortEntryAreas'] = [];
+        state.entryContext[isLong ? 'longState' : 'shortState'].tradebookID = 'missing';
+        state.entryContext.allowAddIfBelow = 1000000;
+    }, market);
+    assert.equal(fixtures.at(-1).requests.length, 0);
+}
+await capture('market reload blocks executable ask outside area', 'KeyA', state => {
+    state.ask = 10.2; state.entryContext.longEntryAreas = [{ low: 9.9, high: 10.1 }];
+}, true);
+assert.equal(fixtures.at(-1).requests.length, 0);
+await capture('reload blocks gap between allowed areas', 'KeyA', state => {
+    state.entryContext.longEntryAreas = [{ low: 9, high: 9.99 }, { low: 10.01, high: 11 }];
+}, true);
+assert.equal(fixtures.at(-1).requests.length, 0);
+await capture('swap blocks empty reentry areas before closing', 'KeyW', state => { state.entryContext.longEntryAreas = []; });
+assert.equal(fixtures.at(-1).requests.length, 0);
+await capture('pending replacement blocks empty areas before canceling', 'RefreshEntryStop', state => { state.entryContext.longEntryAreas = []; });
+assert.equal(fixtures.at(-1).requests.length, 0);
 const output = JSON.stringify(fixtures, null, 2) + '\n';
 // Java has its own target-allocation fixtures; stop-selection parity is tested separately.
 for (const file of ['src/bookmap/extended-execution-fixtures.json']) {

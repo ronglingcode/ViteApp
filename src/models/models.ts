@@ -2111,31 +2111,8 @@ export enum TradebookFamilyName {
 
 
 export const getRequirementPrice = (symbol: string, isLong: boolean) => {
-    let price = 0;
     const plan = TradingPlans.getTradingPlans(symbol);
-
-    if (isLong) {
-        if (plan.rangeBoundReversalPlan) {
-            price = plan.rangeBoundReversalPlan.support.low;
-        }
-        let longPlan = plan.long;
-        if (longPlan.gapAndGoPlan) {
-            price = longPlan.gapAndGoPlan.support.low;
-        }
-        if (longPlan.gapDownAndGoUpPlan) {
-            price = longPlan.gapDownAndGoUpPlan.support.low;
-        }
-    } else {
-        if (plan.rangeBoundReversalPlan) {
-            price = plan.rangeBoundReversalPlan.resistance.high;
-        }
-        let shortPlan = plan.short;
-        if (shortPlan.gapAndCrapPlan) {
-            price = shortPlan.gapAndCrapPlan.resistance.high;
-        }
-        if (shortPlan.gapDownAndGoDownPlan) {
-            price = shortPlan.gapDownAndGoDownPlan.resistance.high;
-        }
-    }
-    return price;
+    const areas = (isLong ? plan.long : plan.short).entryAreas ?? [];
+    if (areas.length === 0) return 0;
+    return isLong ? Math.min(...areas.map(area => area.low)) : Math.max(...areas.map(area => area.high));
 }

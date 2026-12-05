@@ -2307,8 +2307,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -2346,10 +2345,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -2373,8 +2368,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -2412,10 +2406,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -2472,10 +2462,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -2499,8 +2485,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {},
         "vwapCorrection": {
@@ -2536,10 +2521,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -2563,8 +2544,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -2602,10 +2582,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 0
           }
         },
@@ -2618,7 +2594,7 @@
     "result": "AAPL missing one reason set for gapAndGoPlan"
   },
   {
-    "name": "entry flag must be boolean",
+    "name": "manual entry areas must have finite ordered bounds",
     "kind": "config",
     "method": "validateTradingPlan",
     "args": [
@@ -2629,8 +2605,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -2668,13 +2643,14 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10,
-              "requireEntryWithinRange": "false"
-            },
             "recentPullback": 10
-          }
+          },
+          "entryAreas": [
+            {
+              "low": 11,
+              "high": 10
+            }
+          ]
         },
         "short": {
           "enabled": false,
@@ -2682,7 +2658,7 @@
         }
       }
     ],
-    "result": "AAPL gapAndGoPlan support requireEntryWithinRange must be a boolean"
+    "result": "AAPL long entryAreas [0] low must be <= high"
   },
   {
     "name": "missing final targets",
@@ -2696,8 +2672,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -2720,10 +2695,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -2747,8 +2718,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -2786,10 +2756,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -2813,21 +2779,14 @@
           "coreCount": 3,
           "runnerCount": 0,
           "runnerTriggerCondition": "",
-          "support": {
-            "low": 9,
-            "high": 10
-          },
           "recentPullback": 10
         },
-        "entryArea": {
-          "low": 9,
-          "high": 10
-        }
+        "entryAreas": []
       }
     ]
   },
   {
-    "name": "range normalized and constructed even for disabled directions",
+    "name": "disabled directions do not construct range entries",
     "kind": "config",
     "method": "createTradebookDefinitions",
     "args": [
@@ -2838,8 +2797,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -2865,15 +2823,6 @@
           "coreCount": 3,
           "runnerCount": 0,
           "runnerTriggerCondition": "",
-          "support": {
-            "low": 9,
-            "high": 8,
-            "requireEntryWithinRange": true
-          },
-          "resistance": {
-            "low": 11,
-            "high": 12
-          },
           "previousConsolidationArea": {
             "low": 8,
             "high": 12
@@ -2881,76 +2830,10 @@
         }
       }
     ],
-    "result": [
-      {
-        "tradebookID": "RangeBoundBidReversal",
-        "isLong": true,
-        "enabled": true,
-        "basePlan": {
-          "planConfigs": {
-            "requireReversal": true,
-            "sizingCount": 5
-          },
-          "coreTarget": 13,
-          "coreCount": 3,
-          "runnerCount": 0,
-          "runnerTriggerCondition": "",
-          "support": {
-            "low": 9,
-            "high": 8,
-            "requireEntryWithinRange": true
-          },
-          "resistance": {
-            "low": 11,
-            "high": 12
-          },
-          "previousConsolidationArea": {
-            "low": 8,
-            "high": 12
-          }
-        },
-        "entryArea": {
-          "low": 8,
-          "high": 9,
-          "requireEntryWithinRange": true
-        }
-      },
-      {
-        "tradebookID": "RangeBoundOfferReversal",
-        "isLong": false,
-        "enabled": true,
-        "basePlan": {
-          "planConfigs": {
-            "requireReversal": true,
-            "sizingCount": 5
-          },
-          "coreTarget": 13,
-          "coreCount": 3,
-          "runnerCount": 0,
-          "runnerTriggerCondition": "",
-          "support": {
-            "low": 9,
-            "high": 8,
-            "requireEntryWithinRange": true
-          },
-          "resistance": {
-            "low": 11,
-            "high": 12
-          },
-          "previousConsolidationArea": {
-            "low": 8,
-            "high": 12
-          }
-        },
-        "entryArea": {
-          "low": 11,
-          "high": 12
-        }
-      }
-    ]
+    "result": []
   },
   {
-    "name": "range overlap rejected",
+    "name": "range reversal needs no support or resistance bounds",
     "kind": "config",
     "method": "validateTradingPlan",
     "args": [
@@ -2961,8 +2844,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -3000,10 +2882,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -3020,15 +2898,6 @@
           "coreCount": 3,
           "runnerCount": 0,
           "runnerTriggerCondition": "",
-          "support": {
-            "low": 9,
-            "high": 8,
-            "requireEntryWithinRange": true
-          },
-          "resistance": {
-            "low": 8,
-            "high": 10
-          },
           "previousConsolidationArea": {
             "low": 8,
             "high": 12
@@ -3036,7 +2905,7 @@
         }
       }
     ],
-    "result": "AAPL range bound reversal support zone must be below resistance zone"
+    "result": ""
   },
   {
     "name": "stock selections config",
@@ -3052,8 +2921,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -3091,10 +2959,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -3119,8 +2983,7 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
-            "noTradeZones": []
+            "watchAreas": []
           },
           "atr": {
             "average": 1
@@ -3158,10 +3021,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             }
           },
@@ -3195,8 +3054,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -3234,10 +3092,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -3253,8 +3107,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -3292,10 +3145,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -3327,10 +3176,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "resistance": {
-                  "low": 11,
-                  "high": 12
-                },
                 "earnings": true
               }
             }
@@ -3352,8 +3197,7 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
-            "noTradeZones": []
+            "watchAreas": []
           },
           "atr": {
             "average": 1
@@ -3391,10 +3235,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             }
           },
@@ -3410,8 +3250,7 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
-            "noTradeZones": []
+            "watchAreas": []
           },
           "atr": {
             "average": 1
@@ -3449,10 +3288,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             }
           },
@@ -3484,10 +3319,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "resistance": {
-                "low": 11,
-                "high": 12
-              },
               "earnings": true
             }
           }
@@ -3518,8 +3349,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -3557,10 +3387,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -3576,8 +3402,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -3615,10 +3440,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -3634,8 +3455,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -3673,10 +3493,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -3692,8 +3508,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -3731,10 +3546,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -3762,8 +3573,7 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
-            "noTradeZones": []
+            "watchAreas": []
           },
           "atr": {
             "average": 1
@@ -3801,10 +3611,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             }
           },
@@ -3820,8 +3626,7 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
-            "noTradeZones": []
+            "watchAreas": []
           },
           "atr": {
             "average": 1
@@ -3859,10 +3664,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             }
           },
@@ -3878,8 +3679,7 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
-            "noTradeZones": []
+            "watchAreas": []
           },
           "atr": {
             "average": 1
@@ -3917,10 +3717,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             }
           },
@@ -3936,8 +3732,7 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
-            "noTradeZones": []
+            "watchAreas": []
           },
           "atr": {
             "average": 1
@@ -3975,10 +3770,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             }
           },
@@ -4015,8 +3806,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4054,10 +3844,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4073,8 +3859,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4112,10 +3897,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4131,8 +3912,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4170,10 +3950,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4208,8 +3984,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4247,10 +4022,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4266,8 +4037,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4305,10 +4075,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4324,8 +4090,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4363,10 +4128,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4382,8 +4143,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4421,10 +4181,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4460,8 +4216,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4499,10 +4254,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4518,8 +4269,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4557,10 +4307,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4592,10 +4338,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "resistance": {
-                  "low": 11,
-                  "high": 12
-                },
                 "earnings": true
               }
             }
@@ -4624,8 +4366,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -4663,10 +4404,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -4704,8 +4441,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -4743,10 +4479,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -5245,19 +4977,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -5269,7 +4996,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -5329,8 +5055,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -5368,10 +5093,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -5882,19 +5603,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": -10,
@@ -5906,7 +5622,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -5966,8 +5681,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -6005,10 +5719,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -6388,19 +6098,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -6412,7 +6117,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -6462,8 +6166,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -6501,10 +6204,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -6925,19 +6624,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -6949,7 +6643,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -7711,7 +7404,6 @@
               "pdc": 10
             },
             "watchAreas": [],
-            "noTradeZones": [],
             "waitForBidRetest": "yes",
             "waitForOfferRetest": "warning"
           },
@@ -7751,11 +7443,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10,
-                "label": "support"
-              },
               "recentPullback": 10
             }
           },
@@ -8091,12 +7778,6 @@
             "high": 11,
             "label": "zone",
             "color": "red"
-          },
-          {
-            "low": 9,
-            "high": 10,
-            "label": "support",
-            "color": "green"
           }
         ],
         "bookmapPatternsToMonitor": [],
@@ -8327,7 +8008,6 @@
               "pdc": 10
             },
             "watchAreas": [],
-            "noTradeZones": [],
             "waitForBidRetest": "yes",
             "waitForOfferRetest": "warning"
           },
@@ -8367,11 +8047,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10,
-                "label": "support"
-              },
               "recentPullback": 10
             }
           },
@@ -8713,12 +8388,6 @@
             "high": 11,
             "label": "zone",
             "color": "red"
-          },
-          {
-            "low": 9,
-            "high": 10,
-            "label": "support",
-            "color": "green"
           }
         ],
         "bookmapPatternsToMonitor": [],
@@ -8949,7 +8618,6 @@
               "pdc": 10
             },
             "watchAreas": [],
-            "noTradeZones": [],
             "waitForBidRetest": "yes",
             "waitForOfferRetest": "warning"
           },
@@ -8989,11 +8657,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10,
-                "label": "support"
-              },
               "recentPullback": 10
             }
           },
@@ -9222,12 +8885,6 @@
             "high": 11,
             "label": "zone",
             "color": "red"
-          },
-          {
-            "low": 9,
-            "high": 10,
-            "label": "support",
-            "color": "green"
           }
         ],
         "bookmapPatternsToMonitor": [],
@@ -9441,7 +9098,6 @@
               "pdc": 10
             },
             "watchAreas": [],
-            "noTradeZones": [],
             "waitForBidRetest": "yes",
             "waitForOfferRetest": "warning"
           },
@@ -9481,11 +9137,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10,
-                "label": "support"
-              },
               "recentPullback": 10
             }
           },
@@ -9783,12 +9434,6 @@
             "high": 11,
             "label": "zone",
             "color": "red"
-          },
-          {
-            "low": 9,
-            "high": 10,
-            "label": "support",
-            "color": "green"
           }
         ],
         "bookmapPatternsToMonitor": [],
@@ -10371,8 +10016,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -10410,10 +10054,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -11001,19 +10641,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -11025,7 +10660,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -11085,8 +10719,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -11124,10 +10757,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -11159,10 +10788,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "resistance": {
-              "low": 11,
-              "high": 12
-            },
             "earnings": true
           }
         }
@@ -11746,19 +11371,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "resistance": {
-                "low": 11,
-                "high": 12
-              },
               "earnings": true
             },
-            "entryArea": {
-              "low": 11,
-              "high": 12
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": -10,
@@ -11770,7 +11390,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -11830,8 +11449,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -11869,10 +11487,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -12374,19 +11988,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -12398,7 +12007,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -12458,8 +12066,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -12497,10 +12104,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -12990,19 +12593,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -13014,7 +12612,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -13064,8 +12661,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -13103,10 +12699,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -13596,19 +13188,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -13620,7 +13207,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -13670,8 +13256,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -13709,10 +13294,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -14202,19 +13783,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -14226,7 +13802,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -14276,8 +13851,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -14315,10 +13889,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -14821,19 +14391,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "more than 4 stocks in watchlist: AAPL, TSLA, MSFT, AMD, NVDA",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -14845,7 +14410,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -15227,8 +14791,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -15266,10 +14829,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -15293,8 +14852,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -15332,10 +14890,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -15367,10 +14921,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "resistance": {
-              "low": 11,
-              "high": 12
-            },
             "earnings": true
           }
         }
@@ -15392,8 +14942,7 @@
               "gap": {
                 "pdc": 10
               },
-              "watchAreas": [],
-              "noTradeZones": []
+              "watchAreas": []
             },
             "atr": {
               "average": 1
@@ -15431,10 +14980,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "support": {
-                  "low": 9,
-                  "high": 10
-                },
                 "recentPullback": 10
               }
             },
@@ -15466,10 +15011,6 @@
                 "coreCount": 3,
                 "runnerCount": 0,
                 "runnerTriggerCondition": "",
-                "resistance": {
-                  "low": 11,
-                  "high": 12
-                },
                 "earnings": true
               }
             }
@@ -15490,8 +15031,7 @@
             "gap": {
               "pdc": 10
             },
-            "watchAreas": [],
-            "noTradeZones": []
+            "watchAreas": []
           },
           "atr": {
             "average": 1
@@ -15529,10 +15069,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             }
           },
@@ -15564,10 +15100,6 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "resistance": {
-                "low": 11,
-                "high": 12
-              },
               "earnings": true
             }
           }
@@ -15595,8 +15127,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -15634,10 +15165,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -15661,8 +15188,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -15700,10 +15226,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -15727,8 +15249,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -15766,10 +15287,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -15793,8 +15310,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -15832,10 +15348,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -15859,8 +15371,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -15898,10 +15409,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -15925,8 +15432,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -15964,10 +15470,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -15991,8 +15493,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -16029,10 +15530,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -16056,8 +15553,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -16095,10 +15591,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -16597,19 +16089,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "support": {
-                "low": 9,
-                "high": 10
-              },
               "recentPullback": 10
             },
-            "entryArea": {
-              "low": 9,
-              "high": 10
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": 10,
@@ -16621,7 +16108,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -16681,8 +16167,7 @@
           "gap": {
             "pdc": 10
           },
-          "watchAreas": [],
-          "noTradeZones": []
+          "watchAreas": []
         },
         "atr": {
           "average": 1
@@ -16720,10 +16205,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "support": {
-              "low": 9,
-              "high": 10
-            },
             "recentPullback": 10
           }
         },
@@ -16755,10 +16236,6 @@
             "coreCount": 3,
             "runnerCount": 0,
             "runnerTriggerCondition": "",
-            "resistance": {
-              "low": 11,
-              "high": 12
-            },
             "earnings": true
           }
         }
@@ -17247,19 +16724,14 @@
               "coreCount": 3,
               "runnerCount": 0,
               "runnerTriggerCondition": "",
-              "resistance": {
-                "low": 11,
-                "high": 12
-              },
               "earnings": true
             },
-            "entryArea": {
-              "low": 11,
-              "high": 12
-            }
+            "entryAreas": []
           }
         ],
         "attendanceAllowed": true,
+        "longEntryAreas": [],
+        "shortEntryAreas": [],
         "watchlistBlockReason": "",
         "startupBlockReason": "",
         "realizedPnl": -10,
@@ -17271,7 +16743,6 @@
         "vwap": 10.5,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           2000
         ],
@@ -17863,7 +17334,64 @@
         "symbol": "NVDA",
         "timestamp": 1790861400000,
         "priceUnit": "real",
-        "tradebooks": []
+        "tradebooks": [
+          {
+            "id": "NVDA:GapGiveAndGoBookmapReversal",
+            "label": "Gap, give and go bookmap reversal",
+            "sideIsLong": true,
+            "tradebookId": "GapGiveAndGoBookmapReversal",
+            "tradebookName": "Gap, Give & Go",
+            "entryMethods": [
+              "1 R",
+              "0.5 R",
+              "0.3 R",
+              "0.2 R",
+              "0.1 R"
+            ]
+          },
+          {
+            "id": "NVDA:GapDownAndGoUpBookmapReversal",
+            "label": "gap down & go up bookmap bid reversal",
+            "sideIsLong": true,
+            "tradebookId": "GapDownAndGoUpBookmapReversal",
+            "tradebookName": "Gap Down & Go Up Bookmap Reversal",
+            "entryMethods": [
+              "1 R",
+              "0.5 R",
+              "0.3 R",
+              "0.2 R",
+              "0.1 R"
+            ]
+          },
+          {
+            "id": "NVDA:GapAndCrapOfferStepDownReappear",
+            "label": "Gap & Crap offer step down / reappear",
+            "sideIsLong": false,
+            "tradebookId": "GapAndCrapOfferStepDownReappear",
+            "tradebookName": "Gap & Crap Offer Step Down Or Reappear",
+            "entryMethods": [
+              "1 R",
+              "0.5 R",
+              "0.3 R",
+              "0.2 R",
+              "0.1 R"
+            ]
+          },
+          {
+            "id": "NVDA:GapDownAndGoDownOfferStepDownReappear",
+            "label": "Gap Down & Go Down offer step down / reappear",
+            "sideIsLong": false,
+            "tradebookId": "GapDownAndGoDownOfferStepDownReappear",
+            "tradebookName": "Gap Down & Go Down Offer Step Down Or Reappear",
+            "entryMethods": [
+              "1 R",
+              "0.5 R",
+              "0.3 R",
+              "0.2 R",
+              "0.1 R"
+            ]
+          }
+        ]
       },
       {
         "type": "key_levels_config",
@@ -17948,7 +17476,22 @@
         "symbol": "NVDA",
         "timestamp": 1790861400000,
         "priceUnit": "real",
-        "tradebooks": []
+        "tradebooks": [
+          {
+            "id": "NVDA:GapDownAndGoDownOfferStepDownReappear",
+            "label": "Gap Down & Go Down offer step down / reappear",
+            "sideIsLong": false,
+            "tradebookId": "GapDownAndGoDownOfferStepDownReappear",
+            "tradebookName": "Gap Down & Go Down Offer Step Down Or Reappear",
+            "entryMethods": [
+              "1 R",
+              "0.5 R",
+              "0.3 R",
+              "0.2 R",
+              "0.1 R"
+            ]
+          }
+        ]
       },
       {
         "type": "key_levels_config",

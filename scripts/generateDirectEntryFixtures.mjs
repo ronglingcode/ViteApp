@@ -4,11 +4,12 @@ import { writeFileSync } from 'node:fs';
 import { calculateEntryTargets } from '../src/algorithms/entryTargets.ts';
 import { createBracketedEquityEntry } from '../src/api/schwab/entryOrderFactory.ts';
 const plan = { planConfigs: { sizingCount: 10 }, coreTarget: 12, coreCount: 3 };
-const definition = (tradebookID, isLong) => ({ tradebookID, isLong, enabled: true, basePlan: plan, entryArea: { low: 9, high: 11 } });
+const definition = (tradebookID, isLong) => ({ tradebookID, isLong, enabled: true, basePlan: plan, entryAreas: [{ low: 0, high: 999999 }] });
 const context = { observedAt: 1, definitions: [definition('RangeBoundBidReversal', true), definition('RangeBoundOfferReversal', false)],
     attendanceAllowed: true, watchlistBlockReason: '', realizedPnl: 0, dailyMaxLoss: 4000, riskDollars: 1000,
     liquidityScale: 1, secondsSinceMarketOpen: 300, openPrice: 10, vwap: 10, atr: 1,
-    watchAreas: [], noTradeZones: [], volumes: [500000, 300000, 250000],
+    longEntryAreas: [{ low: 0, high: 999999 }], shortEntryAreas: [{ low: 0, high: 999999 }],
+    watchAreas: [], volumes: [500000, 300000, 250000],
     highOfDay: 10, lowOfDay: 9.5, customEntryPrice: 0, customStopLong: 9.5, customStopShort: 10.5,
     fixedQuantity: 0, availableBuyingPower: 1_000_000 };
 const state = { symbol: 'AAPL', revision: 1, observedAt: 1, quoteObservedAt: 1,
@@ -85,8 +86,7 @@ for (const [name, edit] of [
     ['watchlist limit', f => { f.state.entryContext.watchlistBlockReason = 'too many symbols'; }],
     ['liquidity unavailable', f => { f.state.entryContext.liquidityScale = 0; }],
     ['opposing watch area', f => { f.state.entryContext.watchAreas = [10.1]; }],
-    ['inside no trade zone', f => { f.state.entryContext.noTradeZones = [{ low: 9.9, high: 10.1 }]; }],
-    ['outside required entry range', f => { f.state.entryContext.definitions[0].entryArea = { low: 11, high: 12, requireEntryWithinRange: true }; }],
+    ['outside configured entry areas', f => { f.state.entryContext.longEntryAreas = f.state.entryContext.definitions[0].entryAreas = [{ low: 11, high: 12 }]; }],
     ['retest blocked', f => { f.action.retest_blocked = true; }],
     ['wrong chart side', f => { f.key = 'KeyS'; f.action.source = 'bookmap_chart_hotkey'; f.action.price = 10; }],
 ]) add(name, edit, { error: true });

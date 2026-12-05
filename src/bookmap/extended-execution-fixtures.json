@@ -100,10 +100,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -116,10 +118,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -133,7 +137,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -146,6 +149,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -179,7 +194,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -363,10 +380,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -379,10 +398,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -396,7 +417,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -409,6 +429,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -442,7 +474,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -627,10 +661,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -643,10 +679,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -660,7 +698,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -673,6 +710,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -706,7 +755,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -891,10 +942,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -907,10 +960,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -924,7 +979,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -937,6 +991,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": false,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -970,7 +1036,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -1187,10 +1255,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -1203,10 +1273,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -1220,7 +1292,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -1233,6 +1304,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -1266,7 +1349,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -1454,10 +1539,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 11,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -1470,10 +1557,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -1487,7 +1576,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -1500,6 +1588,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 11,
+            "high": 12
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -1533,7 +1633,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -1547,7 +1649,7 @@
     "error": true,
     "messages": [
       "undefined",
-      "Cannot add to AAPL: entry boundary"
+      "Error: long entry price 10 outside configured entryAreas [{\"low\":11,\"high\":12}]"
     ]
   },
   {
@@ -1651,10 +1753,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -1667,10 +1771,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -1684,7 +1790,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -1697,6 +1802,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -1730,7 +1847,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -1914,10 +2033,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -1930,10 +2051,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -1947,7 +2070,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -1960,6 +2082,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -1993,7 +2127,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -2111,10 +2247,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -2127,10 +2265,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -2144,7 +2284,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -2157,6 +2296,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -2190,7 +2341,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -2308,10 +2461,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -2324,10 +2479,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -2341,7 +2498,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -2354,6 +2510,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -2387,7 +2555,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -2514,10 +2684,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -2530,10 +2702,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -2547,7 +2721,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -2560,6 +2733,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -2593,7 +2778,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -2711,10 +2898,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -2727,10 +2916,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -2744,7 +2935,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -2757,6 +2947,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -2790,7 +2992,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -2908,10 +3112,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -2924,10 +3130,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -2941,7 +3149,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -2954,6 +3161,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -2987,7 +3206,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -3170,10 +3391,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -3186,10 +3409,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -3203,7 +3428,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -3216,6 +3440,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": false,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -3249,7 +3485,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -3363,10 +3601,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -3379,10 +3619,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -3396,7 +3638,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -3409,6 +3650,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -3442,7 +3695,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -3625,10 +3880,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -3641,10 +3898,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -3658,7 +3917,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -3671,6 +3929,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -3704,7 +3974,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -4344,10 +4616,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -4360,10 +4634,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -4377,7 +4653,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -4390,6 +4665,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -4423,7 +4710,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -5071,10 +5360,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -5087,10 +5378,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -5104,7 +5397,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -5117,6 +5409,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -5150,7 +5454,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -5302,10 +5608,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -5318,10 +5626,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -5335,7 +5645,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -5348,6 +5657,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -5374,7 +5695,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -5424,10 +5747,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           },
           {
             "tradebookID": "RangeBoundOfferReversal",
@@ -5440,10 +5765,12 @@
               "coreTarget": 12,
               "coreCount": 3
             },
-            "entryArea": {
-              "low": 9,
-              "high": 11
-            }
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
           }
         ],
         "attendanceAllowed": true,
@@ -5457,7 +5784,6 @@
         "vwap": 10,
         "atr": 1,
         "watchAreas": [],
-        "noTradeZones": [],
         "volumes": [
           500000,
           300000,
@@ -5470,6 +5796,18 @@
         "customStopShort": 10.5,
         "fixedQuantity": 0,
         "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
         "reloadIsLong": true,
         "lastExitSize": 0,
         "crosshairPrice": 10,
@@ -5503,7 +5841,9 @@
         },
         "selectedStopRequired": true,
         "premktHigh": 11,
-        "premktLow": 9
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
       },
       "averagePrice": 10
     },
@@ -5518,6 +5858,1692 @@
     "messages": [
       "undefined",
       "no position for AAPL"
+    ]
+  },
+  {
+    "name": "long market reload blocks empty areas before low-risk override",
+    "state": {
+      "symbol": "AAPL",
+      "revision": 1,
+      "observedAt": 1,
+      "quoteObservedAt": 1,
+      "netQuantity": 1000,
+      "currentPrice": 10,
+      "bid": 10,
+      "ask": 10,
+      "batchCount": 10,
+      "splitPartials": false,
+      "hasPlan": false,
+      "coreRuleEnabled": true,
+      "rulesSupported": true,
+      "entries": [],
+      "pairs": [
+        {
+          "LIMIT": {
+            "orderID": "201",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 12,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "202",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 1
+        },
+        {
+          "LIMIT": {
+            "orderID": "203",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 13,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "204",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 2
+        },
+        {
+          "LIMIT": {
+            "orderID": "205",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 14,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "206",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 3
+        },
+        {
+          "LIMIT": {
+            "orderID": "207",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 15,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "208",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 4
+        }
+      ],
+      "entryContext": {
+        "observedAt": 1,
+        "definitions": [
+          {
+            "tradebookID": "RangeBoundBidReversal",
+            "isLong": true,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          },
+          {
+            "tradebookID": "RangeBoundOfferReversal",
+            "isLong": false,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          }
+        ],
+        "attendanceAllowed": true,
+        "watchlistBlockReason": "",
+        "realizedPnl": 0,
+        "dailyMaxLoss": 4000,
+        "riskDollars": 1000,
+        "liquidityScale": 1,
+        "secondsSinceMarketOpen": 300,
+        "openPrice": 10,
+        "vwap": 10,
+        "atr": 1,
+        "watchAreas": [],
+        "volumes": [
+          500000,
+          300000,
+          250000
+        ],
+        "highOfDay": 10.5,
+        "lowOfDay": 9.5,
+        "customEntryPrice": 0,
+        "customStopLong": 9.5,
+        "customStopShort": 10.5,
+        "fixedQuantity": 0,
+        "availableBuyingPower": 1000000,
+        "longEntryAreas": [],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "reloadIsLong": true,
+        "lastExitSize": 0,
+        "crosshairPrice": 10,
+        "allowAddIfBelow": 1000000,
+        "maxRiskMultipleWithExistingPosition": 1.2,
+        "activeBasePlan": {
+          "planConfigs": {
+            "sizingCount": 10
+          },
+          "coreTarget": 12,
+          "coreCount": 3
+        },
+        "addTargetLong": 20,
+        "addTargetShort": 1,
+        "isGappedUp": true,
+        "premarketHigh": 11,
+        "premarketLow": 9,
+        "longState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "missing",
+          "stopTightenPhase": "idle"
+        },
+        "shortState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundOfferReversal",
+          "stopTightenPhase": "idle"
+        },
+        "selectedStopRequired": true,
+        "premktHigh": 11,
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
+      },
+      "averagePrice": 10
+    },
+    "action": {
+      "symbol": "AAPL",
+      "keyCode": "KeyA",
+      "shiftKey": true,
+      "price": 10
+    },
+    "requests": [],
+    "error": true,
+    "messages": [
+      "undefined",
+      "Error: long entry price 10 outside configured entryAreas []"
+    ]
+  },
+  {
+    "name": "long limit reload blocks empty areas before low-risk override",
+    "state": {
+      "symbol": "AAPL",
+      "revision": 1,
+      "observedAt": 1,
+      "quoteObservedAt": 1,
+      "netQuantity": 1000,
+      "currentPrice": 10,
+      "bid": 10,
+      "ask": 10,
+      "batchCount": 10,
+      "splitPartials": false,
+      "hasPlan": false,
+      "coreRuleEnabled": true,
+      "rulesSupported": true,
+      "entries": [],
+      "pairs": [
+        {
+          "LIMIT": {
+            "orderID": "201",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 12,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "202",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 1
+        },
+        {
+          "LIMIT": {
+            "orderID": "203",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 13,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "204",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 2
+        },
+        {
+          "LIMIT": {
+            "orderID": "205",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 14,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "206",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 3
+        },
+        {
+          "LIMIT": {
+            "orderID": "207",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 15,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "208",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 4
+        }
+      ],
+      "entryContext": {
+        "observedAt": 1,
+        "definitions": [
+          {
+            "tradebookID": "RangeBoundBidReversal",
+            "isLong": true,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          },
+          {
+            "tradebookID": "RangeBoundOfferReversal",
+            "isLong": false,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          }
+        ],
+        "attendanceAllowed": true,
+        "watchlistBlockReason": "",
+        "realizedPnl": 0,
+        "dailyMaxLoss": 4000,
+        "riskDollars": 1000,
+        "liquidityScale": 1,
+        "secondsSinceMarketOpen": 300,
+        "openPrice": 10,
+        "vwap": 10,
+        "atr": 1,
+        "watchAreas": [],
+        "volumes": [
+          500000,
+          300000,
+          250000
+        ],
+        "highOfDay": 10.5,
+        "lowOfDay": 9.5,
+        "customEntryPrice": 0,
+        "customStopLong": 9.5,
+        "customStopShort": 10.5,
+        "fixedQuantity": 0,
+        "availableBuyingPower": 1000000,
+        "longEntryAreas": [],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "reloadIsLong": true,
+        "lastExitSize": 0,
+        "crosshairPrice": 10,
+        "allowAddIfBelow": 1000000,
+        "maxRiskMultipleWithExistingPosition": 1.2,
+        "activeBasePlan": {
+          "planConfigs": {
+            "sizingCount": 10
+          },
+          "coreTarget": 12,
+          "coreCount": 3
+        },
+        "addTargetLong": 20,
+        "addTargetShort": 1,
+        "isGappedUp": true,
+        "premarketHigh": 11,
+        "premarketLow": 9,
+        "longState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "missing",
+          "stopTightenPhase": "idle"
+        },
+        "shortState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundOfferReversal",
+          "stopTightenPhase": "idle"
+        },
+        "selectedStopRequired": true,
+        "premktHigh": 11,
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
+      },
+      "averagePrice": 10
+    },
+    "action": {
+      "symbol": "AAPL",
+      "keyCode": "KeyA",
+      "shiftKey": false,
+      "price": 10
+    },
+    "requests": [],
+    "error": true,
+    "messages": [
+      "undefined",
+      "Error: long entry price 10 outside configured entryAreas []"
+    ]
+  },
+  {
+    "name": "short market reload blocks empty areas before low-risk override",
+    "state": {
+      "symbol": "AAPL",
+      "revision": 1,
+      "observedAt": 1,
+      "quoteObservedAt": 1,
+      "netQuantity": -1000,
+      "currentPrice": 10,
+      "bid": 10,
+      "ask": 10,
+      "batchCount": 10,
+      "splitPartials": false,
+      "hasPlan": false,
+      "coreRuleEnabled": true,
+      "rulesSupported": true,
+      "entries": [],
+      "pairs": [
+        {
+          "LIMIT": {
+            "orderID": "201",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 12,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "202",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 1
+        },
+        {
+          "LIMIT": {
+            "orderID": "203",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 13,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "204",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 2
+        },
+        {
+          "LIMIT": {
+            "orderID": "205",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 14,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "206",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 3
+        },
+        {
+          "LIMIT": {
+            "orderID": "207",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 15,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "208",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 4
+        }
+      ],
+      "entryContext": {
+        "observedAt": 1,
+        "definitions": [
+          {
+            "tradebookID": "RangeBoundBidReversal",
+            "isLong": true,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          },
+          {
+            "tradebookID": "RangeBoundOfferReversal",
+            "isLong": false,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          }
+        ],
+        "attendanceAllowed": true,
+        "watchlistBlockReason": "",
+        "realizedPnl": 0,
+        "dailyMaxLoss": 4000,
+        "riskDollars": 1000,
+        "liquidityScale": 1,
+        "secondsSinceMarketOpen": 300,
+        "openPrice": 10,
+        "vwap": 10,
+        "atr": 1,
+        "watchAreas": [],
+        "volumes": [
+          500000,
+          300000,
+          250000
+        ],
+        "highOfDay": 10.5,
+        "lowOfDay": 9.5,
+        "customEntryPrice": 0,
+        "customStopLong": 9.5,
+        "customStopShort": 10.5,
+        "fixedQuantity": 0,
+        "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [],
+        "reloadIsLong": false,
+        "lastExitSize": 0,
+        "crosshairPrice": 10,
+        "allowAddIfBelow": 1000000,
+        "maxRiskMultipleWithExistingPosition": 1.2,
+        "activeBasePlan": {
+          "planConfigs": {
+            "sizingCount": 10
+          },
+          "coreTarget": 12,
+          "coreCount": 3
+        },
+        "addTargetLong": 20,
+        "addTargetShort": 1,
+        "isGappedUp": true,
+        "premarketHigh": 11,
+        "premarketLow": 9,
+        "longState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundBidReversal",
+          "stopTightenPhase": "idle"
+        },
+        "shortState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "missing",
+          "stopTightenPhase": "idle"
+        },
+        "selectedStopRequired": true,
+        "premktHigh": 11,
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
+      },
+      "averagePrice": 10
+    },
+    "action": {
+      "symbol": "AAPL",
+      "keyCode": "KeyA",
+      "shiftKey": true,
+      "price": 10
+    },
+    "requests": [],
+    "error": true,
+    "messages": [
+      "undefined",
+      "Error: short entry price 10 outside configured entryAreas []"
+    ]
+  },
+  {
+    "name": "short limit reload blocks empty areas before low-risk override",
+    "state": {
+      "symbol": "AAPL",
+      "revision": 1,
+      "observedAt": 1,
+      "quoteObservedAt": 1,
+      "netQuantity": -1000,
+      "currentPrice": 10,
+      "bid": 10,
+      "ask": 10,
+      "batchCount": 10,
+      "splitPartials": false,
+      "hasPlan": false,
+      "coreRuleEnabled": true,
+      "rulesSupported": true,
+      "entries": [],
+      "pairs": [
+        {
+          "LIMIT": {
+            "orderID": "201",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 12,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "202",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 1
+        },
+        {
+          "LIMIT": {
+            "orderID": "203",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 13,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "204",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 2
+        },
+        {
+          "LIMIT": {
+            "orderID": "205",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 14,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "206",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 3
+        },
+        {
+          "LIMIT": {
+            "orderID": "207",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 15,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "208",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 4
+        }
+      ],
+      "entryContext": {
+        "observedAt": 1,
+        "definitions": [
+          {
+            "tradebookID": "RangeBoundBidReversal",
+            "isLong": true,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          },
+          {
+            "tradebookID": "RangeBoundOfferReversal",
+            "isLong": false,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          }
+        ],
+        "attendanceAllowed": true,
+        "watchlistBlockReason": "",
+        "realizedPnl": 0,
+        "dailyMaxLoss": 4000,
+        "riskDollars": 1000,
+        "liquidityScale": 1,
+        "secondsSinceMarketOpen": 300,
+        "openPrice": 10,
+        "vwap": 10,
+        "atr": 1,
+        "watchAreas": [],
+        "volumes": [
+          500000,
+          300000,
+          250000
+        ],
+        "highOfDay": 10.5,
+        "lowOfDay": 9.5,
+        "customEntryPrice": 0,
+        "customStopLong": 9.5,
+        "customStopShort": 10.5,
+        "fixedQuantity": 0,
+        "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "shortEntryAreas": [],
+        "reloadIsLong": false,
+        "lastExitSize": 0,
+        "crosshairPrice": 10,
+        "allowAddIfBelow": 1000000,
+        "maxRiskMultipleWithExistingPosition": 1.2,
+        "activeBasePlan": {
+          "planConfigs": {
+            "sizingCount": 10
+          },
+          "coreTarget": 12,
+          "coreCount": 3
+        },
+        "addTargetLong": 20,
+        "addTargetShort": 1,
+        "isGappedUp": true,
+        "premarketHigh": 11,
+        "premarketLow": 9,
+        "longState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundBidReversal",
+          "stopTightenPhase": "idle"
+        },
+        "shortState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "missing",
+          "stopTightenPhase": "idle"
+        },
+        "selectedStopRequired": true,
+        "premktHigh": 11,
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
+      },
+      "averagePrice": 10
+    },
+    "action": {
+      "symbol": "AAPL",
+      "keyCode": "KeyA",
+      "shiftKey": false,
+      "price": 10
+    },
+    "requests": [],
+    "error": true,
+    "messages": [
+      "undefined",
+      "Error: short entry price 10 outside configured entryAreas []"
+    ]
+  },
+  {
+    "name": "market reload blocks executable ask outside area",
+    "state": {
+      "symbol": "AAPL",
+      "revision": 1,
+      "observedAt": 1,
+      "quoteObservedAt": 1,
+      "netQuantity": 1000,
+      "currentPrice": 10,
+      "bid": 10,
+      "ask": 10.2,
+      "batchCount": 10,
+      "splitPartials": false,
+      "hasPlan": false,
+      "coreRuleEnabled": true,
+      "rulesSupported": true,
+      "entries": [],
+      "pairs": [
+        {
+          "LIMIT": {
+            "orderID": "201",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 12,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "202",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 1
+        },
+        {
+          "LIMIT": {
+            "orderID": "203",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 13,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "204",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 2
+        },
+        {
+          "LIMIT": {
+            "orderID": "205",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 14,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "206",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 3
+        },
+        {
+          "LIMIT": {
+            "orderID": "207",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 15,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "208",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 4
+        }
+      ],
+      "entryContext": {
+        "observedAt": 1,
+        "definitions": [
+          {
+            "tradebookID": "RangeBoundBidReversal",
+            "isLong": true,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          },
+          {
+            "tradebookID": "RangeBoundOfferReversal",
+            "isLong": false,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          }
+        ],
+        "attendanceAllowed": true,
+        "watchlistBlockReason": "",
+        "realizedPnl": 0,
+        "dailyMaxLoss": 4000,
+        "riskDollars": 1000,
+        "liquidityScale": 1,
+        "secondsSinceMarketOpen": 300,
+        "openPrice": 10,
+        "vwap": 10,
+        "atr": 1,
+        "watchAreas": [],
+        "volumes": [
+          500000,
+          300000,
+          250000
+        ],
+        "highOfDay": 10.5,
+        "lowOfDay": 9.5,
+        "customEntryPrice": 0,
+        "customStopLong": 9.5,
+        "customStopShort": 10.5,
+        "fixedQuantity": 0,
+        "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 9.9,
+            "high": 10.1
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "reloadIsLong": true,
+        "lastExitSize": 0,
+        "crosshairPrice": 10,
+        "allowAddIfBelow": 1000,
+        "maxRiskMultipleWithExistingPosition": 1.2,
+        "activeBasePlan": {
+          "planConfigs": {
+            "sizingCount": 10
+          },
+          "coreTarget": 12,
+          "coreCount": 3
+        },
+        "addTargetLong": 20,
+        "addTargetShort": 1,
+        "isGappedUp": true,
+        "premarketHigh": 11,
+        "premarketLow": 9,
+        "longState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundBidReversal",
+          "stopTightenPhase": "idle"
+        },
+        "shortState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundOfferReversal",
+          "stopTightenPhase": "idle"
+        },
+        "selectedStopRequired": true,
+        "premktHigh": 11,
+        "premktLow": 9,
+        "askPrice": 10.2,
+        "bidPrice": 10
+      },
+      "averagePrice": 10
+    },
+    "action": {
+      "symbol": "AAPL",
+      "keyCode": "KeyA",
+      "shiftKey": true,
+      "price": 10
+    },
+    "requests": [],
+    "error": true,
+    "messages": [
+      "undefined",
+      "Error: long entry price 10.2 outside configured entryAreas [{\"low\":9.9,\"high\":10.1}]"
+    ]
+  },
+  {
+    "name": "reload blocks gap between allowed areas",
+    "state": {
+      "symbol": "AAPL",
+      "revision": 1,
+      "observedAt": 1,
+      "quoteObservedAt": 1,
+      "netQuantity": 1000,
+      "currentPrice": 10,
+      "bid": 10,
+      "ask": 10,
+      "batchCount": 10,
+      "splitPartials": false,
+      "hasPlan": false,
+      "coreRuleEnabled": true,
+      "rulesSupported": true,
+      "entries": [],
+      "pairs": [
+        {
+          "LIMIT": {
+            "orderID": "201",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 12,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "202",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 1
+        },
+        {
+          "LIMIT": {
+            "orderID": "203",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 13,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "204",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 2
+        },
+        {
+          "LIMIT": {
+            "orderID": "205",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 14,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "206",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 3
+        },
+        {
+          "LIMIT": {
+            "orderID": "207",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 15,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "208",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 4
+        }
+      ],
+      "entryContext": {
+        "observedAt": 1,
+        "definitions": [
+          {
+            "tradebookID": "RangeBoundBidReversal",
+            "isLong": true,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          },
+          {
+            "tradebookID": "RangeBoundOfferReversal",
+            "isLong": false,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          }
+        ],
+        "attendanceAllowed": true,
+        "watchlistBlockReason": "",
+        "realizedPnl": 0,
+        "dailyMaxLoss": 4000,
+        "riskDollars": 1000,
+        "liquidityScale": 1,
+        "secondsSinceMarketOpen": 300,
+        "openPrice": 10,
+        "vwap": 10,
+        "atr": 1,
+        "watchAreas": [],
+        "volumes": [
+          500000,
+          300000,
+          250000
+        ],
+        "highOfDay": 10.5,
+        "lowOfDay": 9.5,
+        "customEntryPrice": 0,
+        "customStopLong": 9.5,
+        "customStopShort": 10.5,
+        "fixedQuantity": 0,
+        "availableBuyingPower": 1000000,
+        "longEntryAreas": [
+          {
+            "low": 9,
+            "high": 9.99
+          },
+          {
+            "low": 10.01,
+            "high": 11
+          }
+        ],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "reloadIsLong": true,
+        "lastExitSize": 0,
+        "crosshairPrice": 10,
+        "allowAddIfBelow": 1000,
+        "maxRiskMultipleWithExistingPosition": 1.2,
+        "activeBasePlan": {
+          "planConfigs": {
+            "sizingCount": 10
+          },
+          "coreTarget": 12,
+          "coreCount": 3
+        },
+        "addTargetLong": 20,
+        "addTargetShort": 1,
+        "isGappedUp": true,
+        "premarketHigh": 11,
+        "premarketLow": 9,
+        "longState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundBidReversal",
+          "stopTightenPhase": "idle"
+        },
+        "shortState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundOfferReversal",
+          "stopTightenPhase": "idle"
+        },
+        "selectedStopRequired": true,
+        "premktHigh": 11,
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
+      },
+      "averagePrice": 10
+    },
+    "action": {
+      "symbol": "AAPL",
+      "keyCode": "KeyA",
+      "shiftKey": true,
+      "price": 10
+    },
+    "requests": [],
+    "error": true,
+    "messages": [
+      "undefined",
+      "Error: long entry price 10 outside configured entryAreas [{\"low\":9,\"high\":9.99},{\"low\":10.01,\"high\":11}]"
+    ]
+  },
+  {
+    "name": "swap blocks empty reentry areas before closing",
+    "state": {
+      "symbol": "AAPL",
+      "revision": 1,
+      "observedAt": 1,
+      "quoteObservedAt": 1,
+      "netQuantity": 1000,
+      "currentPrice": 10,
+      "bid": 10,
+      "ask": 10,
+      "batchCount": 10,
+      "splitPartials": false,
+      "hasPlan": false,
+      "coreRuleEnabled": true,
+      "rulesSupported": true,
+      "entries": [],
+      "pairs": [
+        {
+          "LIMIT": {
+            "orderID": "201",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 12,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "202",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 1
+        },
+        {
+          "LIMIT": {
+            "orderID": "203",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 13,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "204",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 2
+        },
+        {
+          "LIMIT": {
+            "orderID": "205",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 14,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "206",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 3
+        },
+        {
+          "LIMIT": {
+            "orderID": "207",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 15,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "208",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 4
+        }
+      ],
+      "entryContext": {
+        "observedAt": 1,
+        "definitions": [
+          {
+            "tradebookID": "RangeBoundBidReversal",
+            "isLong": true,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          },
+          {
+            "tradebookID": "RangeBoundOfferReversal",
+            "isLong": false,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          }
+        ],
+        "attendanceAllowed": true,
+        "watchlistBlockReason": "",
+        "realizedPnl": 0,
+        "dailyMaxLoss": 4000,
+        "riskDollars": 1000,
+        "liquidityScale": 1,
+        "secondsSinceMarketOpen": 300,
+        "openPrice": 10,
+        "vwap": 10,
+        "atr": 1,
+        "watchAreas": [],
+        "volumes": [
+          500000,
+          300000,
+          250000
+        ],
+        "highOfDay": 10.5,
+        "lowOfDay": 9.5,
+        "customEntryPrice": 0,
+        "customStopLong": 9.5,
+        "customStopShort": 10.5,
+        "fixedQuantity": 0,
+        "availableBuyingPower": 1000000,
+        "longEntryAreas": [],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "reloadIsLong": true,
+        "lastExitSize": 0,
+        "crosshairPrice": 10,
+        "allowAddIfBelow": 1000,
+        "maxRiskMultipleWithExistingPosition": 1.2,
+        "activeBasePlan": {
+          "planConfigs": {
+            "sizingCount": 10
+          },
+          "coreTarget": 12,
+          "coreCount": 3
+        },
+        "addTargetLong": 20,
+        "addTargetShort": 1,
+        "isGappedUp": true,
+        "premarketHigh": 11,
+        "premarketLow": 9,
+        "longState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundBidReversal",
+          "stopTightenPhase": "idle"
+        },
+        "shortState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundOfferReversal",
+          "stopTightenPhase": "idle"
+        },
+        "selectedStopRequired": true,
+        "premktHigh": 11,
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
+      },
+      "averagePrice": 10
+    },
+    "action": {
+      "symbol": "AAPL",
+      "keyCode": "KeyW",
+      "shiftKey": false,
+      "price": 10
+    },
+    "requests": [],
+    "error": true,
+    "messages": [
+      "undefined",
+      "loss greater than 35% as 0.5, too wide for swap",
+      "Error: long entry price 10.5 outside configured entryAreas []"
+    ]
+  },
+  {
+    "name": "pending replacement blocks empty areas before canceling",
+    "state": {
+      "symbol": "AAPL",
+      "revision": 1,
+      "observedAt": 1,
+      "quoteObservedAt": 1,
+      "netQuantity": 1000,
+      "currentPrice": 10,
+      "bid": 10,
+      "ask": 10,
+      "batchCount": 10,
+      "splitPartials": false,
+      "hasPlan": false,
+      "coreRuleEnabled": true,
+      "rulesSupported": true,
+      "entries": [],
+      "pairs": [
+        {
+          "LIMIT": {
+            "orderID": "201",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 12,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "202",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 1
+        },
+        {
+          "LIMIT": {
+            "orderID": "203",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 13,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "204",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 2
+        },
+        {
+          "LIMIT": {
+            "orderID": "205",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 14,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "206",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 3
+        },
+        {
+          "LIMIT": {
+            "orderID": "207",
+            "quantity": 250,
+            "orderType": "LIMIT",
+            "price": 15,
+            "isBuy": false
+          },
+          "STOP": {
+            "orderID": "208",
+            "quantity": 250,
+            "orderType": "STOP",
+            "price": 9.5,
+            "isBuy": false
+          },
+          "originalPartial": 4
+        }
+      ],
+      "entryContext": {
+        "observedAt": 1,
+        "definitions": [
+          {
+            "tradebookID": "RangeBoundBidReversal",
+            "isLong": true,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          },
+          {
+            "tradebookID": "RangeBoundOfferReversal",
+            "isLong": false,
+            "enabled": true,
+            "basePlan": {
+              "planConfigs": {
+                "sizingCount": 10
+              },
+              "coreTarget": 12,
+              "coreCount": 3
+            },
+            "entryAreas": [
+              {
+                "low": 0,
+                "high": 999999
+              }
+            ]
+          }
+        ],
+        "attendanceAllowed": true,
+        "watchlistBlockReason": "",
+        "realizedPnl": 0,
+        "dailyMaxLoss": 4000,
+        "riskDollars": 1000,
+        "liquidityScale": 1,
+        "secondsSinceMarketOpen": 300,
+        "openPrice": 10,
+        "vwap": 10,
+        "atr": 1,
+        "watchAreas": [],
+        "volumes": [
+          500000,
+          300000,
+          250000
+        ],
+        "highOfDay": 10.5,
+        "lowOfDay": 9.5,
+        "customEntryPrice": 0,
+        "customStopLong": 9.5,
+        "customStopShort": 10.5,
+        "fixedQuantity": 0,
+        "availableBuyingPower": 1000000,
+        "longEntryAreas": [],
+        "shortEntryAreas": [
+          {
+            "low": 0,
+            "high": 999999
+          }
+        ],
+        "reloadIsLong": true,
+        "lastExitSize": 0,
+        "crosshairPrice": 10,
+        "allowAddIfBelow": 1000,
+        "maxRiskMultipleWithExistingPosition": 1.2,
+        "activeBasePlan": {
+          "planConfigs": {
+            "sizingCount": 10
+          },
+          "coreTarget": 12,
+          "coreCount": 3
+        },
+        "addTargetLong": 20,
+        "addTargetShort": 1,
+        "isGappedUp": true,
+        "premarketHigh": 11,
+        "premarketLow": 9,
+        "longState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundBidReversal",
+          "stopTightenPhase": "idle"
+        },
+        "shortState": {
+          "initialQuantity": 1000,
+          "partialsCount": 10,
+          "addCount": 0,
+          "tradebookID": "RangeBoundOfferReversal",
+          "stopTightenPhase": "idle"
+        },
+        "selectedStopRequired": true,
+        "premktHigh": 11,
+        "premktLow": 9,
+        "askPrice": 10,
+        "bidPrice": 10
+      },
+      "averagePrice": 10
+    },
+    "action": {
+      "symbol": "AAPL",
+      "keyCode": "RefreshEntryStop",
+      "shiftKey": false,
+      "price": 10
+    },
+    "requests": [],
+    "error": true,
+    "messages": [
+      "Error: long entry price 10 outside configured entryAreas []"
     ]
   }
 ]

@@ -1,28 +1,25 @@
-import type { TradingPlans, BasePlan, SupportResistanceArea } from '../../../models/tradingPlans/tradingPlansModels';
+import { entryAreasValidationError } from './entryAreas.ts';
+import type { TradingPlans, BasePlan } from '../../../models/tradingPlans/tradingPlansModels';
 
 export const maxTradableStocksCount = 4;
 
-export interface TradebookDefinition { tradebookID: string; isLong: boolean; enabled: boolean; basePlan: BasePlan; entryArea: SupportResistanceArea }
+export interface TradebookDefinition { tradebookID: string; isLong: boolean; enabled: boolean; basePlan: BasePlan; entryAreas: TradingPlans['long']['entryAreas'] }
 export function createTradebookDefinitions(plan: TradingPlans): TradebookDefinition[] {
     const definitions: TradebookDefinition[] = [];
-    const add = (id: string, isLong: boolean, basePlan: BasePlan | undefined, entryArea: SupportResistanceArea | undefined) => {
-        if (basePlan && entryArea) definitions.push({ tradebookID: id, isLong, enabled: true, basePlan, entryArea });
+    const add = (id: string, isLong: boolean, basePlan: BasePlan | undefined) => {
+        if ((isLong ? plan.long : plan.short).enabled !== false && basePlan && Object.keys(basePlan).length > 0) definitions.push({ tradebookID: id, isLong, enabled: true, basePlan, entryAreas: ((isLong ? plan.long : plan.short).entryAreas ?? []).map(area => ({ ...area })) });
     };
     if (plan.long.enabled !== false) {
-        add('GapGiveAndGoBookmapReversal', true, plan.long.gapAndGoPlan, plan.long.gapAndGoPlan?.support);
-        add('GapDownAndGoUpBookmapReversal', true, plan.long.gapDownAndGoUpPlan, plan.long.gapDownAndGoUpPlan?.support);
+        add('GapGiveAndGoBookmapReversal', true, plan.long.gapAndGoPlan);
+        add('GapDownAndGoUpBookmapReversal', true, plan.long.gapDownAndGoUpPlan);
     }
     if (plan.short.enabled !== false) {
-        add('GapAndCrapOfferStepDownReappear', false, plan.short.gapAndCrapPlan, plan.short.gapAndCrapPlan?.resistance);
-        add('GapDownAndGoDownOfferStepDownReappear', false, plan.short.gapDownAndGoDownPlan, plan.short.gapDownAndGoDownPlan?.resistance);
+        add('GapAndCrapOfferStepDownReappear', false, plan.short.gapAndCrapPlan);
+        add('GapDownAndGoDownOfferStepDownReappear', false, plan.short.gapDownAndGoDownPlan);
     }
     if (plan.rangeBoundReversalPlan) {
-        const range = plan.rangeBoundReversalPlan;
-        const support = range.support && { ...range.support, low: Math.min(range.support.low, range.support.high), high: Math.max(range.support.low, range.support.high) };
-        const resistance = range.resistance && { ...range.resistance, low: Math.min(range.resistance.low, range.resistance.high), high: Math.max(range.resistance.low, range.resistance.high) };
-        if (support && resistance && support.low > 0 && support.low < support.high && resistance.low < resistance.high && support.high < resistance.low) {
-            add('RangeBoundBidReversal', true, range, support); add('RangeBoundOfferReversal', false, range, resistance);
-        }
+        add('RangeBoundBidReversal', true, plan.rangeBoundReversalPlan);
+        add('RangeBoundOfferReversal', false, plan.rangeBoundReversalPlan);
     }
     return definitions;
 }
@@ -37,19 +34,10 @@ export function validateTradingPlan(plan: TradingPlans): string {
     if (typeof plan.corePlan !== 'string' || plan.corePlan.trim().length <= 50) return `${symbol} core plan must contain more than 50 characters`;
     if (!plan.analysis?.gap?.pdc) return `${symbol} missing gap pdc`;
     if (!Number.isFinite(plan.atr?.average) || !(plan.atr?.average > 0)) return `${symbol} missing atr`;
-    const areaError = (area: SupportResistanceArea | undefined, name: string, requireRange = false) => {
-        if (!area || !Number.isFinite(area.low) || !Number.isFinite(area.high) || Math.min(area.low, area.high) <= 0 || requireRange && area.low === area.high) return `${symbol} missing ${name}`;
-        if (area.requireEntryWithinRange !== undefined && typeof area.requireEntryWithinRange !== 'boolean') return `${symbol} ${name} requireEntryWithinRange must be a boolean`;
-        return '';
-    };
-    if (plan.rangeBoundReversalPlan) {
-        const range = plan.rangeBoundReversalPlan;
-        const error = areaError(range.support, 'support zone for range bound reversal', true) || areaError(range.resistance, 'resistance zone for range bound reversal', true);
-        if (error) return error;
-        if (Math.max(range.support.low, range.support.high) >= Math.min(range.resistance.low, range.resistance.high)) return `${symbol} range bound reversal support zone must be below resistance zone`;
-    }
     for (const side of ['long', 'short']) {
         const direction = raw[side]; if (!direction) return `${symbol} missing ${side} plan`;
+        const entryError = entryAreasValidationError(direction.entryAreas ?? []);
+        if (entryError) return `${symbol} ${side} entryAreas ${entryError}`;
         if (direction.enabled === false) continue;
         // Live references are valid before history loads; negative values select the automatic gap-based threshold.
         const target = direction.firstTargetToAdd;
@@ -63,8 +51,7 @@ export function validateTradingPlan(plan: TradingPlans): string {
         }
         let hasTradebook = !!plan.rangeBoundReversalPlan;
         for (const [name, fields] of Object.entries(reasons)) if (direction[name]) {
-            const base = direction[name], area = name === 'gapAndGoPlan' || name === 'gapDownAndGoUpPlan' ? 'support' : 'resistance';
-            const error = areaError(base[area], `${name} ${area}`); if (error) return error;
+            const base = direction[name];
             if (!fields.some(field => !!base[field])) return `${symbol} missing one reason set for ${name}`;
             hasTradebook = true;
         }

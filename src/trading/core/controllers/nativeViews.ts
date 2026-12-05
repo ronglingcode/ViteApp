@@ -1,3 +1,4 @@
+import { entryAreaZones } from '../configuration/entryAreas.ts';
 import type { StateObject } from '../state/tradeState.ts';
 import { createTradebookDefinitions } from '../configuration/tradingConfig.ts';
 import { calculateCamPivots } from '../marketdata/levels.ts';
@@ -77,9 +78,7 @@ export function nativeViews(view: StateObject): StateObject[] {
     const addZone = (area: StateObject | undefined, label = '', color = '') => { if (!area) return; const low = Math.min(area.low, area.high), high = Math.max(area.low, area.high), key = `${low}:${high}`;
         if (!(low > 0 && high > low) || !Number.isFinite(high) || zoneKeys.has(key)) return; zoneKeys.add(key); zones.push({ low, high, label: area.label?.trim() || label, color: area.color?.trim() || color }); };
     for (const zone of plan.keyLevels?.zones ?? []) addZone(zone);
-    addZone(plan.rangeBoundReversalPlan?.support, 'support', 'green'); addZone(plan.rangeBoundReversalPlan?.resistance, 'resistance', 'red');
-    addZone(plan.long?.gapAndGoPlan?.support, 'gap & go support', 'green'); addZone(plan.long?.gapDownAndGoUpPlan?.support, 'gap down & go up support', 'green');
-    addZone(plan.short?.gapAndCrapPlan?.resistance, 'gap & crap resistance', 'red'); addZone(plan.short?.gapDownAndGoDownPlan?.resistance, 'gap down & go down resistance', 'red');
+    zones.push(...entryAreaZones(plan));
     const previous = view.history?.dailyBars?.at(-1), result: StateObject[] = [];
     const mode = (value: unknown) => value === 'yes' || value === 'warning' ? value : 'no';
     result.push(message('trade_button_config', { tradebooks: plan.long && plan.short ? createTradebookDefinitions(plan).map(def => ({ id: `${symbol}:${def.tradebookID}`, label: names[def.tradebookID]?.[1] ?? def.tradebookID, sideIsLong: def.isLong, tradebookId: def.tradebookID, tradebookName: names[def.tradebookID]?.[0] ?? def.tradebookID, entryMethods: entryMethods(plan.fixedShares) })) : [] }));

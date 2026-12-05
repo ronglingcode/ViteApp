@@ -12,15 +12,13 @@ import * as GapAndGoAlgo from '../algorithms/gapAndGoAlgo';
 import * as GapAndCrapAlgo from '../algorithms/gapAndCrapAlgo';
 import * as GapDownAndGoDownAlgo from '../algorithms/gapDownAndGoDownAlgo';
 import * as GapDownAndGoUpAlgo from '../algorithms/gapDownAndGoUpAlgo';
-import * as SupportResistance from '../models/tradingPlans/supportResistance';
+import { checkEntryAreas } from '../trading/core/configuration/entryAreas';
 import { getTradingPlans } from '../models/tradingPlans/tradingPlans';
 
 export class BookmapWallReversal extends Tradebook {
     private basePlan: TradingPlansModels.BasePlan;
-    private entryArea: TradingPlansModels.SupportResistanceArea;
 
-    constructor(symbol: string, tradebookID: string, basePlan: TradingPlansModels.BasePlan,
-        entryArea: TradingPlansModels.SupportResistanceArea) {
+    constructor(symbol: string, tradebookID: string, basePlan: TradingPlansModels.BasePlan) {
         let isLong = false;
         let tradebookName = "unknown";
         let buttonLabel = "unknown";
@@ -63,7 +61,6 @@ export class BookmapWallReversal extends Tradebook {
         super(symbol, tradebookID, isLong, tradebookName, buttonLabel);
         this.basePlan = basePlan;
         this.enableByDefault = true;
-        this.entryArea = entryArea;
     }
 
     refreshLiveStats(): void { }
@@ -71,7 +68,8 @@ export class BookmapWallReversal extends Tradebook {
     /** Raw plan inputs for the mirrored native tradebook; no order decision is made here. */
     getNativeExecutionDefinition() {
         return { tradebookID: this.tradebookID, isLong: this.isLong,
-            enabled: this.isEnabled(), basePlan: this.basePlan, entryArea: this.entryArea };
+            enabled: this.isEnabled(), basePlan: this.basePlan,
+            entryAreas: (this.isLong ? getTradingPlans(this.symbol).long : getTradingPlans(this.symbol).short).entryAreas ?? [] };
     }
 
     override setCoreInvalidationLevel(manualLevel: number): void {
@@ -169,14 +167,13 @@ export class BookmapWallReversal extends Tradebook {
     }
 
     override getAllowedReasonForEntryPrice(entryPrice: number): Models.CheckRulesResult {
-        let { low, high } = SupportResistance.getNormalizedBounds(this.entryArea);
-        let entryRule = this.entryArea.requireEntryWithinRange === true
-            ? `inside ${low}-${high}`
-            : this.isLong ? `at or above ${low}` : `at or below ${high}`;
-        return {
-            allowed: SupportResistance.isEntryPriceAllowed(entryPrice, this.isLong, this.entryArea),
-            reason: `entry price ${entryPrice} must be ${entryRule}`,
-        };
+        const plan = getTradingPlans(this.symbol);
+        try {
+            checkEntryAreas((this.isLong ? plan.long : plan.short).entryAreas, entryPrice, this.isLong);
+            return { allowed: true, reason: '' };
+        } catch (error) {
+            return { allowed: false, reason: String(error) };
+        }
     }
 
     getAllowedReasonToAddPartial(symbol: string, entryPrice: number, logTags: Models.LogTags): Models.CheckRulesResult {

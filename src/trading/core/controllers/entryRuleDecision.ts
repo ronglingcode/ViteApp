@@ -2,10 +2,10 @@
 export interface EntryRuleInputs {
     isLong: boolean; entryPrice: number; initialSize: number; openPrice: number;
     secondsSinceMarketOpen: number; vwap: number; atr: number;
-    watchAreas: number[]; noTradeZones: { low: number; high: number }[]; volumes: number[];
+    watchAreas: number[]; volumes: number[];
 }
 export const evaluateEntryPriceAndVolumeRules = (input: EntryRuleInputs) => {
-    const { isLong, entryPrice, initialSize, openPrice, secondsSinceMarketOpen, vwap, atr, watchAreas, noTradeZones, volumes } = input;
+    const { isLong, entryPrice, initialSize, openPrice, secondsSinceMarketOpen, vwap, atr, watchAreas, volumes } = input;
     const messages: string[] = [];
     let multiplier = initialSize;
     const nearAgainst = (price: number, level: number) => isLong
@@ -25,9 +25,6 @@ export const evaluateEntryPriceAndVolumeRules = (input: EntryRuleInputs) => {
             multiplier = initialSize * 0.5;
             messages.push(`open price ${openPrice} is near against vwap, reduce to half size`);
         }
-    }
-    for (const zone of noTradeZones) if (zone.low < entryPrice && zone.high > entryPrice) {
-        return { multiplier: 0, messages: [`entry price ${entryPrice} is inside no trade zone ${zone.low} - ${zone.high}, block entry`] };
     }
     if (volumes.length >= 3) {
         let maxIndex = 0;
