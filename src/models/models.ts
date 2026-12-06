@@ -129,6 +129,10 @@ export interface ReadOnlySymbolState {
     atr: TradingPlansModels.AverageTrueRange,
 }
 export interface SymbolState {
+    targetCaptureLong?: import('../trading/core/controllers/targetCommitment').TargetCapture,
+    targetCaptureShort?: import('../trading/core/controllers/targetCommitment').TargetCapture,
+    targetOverrideLong?: import('../trading/core/controllers/targetCommitment').OverrideRecord,
+    targetOverrideShort?: import('../trading/core/controllers/targetCommitment').OverrideRecord,
     openPrice?: number,
     pendingOrderTimeoutID?: NodeJS.Timeout,
     breakoutTradeStateForLong: BreakoutTradeState,
@@ -155,6 +159,7 @@ export enum BreakoutTradeStatus {
     SecondRetracement = '2nd pullback',
 };
 export interface BreakoutTradeState {
+    targetCommitment?: import('../trading/core/controllers/targetCommitment').TargetCapture,
     hasValue: boolean,
     entryPrice: number,
     stopLossPrice: number,

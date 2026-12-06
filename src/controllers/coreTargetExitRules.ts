@@ -48,8 +48,8 @@ const getActiveRulePlan = (symbol: string, isLong: boolean) => {
     }
     return {
         entryPrice: state.entryPrice,
-        coreTarget: state.plan.coreTarget,
-        coreCount: state.plan.coreCount,
+        coreTarget: state.plan.coreTarget ?? 0,
+        coreCount: state.plan.coreCount ?? 0,
     };
 };
 

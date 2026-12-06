@@ -19,6 +19,7 @@ export function acceptedBreakout(entry: StateObject, now: number, roundPrice = (
         riskLevel: entry.stopOutPrice, initialQuantity: entry.submitEntryResult.totalQuantity, status: 'Pending',
         isMarketOrder: entry.useMarketOrder, submitEntryResult: JSON.parse(JSON.stringify(entry.submitEntryResult)),
         plan: JSON.parse(JSON.stringify(entry.basePlan)), sizeMultipler: entry.multiplier,
+        ...(entry.targetCommitment ? { targetCommitment: structuredClone(entry.targetCommitment) } : {}),
         maxPullbackAllowed: roundPrice(entry.entryPrice + (entry.isLong ? -1 : 1) * 0.75 * Math.abs(entry.entryPrice - entry.stopOutPrice)) };
 }
 /** Owns only persisted domain state. Runtime timers and network operations stay outside. */

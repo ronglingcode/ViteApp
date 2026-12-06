@@ -24,7 +24,7 @@ export const observeStopLossProtection = (account: Models.BrokerAccount) => {
         }
         Firestore.logError(`${symbol} missing stop-loss coverage for more than 10 seconds; closing FULL position`, tags);
         TradingState.clearPendingOrder(symbol);
-        void Broker.flattenPosition(symbol, net, tags)
+        void Broker.flattenPosition(symbol, net, tags, true)
             .catch(error => Firestore.logError(`${symbol} safety close failed: ${String(error)}`, tags));
     }
 };

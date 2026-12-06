@@ -16,6 +16,7 @@ import * as EntryHandler from './entryHandler';
 import * as AdjustExitsHandler from './adjustExitsHandler';
 import * as CoreTargetExitRules from './coreTargetExitRules';
 import * as TradingPlans from '../models/tradingPlans/tradingPlans';
+import * as TargetExits from './targetExits';
 declare let window: Models.MyWindow;
 
 export const submitAddPartial = async (
@@ -211,10 +212,12 @@ export const submitEntryOrders = (symbol: string, isLong: boolean,
         : buyingPowerTargets(profitTargets, entryPrice, RiskManager.getAvailableBuyingPower());
     profitTargets = allocation.targets;
     const totalQuantity = allocation.totalQuantity;
+    const targetCapture = TargetExits.sizeTargetEntry(symbol, isLong, entryPrice, stopOutPrice, totalQuantity, profitTargets);
+    if (targetCapture) profitTargets = targetCapture.slots.map(({ target, quantity }) => ({ target, quantity }));
     if (allocation.insufficient) Firestore.logError('Estimated buying power insufficient after half sizing; broker will decide', logTags);
     Broker.submitEntryOrderWithMultipleBrackets(
         symbol, totalQuantity, isLong, orderType, entryPrice, profitTargets, stopOutPrice, logTags,
-        orderIdToReplace
+        orderIdToReplace, targetCapture
     );
     let result: Models.SubmitEntryResult = {
         totalQuantity: totalQuantity,

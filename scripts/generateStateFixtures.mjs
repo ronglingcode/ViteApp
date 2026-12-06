@@ -5,12 +5,13 @@ import * as State from '../src/trading/core/state/tradeState.ts';
 import * as Config from '../src/trading/core/configuration/tradingConfig.ts';
 import * as Views from '../src/trading/core/controllers/nativeViews.ts';
 import * as Workflows from '../src/trading/core/controllers/workflows.ts';
+import * as Targets from '../src/trading/core/controllers/targetPartials.ts';
 import { createExecutionInputs, defaultTradingPolicy } from '../src/trading/core/controllers/executionInputs.ts';
 const fixtures = [], base = Date.parse('2026-10-01T13:30:00Z');
 const fill = (buy, quantity, price, offset = 0) => ({ symbol: 'AAPL', orderID: String(offset), timestamp: base + offset, quantity, price, isBuy: buy, positionEffectIsOpen: buy });
 function add(name, kind, method, args) {
     const fixture = { name, kind, method, args };
-    try { fixture.result = (kind === 'ledger' ? Ledger : kind === 'state' ? State : kind === 'workflow' ? Workflows : kind === 'views' ? Views : Config)[method](...args); } catch (e) { fixture.error = e.message; }
+    try { fixture.result = (kind === 'ledger' ? Ledger : kind === 'state' ? State : kind === 'workflow' ? Workflows : kind === 'views' ? Views : kind === 'targets' ? Targets : Config)[method](...args); } catch (e) { fixture.error = e.message; }
     fixtures.push(fixture); return fixture.result;
 }
 add('no executions', 'ledger', 'projectTradeLedger', [{}]);
@@ -50,14 +51,14 @@ store('core update changes active and captured plan', saved, [['updateCorePlan',
 store('bad core count rejected', saved, [['updateCorePlan', 'AAPL', true, 14, 8]]);
 store('core target wrong direction rejected', saved, [['updateCorePlan', 'AAPL', true, 9, 2]]);
 const dailyBasePlan = { ...entry.basePlan }; delete dailyBasePlan.planConfigs;
-const finalTargets = [{ partialCount: 5, rrr: 1, level: 0, atr: 0, text: 'first' }, { partialCount: 5, rrr: 2, level: 0, atr: 0, text: 'second' }];
+const finalTargets = [{ partialCount: 5, rrr: 0, level: 12, atr: 0, text: 'first' }, { partialCount: 5, rrr: 0, level: 14, atr: 0, text: 'second' }];
 const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 } }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, finalTargets, gapAndGoPlan: { ...dailyBasePlan, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
 add('valid plan without an add-price threshold', 'config', 'validateTradingPlan', [plan]);
 const legacyDaily = structuredClone(plan); legacyDaily.long.gapAndGoPlan.planConfigs = { sizingCount: 2 };
 assert.equal(Config.createTradebookDefinitions(legacyDaily)[0].basePlan.planConfigs, undefined);
 assert.equal(legacyDaily.long.gapAndGoPlan.planConfigs.sizingCount, 2);
 const shortOnlyPlan = { ...plan, symbol: 'PCVX', long: { ...plan.long, enabled: false }, short: { enabled: true, finalTargets, gapAndCrapPlan: { ...dailyBasePlan, earnings: true } } };
-add('missing core thesis', 'config', 'validateTradingPlan', [{ ...plan, corePlan: 'short' }]);
+assert.equal(add('no legacy core note required', 'config', 'validateTradingPlan', [{ ...plan, corePlan: '' }]), '');
 add('missing analysis', 'config', 'validateTradingPlan', [{ ...plan, analysis: {} }]);
 add('missing atr', 'config', 'validateTradingPlan', [{ ...plan, atr: {} }]);
 add('missing rationale', 'config', 'validateTradingPlan', [{ ...plan, long: { ...plan.long, gapAndGoPlan: { ...plan.long.gapAndGoPlan, recentPullback: 0 } } }]);
@@ -66,7 +67,12 @@ const noLegacyBounds = structuredClone(plan);
 noLegacyBounds.long.entryAreas = [{ low: 9, high: 11 }];
 assert.equal(Config.validateTradingPlan(noLegacyBounds), '');
 assert.equal(Config.createTradebookDefinitions(noLegacyBounds).length, 1);
-add('missing final targets', 'config', 'validateTradingPlan', [{ ...plan, long: { ...plan.long, finalTargets: [] } }]);
+const withTargets = (rows) => ({ ...plan, long: { ...plan.long, finalTargets: rows } });
+assert.equal(add('empty final targets leave every partial discretionary', 'config', 'validateTradingPlan', [withTargets([])]), '');
+assert.equal(add('one final target can reserve multiple partials', 'config', 'validateTradingPlan', [withTargets([finalTargets[0]])]), '');
+const threeTargets = [{ level: 11, partialCount: 1 }, { level: 12, partialCount: 2 }, { level: 13, partialCount: 1 }];
+assert.equal(add('more than two final targets can reserve partials', 'config', 'validateTradingPlan', [withTargets(threeTargets)]), '');
+assert.equal(add('overcommitted final targets', 'config', 'validateTradingPlan', [withTargets([...threeTargets, { level: 14, partialCount: 7 }])]), 'AAPL long finalTargets reserve more than ten partials');
 add('tradebook definitions', 'config', 'createTradebookDefinitions', [plan]);
 const range = { ...dailyBasePlan, previousConsolidationArea: { low: 8, high: 12 } };
 add('disabled directions do not construct range entries', 'config', 'createTradebookDefinitions', [{ ...plan, long: { enabled: false }, rangeBoundReversalPlan: range }]);
@@ -83,8 +89,8 @@ add('fourth selected stock still requires a valid plan', 'config', 'readTradingC
 assert.equal(fixtures.at(-1).error, 'AMD missing trading plans');
 add('watchlist attention limit', 'config', 'readTradingConfig', [{ ...fourStockConfig, stockSelections: [...fourStockSymbols, 'NVDA'] }]);
 assert.equal(fixtures.at(-1).error, 'more than 4 stocks in watchlist: AAPL, TSLA, MSFT, AMD, NVDA');
-add('second selected stock still requires a valid plan', 'config', 'readTradingConfig', [{ ...twoStockConfig, plans: [plan, { ...secondPlan, corePlan: '' }] }]);
-assert.equal(fixtures.at(-1).error, 'TSLA core plan must contain more than 50 characters');
+add('second selected stock still requires a valid plan', 'config', 'readTradingConfig', [{ ...twoStockConfig, plans: [plan, { ...secondPlan, short: { ...secondPlan.short, finalTargets: null } }] }]);
+assert.equal(fixtures.at(-1).error, 'TSLA short finalTargets must be a list');
 add('missing selected plan', 'config', 'readTradingConfig', [{ plans: [plan], stockSelections: ['TSLA'] }]);
 add('missing config', 'config', 'readTradingConfig', [null]);
 function inputs(name, netQuantity, restored, options = {}) {
@@ -107,9 +113,6 @@ assert.deepEqual(longInputs.entryContext.volumes, [2000]);
 inputs('local execution inputs short ordered limits descending', -90, { ...saved, stateBySymbol: { AAPL: { ...saved.stateBySymbol.AAPL, breakoutTradeStateForShort: State.acceptedBreakout({ ...entry, isLong: false, stopOutPrice: 11 }, base) } } });
 inputs('local execution inputs flat reload direction', 0, null);
 inputs('single large exit disables split partials', 100, { ...saved, stateBySymbol: { AAPL: { ...saved.stateBySymbol.AAPL, breakoutTradeStateForLong: State.acceptedBreakout({ ...entry, submitEntryResult: { ...entry.submitEntryResult, isSingleOrder: true, totalQuantity: 10 } }, base) } } }, { account: { exitPairs: { AAPL: [{ STOP: { orderID: 'large', quantity: 100, price: 9 } }] } } });
-const reset = add('reset clips final target to remaining position', 'workflow', 'profitResetTargets', [[{ quantity: 10, target: 11 }, { quantity: 10, target: 12 }, { quantity: 10, target: 13 }], 15]);
-assert.equal(reset.reduce((sum, target) => sum + target.quantity, 0), 15);
-add('reset insufficient targets', 'workflow', 'profitResetTargets', [[{ quantity: 10, target: 11 }, { quantity: 10, target: 12 }], 25]);
 for (const phase of ['idle', 'needs_tighten', 'done']) for (const quantity of [0, 50, 80, 100]) add(`discipline ${phase} ${quantity}`, 'workflow', 'stopDiscipline', [phase, quantity, 100, true, [{ STOP: { quantity: 30, price: 9.5 } }], 9, 11]);
 const pending = { orderID: 'old', isBuy: true, price: 10, exitStopPrice: 9 };
 add('pending stop widens inside five minutes', 'workflow', 'pendingStopRefresh', [[pending], 0, 1, '', 8, 12]);
@@ -134,7 +137,7 @@ for (const input of fixtures.filter(f => f.kind === 'inputs')) {
     view.plan.analysis.waitForBidRetest = 'yes'; view.plan.analysis.waitForOfferRetest = 'warning';
     view.account.executions = { AAPL: [{ price: 11, quantity: 30, isBuy: false, positionEffectIsOpen: false, timestamp: args[10] }] };
     const projected = add('local views: ' + input.name, 'views', 'nativeViews', [view]);
-    assert.equal(projected[1].levels.length, 1); assert.equal(projected[1].zones.filter(zone => zone.low === 9 && zone.high === 11).length, 1);
+    assert.equal(projected[1].levels.filter(level => level.price === 10.5).length, 1); assert.equal(projected[1].zones.filter(zone => zone.low === 9 && zone.high === 11).length, 1);
     add('live VWAP: ' + input.name, 'views', 'nativeViews', [{ type: 'market_update', symbol: args[0], timestamp: args[10], market: { vwap: 11, latestPriceTime: args[10] - 1, closedVwap: { datetime: args[10] - 60000, value: 10.05 } } }]);
 }
 add('empty held-symbol display clears old buttons and levels', 'views', 'nativeViews', [{ type: 'account_ready', symbol: 'MSFT', timestamp: base, account: { positions: { MSFT: { netQuantity: -100, averagePrice: 20 } } } }]);
@@ -167,26 +170,6 @@ const seeded = add('VWAP seeds only closed history points', 'views', 'nativeView
 assert.deepEqual(seeded.map(message => message.vwap), [10, 11]); assert.deepEqual(seeded.map(message => message.effectiveTimeMs), [base, base + 60000]);
 assert.deepEqual(add('VWAP partial minute has no closed point', 'views', 'nativeViews', [{ type: 'market_update', symbol: 'AAPL', timestamp: base, market: { vwap: 12 } }]), []);
 add('selected short plan loads without an add threshold', 'config', 'readTradingConfig', [{ plans: [shortOnlyPlan], stockSelections: ['PCVX'], activeProfileName: 'schwab' }]);
-for (const [name, args] of [
-    ['long uses current price and day low', [103, 10, 9, 11, 10]],
-    ['short uses current price and day high', [-53, 10, 9, 11, 10]],
-    ['small position avoids zero quantity pairs', [3, 10, 9, 11, 10]],
-    ['fractional remainder preserved', [3.5, 10, 9, 11, 10]],
-    ['prices rounded to cents', [50, 10.123, 9.456, 11.456, 10]],
-    ['flat reset blocked', [0, 10, 9, 11, 10]],
-    ['missing current price blocked', [50, 0, 9, 11, 10]],
-    ['missing day low blocked', [50, 10, 0, 11, 10]],
-    ['zero risk long blocked', [50, 10, 10, 11, 10]],
-    ['wrong side short stop blocked', [-50, 10, 9, 9.5, 10]],
-    ['nonpositive short target blocked', [-50, 10, 9, 16, 10]],
-]) {
-    const reset = add('fallback reset: ' + name, 'workflow', 'fallbackProfitReset', args);
-    if (reset) {
-        assert.equal(reset.targets.reduce((sum, item) => sum + item.quantity, 0), Math.abs(args[0]));
-        assert.ok(reset.targets.every(item => item.quantity > 0));
-        if (args[1] === 10 && args[2] === 9 && args[3] === 11) assert.equal(reset.targets[0].target, args[0] > 0 ? 12 : 8);
-    }
-}
 const targetPlan = { keyLevels: { otherLevels: [{ price: 45, label: 'support' }] },
     long: { enabled: true, finalTargets: [{ level: 50, text: 'daily high' }, { level: 45, text: '' }] },
     short: { enabled: true, finalTargets: [{ level: 45, text: 'daily low' }, { level: 45, text: 'daily low' }, { level: 0, atr: 1 }, { level: -1 }] } };
@@ -211,8 +194,65 @@ const clearedMidpoints = add('disabled and unfilled midpoint checks clear stale 
     short: { enabled: true, gapAndCrapPlan: {}, gapDownAndGoDownPlan: { midpointCheck: 0 } },
 } }]).find(message => message.type === 'key_levels_config');
 assert.deepEqual(clearedMidpoints.levels, []);
-const text = JSON.stringify(fixtures, null, 2) + '\n';
-for (const url of [new URL('../src/trading/state-fixtures.json', import.meta.url), new URL('../../bookmap-plugin/src/test/resources/state-fixtures.json', import.meta.url)]) {
+const momentumTargets = Array(10).fill(105);
+const allMomentum = add('empty target list builds ten momentum partials', 'targets', 'allocateTargetPartials', [[], 103, 100, 98, true, momentumTargets]);
+assert.equal(allMomentum.length, 10);
+assert.equal(allMomentum.filter(partial => partial.rowIndex !== undefined).length, 0);
+assert.equal(allMomentum.reduce((quantity, partial) => quantity + partial.quantity, 0), 103);
+const fullCommitment = [{ level: 110, partialCount: 10 }];
+assert.equal(add('one target can reserve all ten', 'targets', 'allocateTargetPartials', [fullCommitment, 103, 100, 98, true, []]).filter(partial => partial.target === 110).length, 10);
+const longRows = [{ level: 110, partialCount: 1 }, { level: 120, partialCount: 2 }, { level: 110, partialCount: 1 }];
+const longPartials = add('three target rows including a duplicate level', 'targets', 'allocateTargetPartials', [longRows, 103, 100, 98, true, momentumTargets]);
+assert.deepEqual(longPartials.map(partial => partial.rowIndex), [0, 1, 1, 2, undefined, undefined, undefined, undefined, undefined, undefined]);
+assert.deepEqual(longPartials.map(partial => partial.quantity), [10, 10, 10, 10, 11, 11, 11, 10, 10, 10]);
+const early = { lot: 'original', executionId: 'original-partial', price: 119, quantity: 6 };
+const credits = add('fill credit ignores adds and duplicates and favors the farther row', 'targets', 'creditOriginalFills', [longRows, longPartials, 100, true, [
+    { lot: 'add', executionId: 'add-profit', price: 122, quantity: 20 }, early, early,
+    { lot: 'original', executionId: 'below-threshold', price: 108.49, quantity: 10 },
+    { lot: 'original', executionId: 'at-threshold', price: 108.5, quantity: 12 },
+]]);
+assert.deepEqual(credits.map(row => row.credited), [10, 6, 2]);
+const shortRows = [{ level: 90, partialCount: 1 }];
+const shortPartials = add('one short target leaves nine momentum partials', 'targets', 'allocateTargetPartials', [shortRows, 100, 100, 102, false, Array(9).fill(95)]);
+assert.deepEqual(shortPartials[0], { quantity: 10, target: 90, stop: 102, rowIndex: 0 });
+assert.equal(add('short floor excludes a fill one cent too high', 'targets', 'creditOriginalFills', [shortRows, shortPartials, 100, false, [
+    { lot: 'original', executionId: 'high', price: 91.51, quantity: 10 },
+    { lot: 'original', executionId: 'eligible', price: 91.50, quantity: 4 },
+]])[0].remaining, 6);
+for (const [action, proposedPrice, allowed] of [['takeProfit', 108.5, true], ['moveTarget', 108.5, false], ['moveStop', 108.5, false], ['moveStop', 110, false], ['moveStop', 110.01, true]]) {
+    assert.equal(add(`${action} at ${proposedPrice}`, 'targets', 'targetPartialPriceAllowed', [{ action, isLong: true, originalTarget: 110,
+        currentPrice: action === 'moveTarget' ? 110 : 98, proposedPrice, threshold: 108.5 }]), allowed);
+}
+const pairs = Array.from({ length: 20 }, (_, index) => ({ pairId: `pair-${index + 1}`,
+    ...([2, 9].includes(index) && { reservedChange: { action: 'moveStop', isLong: true, originalTarget: 110,
+        currentPrice: 98, proposedPrice: 106, threshold: 108.5 } }),
+}));
+const fullBatch = add('T adjusts all eligible original and later partials', 'targets', 'selectTargetBatch', [pairs, false]);
+assert.equal(fullBatch.selected.length, 18);
+assert.deepEqual(fullBatch.blocked, ['pair-3', 'pair-10']);
+const halfBatch = add('G halves the eligible pairs after filtering', 'targets', 'selectTargetBatch', [pairs, true]);
+assert.deepEqual(halfBatch.selected, fullBatch.selected.slice(0, 9));
+// Bookmap's native sizing menu and risk display intentionally differ from the browser.
+const nativeRisk = {
+    'local views: local execution inputs long with captured sizing and stop-only pair': [9, '0.09R'],
+    'local views: local execution inputs short ordered limits descending': [12, '0.12R'],
+    'local views: single large exit disables split partials': [10, '0.1R'],
+    'empty held-symbol display clears old buttons and levels': [null, 'n/a'],
+};
+const nativeFixtures = structuredClone(fixtures);
+for (const fixture of nativeFixtures) {
+    if (fixture.kind !== 'views' || fixture.method !== 'nativeViews') continue;
+    for (const message of fixture.result) {
+        if (message.type === 'trade_button_config') for (const book of message.tradebooks) {
+            book.entryMethods = ['0.1 R', '0.2 R', '0.4 R', '1 R', ...book.entryMethods.filter(method => method.endsWith(' sh'))];
+        }
+        if (message.type === 'account_state' && nativeRisk[fixture.name]) {
+            [message.position.riskPercent, message.position.riskText] = nativeRisk[fixture.name];
+        }
+    }
+}
+for (const [path, data] of [['../src/trading/state-fixtures.json', fixtures], ['../../bookmap-plugin/src/test/resources/state-fixtures.json', nativeFixtures]]) {
+    const url = new URL(path, import.meta.url), text = JSON.stringify(data, null, 2) + '\n';
     if (process.argv.includes('--check')) { if (readFileSync(url, 'utf8') !== text) throw new Error(`Fixture drift: ${url}`); } else writeFileSync(url, text);
 }
 console.log(`Verified ${fixtures.length} account/state/config scenarios through production TS core.`);

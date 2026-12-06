@@ -1,4 +1,5 @@
 import { entryAreasValidationError } from './entryAreas.ts';
+import { finalTargetsValidationError } from '../controllers/targetPartials.ts';
 import type { TradingPlans, BasePlan } from '../../../models/tradingPlans/tradingPlansModels';
 
 export const maxTradableStocksCount = 4;
@@ -36,7 +37,6 @@ const reasons = {
 } as const;
 export function validateTradingPlan(plan: TradingPlans): string {
     const symbol = plan.symbol, raw = plan as any;
-    if (typeof plan.corePlan !== 'string' || plan.corePlan.trim().length <= 50) return `${symbol} core plan must contain more than 50 characters`;
     if (!plan.analysis?.gap?.pdc) return `${symbol} missing gap pdc`;
     if (!Number.isFinite(plan.atr?.average) || !(plan.atr?.average > 0)) return `${symbol} missing atr`;
     for (const side of ['long', 'short']) {
@@ -44,12 +44,8 @@ export function validateTradingPlan(plan: TradingPlans): string {
         const entryError = entryAreasValidationError(direction.entryAreas ?? []);
         if (entryError) return `${symbol} ${side} entryAreas ${entryError}`;
         if (direction.enabled === false) continue;
-        if (!Array.isArray(direction.finalTargets) || direction.finalTargets.length < 2) return `${symbol} need at least 2 final targets`;
-        for (const [index, target] of direction.finalTargets.entries()) {
-            if (!target.partialCount) return `${symbol} missing partial count for final target[${index}]`;
-            if (!target.text) return `${symbol} missing text for final target[${index}]`;
-            if (!target.rrr && !target.level && !target.atr) return `${symbol} missing atr,rrr,level for final target[${index}]`;
-        }
+        const targetError = finalTargetsValidationError(direction.finalTargets);
+        if (targetError) return `${symbol} ${side} ${targetError}`;
         let hasTradebook = !!plan.rangeBoundReversalPlan;
         for (const [name, fields] of Object.entries(reasons)) if (direction[name]) {
             const base = direction[name];

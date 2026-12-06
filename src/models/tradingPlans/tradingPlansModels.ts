@@ -37,7 +37,7 @@ export interface TradingPlans {
     rangeBoundReversalPlan?: RangeBoundReversalPlan,
     long: SingleDirectionPlans,
     short: SingleDirectionPlans,
-    corePlan: string,
+    corePlan?: string,
 };
 export interface AverageTrueRange {
     average: number,
@@ -64,6 +64,7 @@ export interface SingleDirectionPlans {
      * Bounds must be finite numbers; low <= high. No midpoint is calculated.
      */
     entryAreas: EntryArea[],
+    /** Zero or more explicit price targets. The sum of partialCount may not exceed ten. */
     finalTargets: SingleExitTarget[],
     /* used strategies begin */
     gapAndCrapPlan?: GapAndCrapPlan,
@@ -95,10 +96,11 @@ export interface BasePlan {
     planConfigs?: PlanConfigs,
     timeframe?: number,
     entryMethod?: string,
-    coreTarget: number,
-    coreCount: number,
-    runnerCount: number,
-    runnerTriggerCondition: string,
+    /** Legacy fields accepted from existing plans and captures until the execution policy is replaced. */
+    coreTarget?: number,
+    coreCount?: number,
+    runnerCount?: number,
+    runnerTriggerCondition?: string,
 };
 export interface LongMomentumPlan extends BasePlan {
 }

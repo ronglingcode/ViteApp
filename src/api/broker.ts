@@ -140,14 +140,14 @@ export const submitEntryOrderWithBracket = (
 export const submitEntryOrderWithMultipleBrackets = (
     symbol: string, quantity: number, isLong: boolean, orderType: Models.OrderType,
     entryPrice: number, profitTargets: Models.ProfitTarget[], stopPrice: number, logTags: Models.LogTags,
-    orderIdToReplace: string) => {
+    orderIdToReplace: string, targetCapture?: import('../trading/core/controllers/targetCommitment').TargetCapture) => {
     if (!SelectedStop.authorize(symbol, isLong, entryPrice, stopPrice, logTags)) return;
     emitBookmapActionLog(symbol, `Submit ${isLong ? 'long' : 'short'} ${quantity} ${formatOrderPrice(orderType, entryPrice)}`);
     let brokerName = config.getProfileSettings().brokerName;
     if (brokerName == 'Schwab') {
         schwabApi.entryWithMultipleBrackets(
             symbol, quantity, isLong, orderType, entryPrice, profitTargets, stopPrice, logTags,
-            orderIdToReplace
+            orderIdToReplace, targetCapture
         );
     } else {
         logUnsupportedBroker(brokerName, 'submitEntryOrderWithMultipleBrackets', logTags);
@@ -170,14 +170,14 @@ export const submitExitOrderWithBroker = (
 };
 
 export const submitSingleOrder = async (symbol: string, orderType: Models.OrderType, quantity: number, price: number,
-    isLong: boolean, positionEffectIsOpen: boolean, logTags: Models.LogTags, emitActionLog = true) => {
+    isLong: boolean, positionEffectIsOpen: boolean, logTags: Models.LogTags, emitActionLog = true, safetyClose = false) => {
     if (emitActionLog) {
         emitBookmapActionLog(symbol, `Submit ${isLong ? 'buy' : 'sell'} ${quantity} ${formatOrderPrice(orderType, price)}`);
     }
     let brokerName = config.getProfileSettings().brokerName;
     if (brokerName == 'Schwab') {
         schwabApi.submitSingleOrder(
-            symbol, orderType, quantity, price, isLong, positionEffectIsOpen, logTags,
+            symbol, orderType, quantity, price, isLong, positionEffectIsOpen, logTags, safetyClose,
         );
     } else {
         logUnsupportedBroker(brokerName, 'submitSingleOrder', logTags);
@@ -277,7 +277,7 @@ export const replaceExitPairWithNewPrice = async (
  */
 export const instantOutOneExitPair = (
     symbol: string, positionIsLong: boolean,
-    pair: Models.ExitPair, logTags: Models.LogTags, emitActionLog = true) => {
+    pair: Models.ExitPair, logTags: Models.LogTags, emitActionLog = true, safetyClose = false) => {
     let quantity = 0;
     if (pair.LIMIT) {
         quantity = pair.LIMIT.quantity;
@@ -289,7 +289,7 @@ export const instantOutOneExitPair = (
     }
     let brokerName = config.getProfileSettings().brokerName;
     if (brokerName == 'Schwab') {
-        schwabApi.replaceExitPairWithOneMarketOrderLeg(symbol, positionIsLong, pair, logTags);
+        schwabApi.replaceExitPairWithOneMarketOrderLeg(symbol, positionIsLong, pair, logTags, safetyClose);
         //schwabApi.cancelAndReplaceWithMarketOrder(symbol, positionIsLong, pair, logTags);
     } else {
         logUnsupportedBroker(brokerName, 'instantOutOneExitPair', logTags);
@@ -469,7 +469,7 @@ export const marketOutExitPairsButOne = async (symbol: string, netQuantity: numb
     }, 750);
     return true;
 }
-export const flattenPosition = async (symbol: string, netQuantity: number, logTags: Models.LogTags) => {
+export const flattenPosition = async (symbol: string, netQuantity: number, logTags: Models.LogTags, safetyClose = false) => {
     let remainingQuantity = Math.abs(netQuantity);
     let originalQuantity = remainingQuantity;
     // market out exit orders
@@ -478,13 +478,13 @@ export const flattenPosition = async (symbol: string, netQuantity: number, logTa
     let brokerName = config.getProfileSettings().brokerName;
     if (brokerName == "Schwab") {
         exitPairs.forEach(pte => {
-            let q = instantOutOneExitPair(symbol, netQuantity > 0, pte, logTags, false);
+            let q = instantOutOneExitPair(symbol, netQuantity > 0, pte, logTags, false, safetyClose);
             remainingQuantity -= q;
         });
         // market out leftover shares
         if (remainingQuantity > 0) {
             console.log(`remaining q: ${remainingQuantity}`);
-            submitSingleOrder(symbol, Models.OrderType.MARKET, remainingQuantity, 0, exitIsBuyOrder, false, logTags, false);
+            submitSingleOrder(symbol, Models.OrderType.MARKET, remainingQuantity, 0, exitIsBuyOrder, false, logTags, false, safetyClose);
         }
     } else {
         let toCancel: string[] = [];

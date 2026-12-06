@@ -9,6 +9,7 @@ import * as TradingPlansModels from '../models/tradingPlans/tradingPlansModels';
 import * as Broker from '../api/broker';
 import * as Calculator from '../utils/calculator';
 import * as SelectedStop from './selectedStop';
+import * as TargetExits from './targetExits';
 
 
 export const getLogTagsForEntryAction = (symbol: string, isLong: boolean, entryType: string) => {
@@ -67,6 +68,7 @@ export const breakoutEntryWithoutRules = (symbol: string, isLong: boolean,
     orderIdToReplace: string,
     entryParameters?: Models.TradebookEntryParameters
 ) => {
+    if (TargetExits.targetLocked(symbol, isLong)) { Firestore.logError('Target Override blocks this direction today', logTags); return; }
     entryPrice = Calculator.updateStopPriceFromCurrentQuote(symbol, entryPrice, isLong);
     if (EntryAreaRules.allowedEntryPrice(symbol, isLong, entryPrice, false, logTags) === undefined) return;
     const selected = SelectedStop.prepare(symbol, isLong, entryPrice, logTags);
@@ -100,6 +102,7 @@ export const marketEntryWithoutRules = (symbol: string, isLong: boolean,
     tradebookID: string,
     entryParameters?: Models.TradebookEntryParameters
 ) => {
+    if (TargetExits.targetLocked(symbol, isLong)) { Firestore.logError('Target Override blocks this direction today', logTags); return; }
     let viteAppEstimatedEntryPrice = Models.getCurrentPrice(symbol);
     let bookmapEstimatedEntryPrice = entryParameters?.bookmapEstimatedEntryPrice;
     let estimatedEntryPrice = Calculator.selectMarketEntryEstimate(

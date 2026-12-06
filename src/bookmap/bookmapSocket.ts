@@ -410,7 +410,7 @@ const buildCorePlanConfig = (
 
     let entryPrice = Number(state.entryPrice);
     let coreTarget = Number(state.plan.coreTarget);
-    let coreCount = normalizeRestrictedPartialCount(state.plan.coreCount);
+    let coreCount = normalizeRestrictedPartialCount(state.plan.coreCount ?? 0);
     let tradingPlan = TradingPlans.getTradingPlans(symbol);
     return {
         ...base,

@@ -20,6 +20,8 @@ import * as Firestore from '../../firestore';
 import * as Config from '../../config/config';
 import * as OrderFactory from './orderFactory';
 import * as GlobalSettings from '../../config/globalSettings';
+import * as TargetExits from '../../controllers/targetExits';
+import type { TargetCapture } from '../../trading/core/controllers/targetCommitment';
 import { recordBrokerToken, getBrokerToken, recordBrokerObservation, canApplyBrokerObservation } from '../../trading/adapters/browserBrokerMetadata';
 import { brokerResponseError, readBrokerJson, describeError, fetchBrokerResponse } from '../../utils/errorDetails';
 declare let window: Models.MyWindow;
@@ -27,6 +29,7 @@ declare let window: Models.MyWindow;
 const API_HOST = "https://api.schwabapi.com";
 const TRADER_API_HOST = "https://api.schwabapi.com/trader/v1";
 export const replacedOrderIds = new Set<string>();
+const targetCancellationAttempts = new Set<string>();
 
 export const test = () => {
     entryWithBracket(
@@ -222,6 +225,13 @@ export const getAccountInfo = async () => {
     const result = toBrowserAccount(projectAccount(account, ordersData, TimeHelper.getTodayString(), Models.getCurrentPrice));
     if (!canApplyBrokerObservation(observationStartedAt)) return window.HybridApp.AccountCache;
     window.HybridApp.AccountCache = result;
+    TargetExits.observeTargetOrders(ordersData, result);
+    for (const [symbol, pending] of result.entryOrders) for (const order of pending) {
+        if (order.orderID && TargetExits.targetLocked(symbol, order.isBuy) && !targetCancellationAttempts.has(order.orderID)) {
+            targetCancellationAttempts.add(order.orderID);
+            void cancelOrderBase(order.orderID);
+        }
+    }
     recordBrokerObservation(observationStartedAt);
     observeStopLossProtection(result);
 
@@ -236,11 +246,44 @@ export const getAllOrdersByTimeWindows = (accountId: string, accessToken: string
 /* #endregion */
 
 /* #region Orders */
-export const placeOrderBase = async (order: any, logTags: Models.LogTags) => {
-    try { return await placeOrderBaseCore(order, logTags); }
+interface TargetMutation { capture?: TargetCapture; safetyClose?: boolean; profitExit?: boolean }
+function checkTargetMutation(order: any, oldOrder: string, options: TargetMutation) {
+    const leg = order.orderLegCollection?.[0];
+    if (!leg) return '';
+    const symbol = String(leg.instrument?.symbol ?? '');
+    const opens = leg.instruction === 'BUY' || leg.instruction === 'SELL_SHORT';
+    const isLong = leg.instruction === 'BUY';
+    if (opens) {
+        TargetExits.requireTargetEntry(symbol, isLong);
+        const net = Models.getPositionNetQuantity(symbol);
+        if (!options.capture && (!net || (net > 0) !== isLong) && TargetExits.targetRows(symbol, isLong).length) {
+            throw new Error('Use the planned bracket entry to reserve final target exits');
+        }
+    } else if (!options.safetyClose && TargetExits.targetPolicy(symbol).active) {
+        const pair = Models.getExitPairs(symbol).find(candidate => candidate.LIMIT?.orderID === oldOrder || candidate.STOP?.orderID === oldOrder);
+        if (!pair || order.orderType === 'MARKET') {
+            if (!pair || TargetExits.targetPolicy(symbol).rules.has((pair.LIMIT ?? pair.STOP)!.orderID)) throw new Error('Use Target Override to exit reserved shares early');
+        } else {
+            const stop = order.orderType === 'STOP';
+            const price = Number(stop ? order.stopPrice : order.price);
+            if (!TargetExits.pairTargetChangeAllowed(symbol, pair, price, stop ? 'moveStop' : options.profitExit ? 'takeProfit' : 'moveTarget'))
+                throw new Error('Target commitment blocks this order change');
+        }
+    }
+    return symbol;
+}
+
+function brokerOrderId(response: Response, body: any) {
+    const location = response.headers.get('location')?.split('/').filter(Boolean).at(-1);
+    return [body?.orderId, location].map(value => String(value ?? '')).find(value => /^[0-9]+$/.test(value) && value !== '0') ?? '';
+}
+
+export const placeOrderBase = async (order: any, logTags: Models.LogTags, options: TargetMutation = {}) => {
+    try { return await placeOrderBaseCore(order, logTags, options); }
     catch (error) { Firestore.logError(`POST Schwab order failed: ${describeError(error)}`, logTags); }
 };
-const placeOrderBaseCore = async (order: any, logTags: Models.LogTags) => {
+const placeOrderBaseCore = async (order: any, logTags: Models.LogTags, options: TargetMutation = {}) => {
+    const symbol = checkTargetMutation(order, '', options);
     Firestore.logOrder(order, logTags);
     let start = new Date();
     let accessToken = getAccessTokenFromStorage();
@@ -249,10 +292,12 @@ const placeOrderBaseCore = async (order: any, logTags: Models.LogTags) => {
     let response = await webRequest.sendJsonPostRequestWithAccessToken(url, order, accessToken);
     let statusCode = response.status;
     let json = await readBrokerJson(response, 'POST Schwab order', accessToken, accountId);
-    if (statusCode >= 500 || (response.ok && (!json.orderId || json.orderId == -1))) {
+    const receipt = brokerOrderId(response, json);
+    if (statusCode >= 500 || response.ok && !receipt) {
         throw brokerResponseError('POST Schwab order outcome unknown; review broker orders', response,
             response.ok ? 'accepted response missing a valid orderId' : json, accessToken, accountId);
     }
+    if (response.ok && options.capture) TargetExits.targetReceipt(symbol, options.capture, '', receipt);
     let end = new Date();
     let duration = end.getTime() - start.getTime();
 
@@ -261,16 +306,17 @@ const placeOrderBaseCore = async (order: any, logTags: Models.LogTags) => {
     } else {
         Firestore.logError(`${statusCode}, duration: ${duration} ms placed order: ${JSON.stringify(json)}`, logTags);
     }
-    if (!json.orderId || json.orderId == -1 || json.orderId == "-1") {
+    if (!receipt) {
         Helper.speak(`order failed`);
     }
 };
 
-const replaceOrderBase = async (newOrder: any, oldOrderId: string, logTags: Models.LogTags) => {
-    try { return await replaceOrderBaseCore(newOrder, oldOrderId, logTags); }
+const replaceOrderBase = async (newOrder: any, oldOrderId: string, logTags: Models.LogTags, options: TargetMutation = {}) => {
+    try { return await replaceOrderBaseCore(newOrder, oldOrderId, logTags, options); }
     catch (error) { Firestore.logError(`PUT Schwab order ${oldOrderId} failed: ${describeError(error)}`, logTags); }
 };
-const replaceOrderBaseCore = async (newOrder: any, oldOrderId: string, logTags: Models.LogTags) => {
+const replaceOrderBaseCore = async (newOrder: any, oldOrderId: string, logTags: Models.LogTags, options: TargetMutation = {}) => {
+    const symbol = checkTargetMutation(newOrder, oldOrderId, options);
     if (replacedOrderIds.has(oldOrderId)) {
         // Avoid replacing the same order multiple times in a short period
         Firestore.logError(`Order with ID ${oldOrderId} already replaced`);
@@ -284,10 +330,11 @@ const replaceOrderBaseCore = async (newOrder: any, oldOrderId: string, logTags: 
     let response = await webRequest.sendJsonPutRequestWithAccessToken(url, newOrder, accessToken);
     let json = await readBrokerJson(response, `PUT Schwab order ${oldOrderId}`, accessToken, accountId);
     if (response.status >= 500) throw brokerResponseError(`PUT Schwab order ${oldOrderId} outcome unknown; review broker orders`, response, json, accessToken, accountId);
+    if (response.ok) TargetExits.targetReceipt(symbol, options.capture, oldOrderId, brokerOrderId(response, json));
 
     console.log(response.status);
     console.log(json);
-    if (response.status != 200) {
+    if (!response.ok) {
         Firestore.logError(brokerResponseError(`PUT Schwab order ${oldOrderId}`, response, json, accessToken, accountId), logTags);
         replacedOrderIds.delete(oldOrderId);
         //logErrorForObject(json);
@@ -313,6 +360,12 @@ export const cancelOrderBase = async (orderId: string) => {
     catch (error) { Firestore.logError(`DELETE Schwab order ${orderId} failed: ${describeError(error)}`); }
 };
 const cancelOrderBaseCore = async (orderId: string) => {
+    for (const [symbol, pairs] of window.HybridApp.AccountCache?.exitPairs ?? []) {
+        const pair = pairs.find(candidate => candidate.LIMIT?.orderID === orderId || candidate.STOP?.orderID === orderId);
+        if (pair && TargetExits.targetPolicy(symbol, pairs).rules.has((pair.LIMIT ?? pair.STOP)!.orderID)) {
+            throw new Error('Target commitment blocks cancellation of this exit');
+        }
+    }
     let accountHash = secret.schwab().accountHash;
     let accessToken = getAccessTokenFromStorage();
     let url = `${getTraderApiHost()}/accounts/${accountHash}/orders/${orderId}`;
@@ -394,7 +447,7 @@ export const cancelAndReplaceExitPairWithNewPrice = (
 }
 
 export const replaceExitPairWithOneMarketOrderLeg = (symbol: string, positionIsLong: boolean,
-    pair: Models.ExitPair, logTags: Models.LogTags) => {
+    pair: Models.ExitPair, logTags: Models.LogTags, safetyClose = false) => {
     let quantity = 0;
     let isBuy = false;
     if (pair.LIMIT) {
@@ -408,13 +461,16 @@ export const replaceExitPairWithOneMarketOrderLeg = (symbol: string, positionIsL
         Firestore.logError(`no legs in exit pair`, logTags);
         return;
     }
-    let marketOrderLeg = OrderFactory.createSingleOrder(
-        symbol, Models.OrderType.MARKET, quantity, 0, isBuy, false,
-    );
+    const quote = Models.getSymbolData(symbol);
+    const threshold = safetyClose ? undefined : TargetExits.targetMarketPrice(symbol, pair, quote?.bidPrice ?? 0, quote?.askPrice ?? 0);
+    if (threshold === null) { Firestore.logError('Target commitment blocks this partial exit', logTags); return; }
+    let marketOrderLeg = OrderFactory.createSingleOrder(symbol, threshold === undefined ? Models.OrderType.MARKET : Models.OrderType.LIMIT,
+        quantity, threshold ?? 0, isBuy, false);
+    const options = { safetyClose, profitExit: threshold !== undefined };
     if (pair.LIMIT) {
-        replaceOrderBase(marketOrderLeg, pair.LIMIT.orderID, logTags);
+        replaceOrderBase(marketOrderLeg, pair.LIMIT.orderID, logTags, options);
     } else if (pair.STOP) {
-        replaceOrderBase(marketOrderLeg, pair.STOP.orderID, logTags);
+        replaceOrderBase(marketOrderLeg, pair.STOP.orderID, logTags, options);
     }
 }
 
@@ -447,11 +503,11 @@ export const cancelAndReplaceWithMarketOrder = (
 export const submitSingleOrder = async (
     symbol: string, orderType: Models.OrderType, quantity: number,
     price: number, isBuy: boolean, positionEffectIsOpen: boolean,
-    logTags: Models.LogTags) => {
+    logTags: Models.LogTags, safetyClose = false) => {
     let order = OrderFactory.createSingleOrder(
         symbol, orderType, quantity, price, isBuy, positionEffectIsOpen
     )
-    placeOrderBase(order, logTags);
+    placeOrderBase(order, logTags, { safetyClose });
 };
 export const submitPremarketOrder = async (
     symbol: string, quantity: number,
@@ -495,16 +551,21 @@ export const entryWithMultipleBrackets = async (
     symbol: string, quantity: number,
     isLong: boolean, orderType: Models.OrderType,
     entryPrice: number, profitTargets: Models.ProfitTarget[], stopPrice: number, logTags: Models.LogTags,
-    orderIdToReplace: string) => {
+    orderIdToReplace: string, capture?: TargetCapture) => {
 
     let order = OrderFactory.createOneEntryWithMultipleExits(
         symbol, isLong, orderType, quantity,
         entryPrice, profitTargets, stopPrice);
 
+    if (capture) TargetExits.startTargetEntry(symbol, capture);
+    else {
+        const net = Models.getPositionNetQuantity(symbol);
+        if (!net || (net > 0) !== isLong) TargetExits.clearTargetEntry(symbol, isLong);
+    }
     if (orderIdToReplace && orderIdToReplace.length > 0) {
-        replaceOrderBase(order, orderIdToReplace, logTags);
+        replaceOrderBase(order, orderIdToReplace, logTags, { capture });
     } else {
-        placeOrderBase(order, logTags);
+        placeOrderBase(order, logTags, { capture });
     }
 };
 export const entryWithBracket = async (

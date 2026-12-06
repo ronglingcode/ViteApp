@@ -18,6 +18,7 @@ function capture(isLong: boolean, opposite: boolean, quote: number, armed = true
         STOP: { orderID: `stop-${id}`, quantity: 10, isBuy: opposite ? isLong : !isLong },
     }));
     const mocks: Record<string, any> = {
+        './targetExits': { targetLocked: () => false, sizeTargetEntry: () => undefined },
         './selectedStop': { prepare: (symbol: string, side: boolean, entry: number, tags: object) => {
             try { return claims.prepare(tags, symbol, side, entry); } catch { return undefined; }
         } },

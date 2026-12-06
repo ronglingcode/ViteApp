@@ -8,6 +8,7 @@ import * as EntryHandler from './entryHandler';
 import * as Broker from '../api/broker';
 import * as Firestore from '../firestore';
 import * as TradingPlans from '../models/tradingPlans/tradingPlans';
+import * as TargetExits from './targetExits';
 
 export const handleKeyPressed = (
     code: string,
@@ -73,10 +74,20 @@ export const handleKeyPressed = (
         //Handler.moveToInitialEntry(symbol, isLong);
     } else if (code === 'KeyZ') {
         Handler.setCustomStopLoss(symbol, sourcePrice);
-    } else if (code === 'KeyP') {
-        Handler.replaceWithProfitTakingExitOrders(symbol, false, 0);
     } else if (code === 'KeyU') {
-        // unused
+        if (!shiftKey) Handler.overrideTargetExits(symbol);
+        else {
+            const sides = [true, false].filter(isLong => TargetExits.targetLocked(symbol, isLong));
+            let side = netQuantity !== 0 && sides.includes(netQuantity > 0) ? netQuantity > 0 : sides.length === 1 ? sides[0] : undefined;
+            if (side === undefined && sides.length === 2) {
+                const choice = window.prompt(`Which ${symbol} override is this reason for? Enter long or short.`)?.trim().toLowerCase();
+                if (choice === 'long' || choice === 'short') side = choice === 'long';
+            }
+            if (side !== undefined && sides.includes(side)) {
+                const reason = window.prompt(`Target Override reason for ${symbol} ${side ? 'long' : 'short'}`);
+                if (reason?.trim()) Handler.overrideTargetExits(symbol, reason, side);
+            }
+        }
     }
     else {
         codeIsUsed = false;

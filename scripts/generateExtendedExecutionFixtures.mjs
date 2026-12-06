@@ -69,6 +69,7 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
         record('PUT', leg.orderID, createClosingEquityOrder('AAPL', 'MARKET', leg.quantity, 0, leg.isBuy));
     };
     const mocks = {
+        'controllers/targetExits': { targetLocked: () => false, sizeTargetEntry: () => undefined, targetPolicy: () => ({ active: false }) },
         'controllers/selectedStop': { prepare: (_, isLong) => ({ price: context[isLong ? 'customStopLong' : 'customStopShort'] }) },
         'models/models': model, 'utils/helper': helper,
         firestore: new Proxy({}, { get: () => message => messages.push(String(message)) }),

@@ -1,13 +1,11 @@
 import * as EntryAreaRules from './entryAreaRules';
 import * as SelectedStop from './selectedStop';
-import { fallbackProfitReset, profitResetTargets } from '../trading/core/controllers/workflows.ts';
 import * as Chart from "../ui/chart";
 import * as Firestore from '../firestore';
 import * as OrderFlow from './orderFlow';
 import * as Helper from '../utils/helper';
 import * as Config from '../config/config';
 import * as RiskManager from '../algorithms/riskManager';
-import * as TakeProfit from '../algorithms/takeProfit';
 import * as TraderFocus from './traderFocus';
 import * as Patterns from '../algorithms/patterns';
 import * as EntryRulesChecker from './entryRulesChecker';
@@ -22,6 +20,8 @@ import * as TradebooksManager from '../tradebooks/tradebooksManager';
 import * as PartialStopDiscipline from './partialStopDisciplineController';
 import { getFirstSmallestQuantityExitPairIndex } from '../utils/exitPairSelection';
 import * as CoreTargetExitRules from './coreTargetExitRules';
+import * as TargetExits from './targetExits';
+import { allowsTargetChange } from '../trading/core/controllers/targetCommitment';
 
 export const cancelKeyPressed = async (symbol: string) => {
     Broker.cancelBreakoutEntryOrders(symbol);
@@ -112,7 +112,7 @@ export const numberKeyPressedAtPrice = async (
     }
     Firestore.logInfo(`partial splitted: ${partialsSplitted}, isStopLeg: ${isStopLeg}`);
     if (!partialsSplitted && !isStopLeg) {
-        replaceWithProfitTakingExitOrders(symbol, false, newPrice);
+        splitExitOrdersForPartial(symbol, false, newPrice);
         Firestore.logError(`retry after split to partials`, logTags);
         return;
     }
@@ -151,7 +151,7 @@ const marketOutExitPair = async (symbol: string, pair: Models.ExitPair, logTags:
     let positionIsLong = netQ > 0;
     let partialsSplitted = hasSplitPartials(symbol, positionIsLong);
     if (!partialsSplitted) {
-        replaceWithProfitTakingExitOrders(symbol, true, 0);
+        splitExitOrdersForPartial(symbol, true, 0);
         Firestore.logInfo(`split to partials and market out one partial`, logTags);
         return;
     }
@@ -211,6 +211,7 @@ export const keyGPressed = async (symbol: string) => {
 };
 
 export const keyGPressedAtPrice = async (symbol: string, newPrice: number) => {
+    if (TargetExits.targetPolicy(symbol).active) return adjustEligibleTargetBatch(symbol, newPrice, true);
     let exitPairs = Models.getExitPairs(symbol);
     let pairCount = Math.ceil(exitPairs.length / 2);
     let pairsToAdjust = exitPairs.slice(0, pairCount);
@@ -234,6 +235,13 @@ export const keyGPressedWithShift = async (symbol: string) => {
     let usageKey = "marketOutHalf";
     Firestore.logInfo(logTags.logSessionName, logTags);
     let exitPairs = Models.getExitPairs(symbol);
+    if (TargetExits.targetPolicy(symbol, exitPairs).active) {
+        const quote = Models.getSymbolData(symbol);
+        const eligible = exitPairs.filter(pair => TargetExits.targetMarketPrice(symbol, pair, quote?.bidPrice ?? 0, quote?.askPrice ?? 0) !== null);
+        Firestore.logInfo(`Target rule skipped ${exitPairs.length - eligible.length} partial(s)`, logTags);
+        for (const pair of eligible.slice(0, Math.ceil(eligible.length / 2))) marketOutExitPair(symbol, pair, logTags);
+        return;
+    }
     let allowedPairs: Models.ExitPair[] = [];
     for (let i = 0; i < exitPairs.length / 2; i++) {
         let keyIndex = i;
@@ -281,6 +289,7 @@ export const adjustBatchExitsAtPrice = async (symbol: string, code: string, shif
     }
 };
 export const adjustAllExits = async (symbol: string, newPrice: number, logTags: Models.LogTags) => {
+    if (TargetExits.targetPolicy(symbol).active) return adjustEligibleTargetBatch(symbol, newPrice, false);
     let exitPairs = Models.getExitPairs(symbol);
     let currentPrice = Models.getCurrentPrice(symbol);
     let netQ = Models.getPositionNetQuantity(symbol);
@@ -301,6 +310,28 @@ export const adjustAllExits = async (symbol: string, newPrice: number, logTags: 
     OrderFlow.adjustExitPairsWithNewPrice(symbol, exitPairs, newPrice, isStopLeg, positionIsLong, logTags);
     PartialStopDiscipline.checkAndUpdatePhase(symbol, positionIsLong);
 }
+async function adjustEligibleTargetBatch(symbol: string, price: number, half: boolean) {
+    const pairs = Models.getExitPairs(symbol), policy = TargetExits.targetPolicy(symbol, pairs);
+    const isLong = Models.getPositionNetQuantity(symbol) > 0, isStop = OrderFlow.isStopLeg(symbol, price);
+    const logTags = Models.generateLogTags(symbol, `${symbol}-target-partial-batch`);
+    const submitted = isStop ? AdjustExitsHandler.prepareAdjustStopExits(symbol, price, '').newUpdatedPrice : price;
+    const eligible = pairs.filter(pair => pair.STOP && pair.LIMIT && allowsTargetChange(policy, pair, isLong, submitted, isStop ? 'moveStop' : 'moveTarget'));
+    Firestore.logInfo(`Target rule skipped ${pairs.length - eligible.length} partial(s)`, logTags);
+    for (const pair of half ? eligible.slice(0, Math.ceil(eligible.length / 2)) : eligible) {
+        await Broker.replaceExitPairWithNewPrice(pair, submitted, isStop, isLong, logTags);
+    }
+}
+
+export const overrideTargetExits = (symbol: string, reason?: string, reasonSide?: boolean) => {
+    const net = Models.getPositionNetQuantity(symbol), isLong = reasonSide ?? (net > 0);
+    if (reasonSide === undefined ? net === 0 : !TargetExits.targetLocked(symbol, isLong)) return;
+    TargetExits.overrideTargets(symbol, isLong, reason);
+    if (reasonSide === undefined) {
+        Broker.cancelOrders(Models.getEntryOrders(symbol).filter(order => order.isBuy === isLong).map(order => order.orderID));
+        Firestore.logInfo(`${symbol} Target Override: exits unlocked and new ${isLong ? 'long' : 'short'} orders blocked for today`);
+    }
+};
+
 export const setRiskLevel = (symbol: string) => {
     let crosshairPrice = Chart.getCrossHairPrice(symbol);
     if (!crosshairPrice) {
@@ -332,6 +363,10 @@ export const swapPositionKeyPressed = async (symbol: string) => {
         return;
     }
     let isLong = netQuantity > 0;
+    if (TargetExits.targetLocked(symbol, isLong) || TargetExits.targetPolicy(symbol).active) {
+        Firestore.logError('Target commitment or the same-direction lock blocks Swap', logTags);
+        return;
+    }
     let symbolData = Models.getSymbolData(symbol);
     let currentPrice = Models.getCurrentPrice(symbol);
     let range = symbolData.highOfDay - symbolData.lowOfDay;
@@ -378,6 +413,7 @@ const flattenPositionWithoutCheckingRules = async (symbol: string, netQuantity: 
 export const flattenPostionKeyPressed = async (symbol: string) => {
     let logTags = Models.generateLogTags(symbol, `${symbol}-flatten`);
     Firestore.logInfo(logTags.logSessionName, logTags);
+    if (TargetExits.targetPolicy(symbol).active) overrideTargetExits(symbol, 'Manual flatten');
     let quantityWithoutStopLoss = RiskManager.getQuanityWithoutStopLoss(symbol);
     if (quantityWithoutStopLoss > 0) {
         Firestore.logInfo(`exit for quantityWithoutStopLoss ${quantityWithoutStopLoss}`, logTags);
@@ -582,32 +618,23 @@ export const setCustomStopLoss = (symbol: string, priceOverride?: number) => {
     catch (error) { Firestore.logError(error instanceof Error ? error.message : String(error)); }
 };
 
-export const replaceWithProfitTakingExitOrders = (symbol: string, marketOutOnePartial: boolean,
+const splitExitOrdersForPartial = (symbol: string, marketOutOnePartial: boolean,
     limitOutPrice: number) => {
+    if (TargetExits.targetPolicy(symbol).active) {
+        Firestore.logError('Cannot split exit orders while exits are reserved; use T/G to manage eligible pairs');
+        return;
+    }
     let logTags = Models.generateLogTags(symbol, `${symbol}-set_exit_pairs`);
     let netQuantity = Models.getPositionNetQuantity(symbol);
     let isLong = netQuantity > 0;
     let breakoutTradeState = TradingState.getBreakoutTradeState(symbol, isLong);
     let profitTargets = breakoutTradeState.submitEntryResult.profitTargets;
-    let stopLoss = breakoutTradeState.stopLossPrice;
-    const reset = !marketOutOnePartial && limitOutPrice === 0;
-    const missingCapture = !breakoutTradeState.hasValue || profitTargets.length === 0 || !Number.isFinite(stopLoss) || stopLoss <= 0;
-    if (reset && missingCapture) {
-        try {
-            const data = Models.getSymbolData(symbol);
-            const fallback = fallbackProfitReset(netQuantity, Models.getCurrentPrice(symbol), data?.lowOfDay, data?.highOfDay, TakeProfit.BatchCount);
-            profitTargets = fallback.targets.reverse(); stopLoss = fallback.stopLoss;
-            Firestore.logInfo('Reset Targets using day stop and 2R from current price', logTags);
-        } catch (error) { Firestore.logError(error instanceof Error ? error.message : String(error), logTags); return; }
-    } else if (profitTargets.length <= 1) {
+    const stopLoss = breakoutTradeState.stopLossPrice;
+    if (profitTargets.length <= 1) {
         Firestore.logError(`profitTargets length is only ${profitTargets.length}`);
         return;
     }
     Firestore.logInfo(`replace profit targets, length is ${profitTargets.length}`);
-    if (reset && !missingCapture) {
-        try { profitTargets = profitResetTargets(profitTargets, Math.abs(netQuantity)).reverse(); }
-        catch (error) { Firestore.logError(error instanceof Error ? error.message : String(error), logTags); return; }
-    }
     // cancel current exit orders
     Broker.cancelExitOrders(symbol);
 
@@ -618,8 +645,8 @@ export const replaceWithProfitTakingExitOrders = (symbol: string, marketOutOnePa
         setTimeout(() => {
             OrderFlow.marketOut(symbol, firstTarget.quantity, logTags);
         }, 800);
-    } else if (limitOutPrice != 0) {
-        profitTargets[0].target = limitOutPrice;
+    } else {
+        profitTargets = [{ ...profitTargets[0], target: limitOutPrice }, ...profitTargets.slice(1)];
     }
     setTimeout(() => {
         // submit new exit orders

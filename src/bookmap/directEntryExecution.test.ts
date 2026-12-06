@@ -99,6 +99,7 @@ test('live entries default to ten partials and preserve actual captured counts',
     const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } });
     const flow: any = {}, requests: any[] = [];
     const mocks: Record<string, any> = {
+        './targetExits': { sizeTargetEntry: () => undefined },
         '../trading/core/algorithms/entrySizing': Sizing,
         './entryAreaRules': { requireEntryPrice: (_: string, side: boolean, price: number) => { AreaRules.checkEntryAreas([{ low: 9, high: 11 }], price, side); return price; }, bufferedEntryPrice: (_: string, side: boolean, price: number, buffered: number) => AreaRules.entryAreaOrderPrice([{ low: 9, high: 11 }], price, buffered, side) },
         '../models/models': { OrderType: { STOP: 'STOP', LIMIT: 'LIMIT', MARKET: 'MARKET' }, getCurrentPrice: () => 10, getFixedQuantityFromInput: () => 999 },
