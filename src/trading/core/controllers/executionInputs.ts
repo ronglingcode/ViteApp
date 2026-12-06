@@ -25,7 +25,6 @@ export function createExecutionInputs(symbol: string, plan: TradingPlans, market
         initialQuantity: saved.initialQuantity, partialsCount: partialsCount(saved), addCount: addedPartialStack(openTrade, saved.initialQuantity).length,
         tradebookID: saved.submitEntryResult.tradeBookID, stopTightenPhase: saved.stopTightenPhase ?? 'idle',
     }; };
-    const reference = (value: string) => value === 'vwap' ? market.vwap : value === 'premarketHigh' ? market.premarketHigh : value === 'premarketLow' ? market.premarketLow : Number(value) || 0;
     let usedBuyingPower = 0;
     for (const stock of watchlist) usedBuyingPower += Math.abs(account.positions[stock]?.netQuantity ?? 0) * (markets[stock]?.currentPrice ?? 0);
     const lastExitSize = [...trades].reverse().find(trade => trade.exits.length)?.exits.at(-1)?.quantity ?? 0;
@@ -54,8 +53,7 @@ export function createExecutionInputs(symbol: string, plan: TradingPlans, market
             reloadIsLong: netQuantity !== 0 ? isLong : trades.at(-1)?.entries[0]?.isBuy ?? true,
             lastExitSize, crosshairPrice: manual.crosshairPrice ?? 0,
             longState: direction(true), shortState: direction(false), activeBasePlan: state.symbol(symbol).activeBasePlan,
-            isGappedUp: market.openPrice > plan.analysis.gap.pdc, premarketHigh: market.premarketHigh, premarketLow: market.premarketLow,
-            addTargetLong: reference(plan.long.firstTargetToAdd), addTargetShort: reference(plan.short.firstTargetToAdd),
+            premarketHigh: market.premarketHigh, premarketLow: market.premarketLow,
             maxRiskMultipleWithExistingPosition: policy.maxRiskMultipleWithExistingPosition, allowAddIfBelow: policy.allowAddIfBelow,
         },
     };

@@ -18,8 +18,8 @@ async function capture(name, key, edit = () => {}, shift = false, price = 10) {
     context.lowOfDay = 9.5; context.highOfDay = 10.5;
     Object.assign(context, { reloadIsLong: true, lastExitSize: 0, crosshairPrice: 10,
         allowAddIfBelow: 1000, maxRiskMultipleWithExistingPosition: 1.2,
-        activeBasePlan: clone(context.definitions[0].basePlan), addTargetLong: 20, addTargetShort: 1,
-        isGappedUp: true, premarketHigh: 11, premarketLow: 9,
+        activeBasePlan: clone(context.definitions[0].basePlan),
+        premarketHigh: 11, premarketLow: 9,
         longState: { initialQuantity: 1000, partialsCount: 10, addCount: 0, tradebookID: 'RangeBoundBidReversal', stopTightenPhase: 'idle' },
         shortState: { initialQuantity: 1000, partialsCount: 10, addCount: 0, tradebookID: 'RangeBoundOfferReversal', stopTightenPhase: 'idle' } });
     state.pairs = [0, 1, 2, 3].map(index => ({

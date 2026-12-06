@@ -1,7 +1,5 @@
 import * as Models from '../models/models';
-import type * as TradingPlansModels from '../models/tradingPlans/tradingPlansModels'
 import * as Firestore from '../firestore';
-import * as Rules from './rules';
 import { sharesForRisk } from './riskSizing';
 // Dollar risk of one full-size trade.
 export const R = 1000;
@@ -9,7 +7,7 @@ export const R = 1000;
 export const dailyMax = 4 * R;
 // Allow adding when the current position risk is below 1R.
 export const allowAddIfBelow = R;
-// When a heavier position is not allowed, keep the total risk in one direction
+// Keep the total risk in one direction
 // within this multiple by reducing the next entry to a smaller entry method.
 export const maxRiskMultipleWithExistingPosition = 1.2;
 // Entry methods risk either a full size (1R) or a single small partial (0.1R).
@@ -55,17 +53,13 @@ const orOverride = (original: number, override: number) => {
 /**
  * Size multiplier for the next entry: 0 means not allowed, 1 means full size (1R).
  *
- * A heavier position is allowed past the add target. Otherwise the total risk
- * in one direction must stay within maxRiskMultipleWithExistingPosition.
+ * Total risk in one direction must stay within maxRiskMultipleWithExistingPosition.
  * Since entries are either 1R or 0.1R, an existing position blocks another 1R
  * entry, but a 0.1R entry is still allowed while the combined risk stays within the cap.
  * @returns a number between 0 and 1
  */
 export const getRiskMultiplerForNextEntry = (symbol: string, isLong: boolean,
-    entryPrice: number, basePlan: TradingPlansModels.BasePlan, logTags: Models.LogTags) => {
-    if (Rules.isAllowedForHeavierPosition(symbol, isLong, entryPrice)) {
-        return fullEntryRiskMultiple;
-    }
+    logTags: Models.LogTags) => {
     if (!hasRiskFromExistingPositions(symbol, isLong)) {
         return fullEntryRiskMultiple;
     }

@@ -54,7 +54,7 @@ export const checkBasicGlobalEntryRules = (symbol: string, isLong: boolean,
         Firestore.logInfo(`had entries in the same direction, old entries will be cancelled`, logTags);
     }
 
-    let initialSize = liquidityScale * RiskManager.getRiskMultiplerForNextEntry(symbol, isLong, entryPrice, basePlan, logTags);
+    let initialSize = liquidityScale * RiskManager.getRiskMultiplerForNextEntry(symbol, isLong, logTags);
     const decision = evaluateEntryVolumeRules({
         initialSize,
         volumes: Models.getVolumesSinceOpen(symbol).map(volume => volume.value),

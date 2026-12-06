@@ -44,10 +44,6 @@ export function validateTradingPlan(plan: TradingPlans): string {
         const entryError = entryAreasValidationError(direction.entryAreas ?? []);
         if (entryError) return `${symbol} ${side} entryAreas ${entryError}`;
         if (direction.enabled === false) continue;
-        // Live references are valid before history loads; negative values select the automatic gap-based threshold.
-        const target = direction.firstTargetToAdd;
-        const price = Number(target);
-        if (!['vwap', 'premarketHigh', 'premarketLow'].includes(target) && (!Number.isFinite(price) || price === 0)) return `${symbol} missing first target to add`;
         if (!Array.isArray(direction.finalTargets) || direction.finalTargets.length < 2) return `${symbol} need at least 2 final targets`;
         for (const [index, target] of direction.finalTargets.entries()) {
             if (!target.partialCount) return `${symbol} missing partial count for final target[${index}]`;

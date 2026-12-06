@@ -792,21 +792,6 @@ export const hasLevelRetest = (symbol: string, isLong: boolean, level: number) =
     }
 }
 
-export const hasApproachedTargetToAdd = (symbol: string, isLong: boolean) => {
-    let symbolData = Models.getSymbolData(symbol);
-    let maxDayLevel = isLong ? symbolData.highOfDay : symbolData.lowOfDay;
-    let targetToAdd = Models.getFirstTargetToAdd(symbol, isLong);
-    if (targetToAdd <= 0) {
-        return false;
-    }
-    let buffer = Models.getAtr(symbol).average * 0.1; // 10% of ATR buffer
-    if (isLong) {
-        return (maxDayLevel + buffer) >= targetToAdd;
-    } else {
-        return (maxDayLevel - buffer) <= targetToAdd;
-    }
-}
-
 export const getFirstNewHighInFirstFiveMinutes = (symbol: string, isLong: boolean) => {
     let candles = Models.getM1ClosedCandlesSinceOpen(symbol);
     if (candles.length == 0 || candles.length >= 5) {

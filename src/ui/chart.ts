@@ -125,7 +125,6 @@ const createTimeFrameChart = (timeframe: number, htmlElement: HTMLElement, tabIn
         markers: [],
         tradeMarkers: [],
         tradeManagementLevels: [],
-        momentumLevels: [],
         camPivotLevels: [],
         previousDayLevels: [],
     };
@@ -752,7 +751,6 @@ export const updateAccountUIStatusForSymbol = (symbol: string) => {
     window.dispatchEvent(new CustomEvent('tradingscripts:account-ui-symbol-updated', {
         detail: { symbol },
     }));
-    //drawMomentumLevels(widget);
     //AutoTrader.onAccountDataRefresh(symbol);
 };
 const drawPlannedTargets = (symbol: string) => {
@@ -1296,34 +1294,6 @@ export const drawKeyAreas = (widget: Models.ChartWidget, isLong: boolean, areas:
         }
     });
 };
-export const drawMomentumLevels = (widget: Models.ChartWidget) => {
-    let allCharts = Models.getChartsInAllTimeframes(widget.symbol);
-    allCharts.forEach(chart => {
-        for (let i = 0; chart.momentumLevels.length > i; i++) {
-            let l = chart.momentumLevels[i];
-            chart.candleSeries.removePriceLine(l);
-        }
-        chart.momentumLevels = [];
-
-        let longTargetToAdd = Models.getFirstTargetToAdd(widget.symbol, true);
-        if (longTargetToAdd > 0) {
-            let l = createPriceLine(
-                chart.candleSeries, longTargetToAdd,
-                "T1 to add", "green", 1, false, "solid",
-            );
-            chart.momentumLevels.push(l);
-        }
-        let shortTargetToAdd = Models.getFirstTargetToAdd(widget.symbol, false);
-        if (shortTargetToAdd > 0) {
-            let l = createPriceLine(
-                chart.candleSeries, shortTargetToAdd,
-                "T1 to add", "red", 1, false, "solid",
-            );
-            chart.momentumLevels.push(l);
-        }
-    });
-}
-
 export const drawCamPivots = (symbolData: Models.SymbolData, allCharts: Models.TimeFrameChart[], widget: Models.ChartWidget) => {
     allCharts.forEach(chart => {
         // Clear previous cam pivot lines
@@ -1404,7 +1374,6 @@ export const drawKeyLevels = (widget: Models.ChartWidget, keyLevels: TradingPlan
     lastResistance.forEach(price => {
         createPriceLine(widget.candleSeries, price, "last resistance", "red", 2, false, "solid");
     });
-    drawMomentumLevels(widget);
     let symbolData = Models.getSymbolData(widget.symbol);
     let allCharts = Models.getChartsInAllTimeframes(widget.symbol);
     drawCamPivots(symbolData, allCharts, widget);

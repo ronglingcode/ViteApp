@@ -46,7 +46,7 @@ test('actual browser DB uses headless prints, including prints before chart init
         getTypicalPrice: candle => candle.vwap, hasOpenPrice: () => false,
     };
     const chart = Object.fromEntries(['updateUI', 'syncCandlestickVisibility', 'resetPreMarketHighLineSeries', 'resetPreMarketLowLineSeries',
-        'drawMomentumLevels', 'populatePreMarketLineSeries', 'drawIndicatorsForNewlyClosedCandle', 'onPriceHistoryLoaded', 'drawLevelsAfterChartInitialize'].map(key => [key, noop]));
+        'populatePreMarketLineSeries', 'drawIndicatorsForNewlyClosedCandle', 'onPriceHistoryLoaded', 'drawLevelsAfterChartInitialize'].map(key => [key, noop]));
     const db = load('../src/data/db.ts', {
         '../trading/adapters/browserMarket.ts': adapter, '../ui/chart': chart, '../utils/helper': helper,
         '../utils/timeHelper': { roundToTimeFrameBucketTime: date => date, setCurrentMarketTime: noop, getCurrentMarketTime: () => new Date(base), getMarketOpenTimeInLocal: () => new Date(base) },

@@ -379,25 +379,6 @@ export const isNewTradeAfterStopOut = (symbol: string, isLong: boolean): boolean
         return (symbolData.highOfDay > initialStop);
     }
 }
-export const isAllowedForHeavierPosition = (symbol: string, isLong: boolean, entryPrice: number) => {
-    const symbolData = Models.getSymbolData(symbol);
-    const currentVwap = Models.getCurrentVwap(symbol);
-    const isGappedUp = Models.isGappedUp(symbol);
-    let threshold = Models.getFirstTargetToAdd(symbol, isLong);
-
-    if (isLong) {
-        if (threshold < 0) {
-            threshold = isGappedUp ? symbolData.premktHigh : currentVwap;
-        }
-        return entryPrice >= threshold;
-    } else {
-        if (threshold < 0) {
-            threshold = isGappedUp ? currentVwap : symbolData.premktLow;
-        }
-        return entryPrice <= threshold;
-    }
-}
-
 export const checkPullbackRequirement = (symbol: string, isLong: boolean) => {
     const requirement = getPullbackRequirement(symbol, isLong);
     if (requirement == "none") {

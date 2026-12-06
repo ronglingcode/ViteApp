@@ -51,13 +51,12 @@ store('bad core count rejected', saved, [['updateCorePlan', 'AAPL', true, 14, 8]
 store('core target wrong direction rejected', saved, [['updateCorePlan', 'AAPL', true, 9, 2]]);
 const dailyBasePlan = { ...entry.basePlan }; delete dailyBasePlan.planConfigs;
 const finalTargets = [{ partialCount: 5, rrr: 1, level: 0, atr: 0, text: 'first' }, { partialCount: 5, rrr: 2, level: 0, atr: 0, text: 'second' }];
-const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 } }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, firstTargetToAdd: 'vwap', finalTargets, gapAndGoPlan: { ...dailyBasePlan, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
-add('valid plan with live add target before history loads', 'config', 'validateTradingPlan', [plan]);
+const plan = { symbol: 'AAPL', corePlan: 'A specific momentum plan with support, risk, invalidation and follow-through rules.', analysis: { gap: { pdc: 10 } }, atr: { average: 1 }, vwapCorrection: { volumeSum: 0, tradingSum: 0 }, marketCapInMillions: 10000, long: { enabled: true, finalTargets, gapAndGoPlan: { ...dailyBasePlan, recentPullback: 10 } }, short: { enabled: false, finalTargets: [] } };
+add('valid plan without an add-price threshold', 'config', 'validateTradingPlan', [plan]);
 const legacyDaily = structuredClone(plan); legacyDaily.long.gapAndGoPlan.planConfigs = { sizingCount: 2 };
 assert.equal(Config.createTradebookDefinitions(legacyDaily)[0].basePlan.planConfigs, undefined);
 assert.equal(legacyDaily.long.gapAndGoPlan.planConfigs.sizingCount, 2);
-const automaticLongPlan = { ...plan, long: { ...plan.long, firstTargetToAdd: '-1' } };
-const automaticShortPlan = { ...plan, symbol: 'PCVX', long: { ...plan.long, enabled: false }, short: { enabled: true, firstTargetToAdd: '-1', finalTargets, gapAndCrapPlan: { ...dailyBasePlan, earnings: true } } };
+const shortOnlyPlan = { ...plan, symbol: 'PCVX', long: { ...plan.long, enabled: false }, short: { enabled: true, finalTargets, gapAndCrapPlan: { ...dailyBasePlan, earnings: true } } };
 add('missing core thesis', 'config', 'validateTradingPlan', [{ ...plan, corePlan: 'short' }]);
 add('missing analysis', 'config', 'validateTradingPlan', [{ ...plan, analysis: {} }]);
 add('missing atr', 'config', 'validateTradingPlan', [{ ...plan, atr: {} }]);
@@ -74,7 +73,7 @@ add('disabled directions do not construct range entries', 'config', 'createTrade
 add('range reversal needs no support or resistance bounds', 'config', 'validateTradingPlan', [{ ...plan, rangeBoundReversalPlan: range }]);
 assert.equal(Config.createTradebookDefinitions({ ...plan, long: { ...plan.long, enabled: false }, rangeBoundReversalPlan: range }).length, 0);
 add('stock selections config', 'config', 'readTradingConfig', [{ plans: [plan], stockSelections: ['AAPL'], activeProfileName: 'schwab' }]);
-const secondPlan = { ...automaticShortPlan, symbol: 'TSLA' };
+const secondPlan = { ...shortOnlyPlan, symbol: 'TSLA' };
 const twoStockConfig = { plans: [plan, secondPlan], stockSelections: ['AAPL', 'TSLA'], activeProfileName: 'schwab' };
 assert.deepEqual(add('two selected stocks config', 'config', 'readTradingConfig', [twoStockConfig]).symbols, ['AAPL', 'TSLA']);
 const fourStockSymbols = ['AAPL', 'TSLA', 'MSFT', 'AMD'];
@@ -104,7 +103,7 @@ const longInputs = inputs('local execution inputs long with captured sizing and 
 assert.equal(longInputs.entryContext.longState.partialsCount, 5);
 assert.equal(longInputs.entryContext.availableBuyingPower, 97500 - 90 * 11);
 assert.equal(longInputs.pairs[0].parentOrderID, 'two'); assert.equal(longInputs.pairs[0].originalPartial, 3);
-assert.deepEqual(longInputs.entryContext.volumes, [2000]); assert.equal(longInputs.entryContext.addTargetLong, 10.5);
+assert.deepEqual(longInputs.entryContext.volumes, [2000]);
 inputs('local execution inputs short ordered limits descending', -90, { ...saved, stateBySymbol: { AAPL: { ...saved.stateBySymbol.AAPL, breakoutTradeStateForShort: State.acceptedBreakout({ ...entry, isLong: false, stopOutPrice: 11 }, base) } } });
 inputs('local execution inputs flat reload direction', 0, null);
 inputs('single large exit disables split partials', 100, { ...saved, stateBySymbol: { AAPL: { ...saved.stateBySymbol.AAPL, breakoutTradeStateForLong: State.acceptedBreakout({ ...entry, submitEntryResult: { ...entry.submitEntryResult, isSingleOrder: true, totalQuantity: 10 } }, base) } } }, { account: { exitPairs: { AAPL: [{ STOP: { orderID: 'large', quantity: 100, price: 9 } }] } } });
@@ -167,15 +166,7 @@ const closedView = { type: 'market_ready', symbol: 'AAPL', timestamp: base + 900
 const seeded = add('VWAP seeds only closed history points', 'views', 'nativeViews', [closedView]).filter(message => message.type === 'vwap_update');
 assert.deepEqual(seeded.map(message => message.vwap), [10, 11]); assert.deepEqual(seeded.map(message => message.effectiveTimeMs), [base, base + 60000]);
 assert.deepEqual(add('VWAP partial minute has no closed point', 'views', 'nativeViews', [{ type: 'market_update', symbol: 'AAPL', timestamp: base, market: { vwap: 12 } }]), []);
-assert.equal(add('negative long add target selects automatic threshold', 'config', 'validateTradingPlan', [automaticLongPlan]), '');
-assert.equal(add('negative short add target selects automatic threshold', 'config', 'validateTradingPlan', [automaticShortPlan]), '');
-add('selected short plan with automatic add target loads', 'config', 'readTradingConfig', [{ plans: [automaticShortPlan], stockSelections: ['PCVX'], activeProfileName: 'schwab' }]);
-for (const target of ['0', '', 'invalid', 'NaN', 'Infinity', '-Infinity', undefined]) {
-    const invalid = { ...plan, long: { ...plan.long, firstTargetToAdd: target } };
-    assert.equal(add('invalid add target ' + String(target), 'config', 'validateTradingPlan', [invalid]), 'AAPL missing first target to add');
-}
-assert.equal(inputs('automatic long add threshold preserved in execution inputs', 90, saved, { plan: automaticLongPlan }).entryContext.addTargetLong, -1);
-assert.equal(inputs('automatic short add threshold preserved in execution inputs', -90, saved, { plan: automaticShortPlan }).entryContext.addTargetShort, -1);
+add('selected short plan loads without an add threshold', 'config', 'readTradingConfig', [{ plans: [shortOnlyPlan], stockSelections: ['PCVX'], activeProfileName: 'schwab' }]);
 for (const [name, args] of [
     ['long uses current price and day low', [103, 10, 9, 11, 10]],
     ['short uses current price and day high', [-53, 10, 9, 11, 10]],

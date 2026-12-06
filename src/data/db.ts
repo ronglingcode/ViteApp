@@ -468,7 +468,6 @@ const updateFromTimeSaleCore = (timesale: Models.TimeSale): TimeSaleApplyMeta | 
     if (previousPremarketHigh !== symbolData.premktHigh || previousPremarketLow !== symbolData.premktLow) {
         if (previousPremarketHigh !== symbolData.premktHigh) Chart.resetPreMarketHighLineSeries(widget);
         if (previousPremarketLow !== symbolData.premktLow) Chart.resetPreMarketLowLineSeries(widget);
-        Chart.drawMomentumLevels(widget);
         window.dispatchEvent(new CustomEvent('tradingscripts:bookmap-market-levels-updated', { detail: { symbol } }));
     }
     // Forward the updated trade price/day range immediately, before chart work or account polling.

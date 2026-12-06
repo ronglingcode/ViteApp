@@ -169,3 +169,31 @@ test('volume sizing needs no price levels and preserves the thin-volume reductio
     assert.match(thin.messages[0], /minimum volume/);
     assert.equal(evaluateEntryVolumeRules({ initialSize: 0.4, volumes: [] }).multiplier, 0.4);
 });
+
+test('same-direction entry sizing always uses the remaining risk budget', () => {
+    const compiled = ts.transpileModule(readFileSync(new URL('../algorithms/riskManager.ts', import.meta.url), 'utf8'),
+        { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } });
+    const risk: any = {};
+    let quantity = 1000, average = 10.6, stop = 9.5;
+    const mocks: Record<string, any> = {
+        '../models/models': {
+            getPositionNetQuantity: () => quantity, getAveragePrice: () => average,
+            getPosition: () => quantity ? { netQuantity: quantity } : undefined,
+            getExitOrdersPairs: () => [{ STOP: { price: stop, quantity: Math.abs(quantity) } }],
+        },
+        '../firestore': { logError: () => {} },
+    };
+    new Function('require', 'exports', compiled.outputText)((id: string) => mocks[id] ?? {}, risk);
+    for (const isLong of [true, false]) {
+        quantity = isLong ? 1000 : -1000; stop = isLong ? 9.5 : 10.5;
+        average = isLong ? 10.6 : 9.4;
+        assert.equal(risk.getRiskMultiplerForNextEntry('AAPL', isLong, {}), 0.1);
+        average = isLong ? 10.71 : 9.29;
+        assert.equal(risk.getRiskMultiplerForNextEntry('AAPL', isLong, {}), 0);
+        assert.equal(risk.getRiskMultiplerForNextEntry('AAPL', !isLong, {}), 1);
+        average = stop;
+        assert.equal(risk.getRiskMultiplerForNextEntry('AAPL', isLong, {}), 1);
+    }
+    quantity = 0;
+    assert.equal(risk.getRiskMultiplerForNextEntry('AAPL', true, {}), 1);
+});
