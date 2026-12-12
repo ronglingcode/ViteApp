@@ -53,8 +53,8 @@ interface BookmapKeyLevel {
 }
 
 interface BookmapKeyZone {
-    low: number;
-    high: number;
+    low?: number;
+    high?: number;
     label?: string;
     color?: string;
 }

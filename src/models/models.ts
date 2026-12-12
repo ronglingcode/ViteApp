@@ -2048,5 +2048,5 @@ export const getRequirementPrice = (symbol: string, isLong: boolean) => {
     const plan = TradingPlans.getTradingPlans(symbol);
     const areas = (isLong ? plan.long : plan.short).entryAreas ?? [];
     if (areas.length === 0) return 0;
-    return isLong ? Math.min(...areas.map(area => area.low)) : Math.max(...areas.map(area => area.high));
+    return isLong ? Math.min(...areas.map(area => area.low ?? 0)) : Math.max(...areas.map(area => area.high ?? Infinity));
 }

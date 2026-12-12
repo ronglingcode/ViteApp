@@ -41,9 +41,9 @@ export function validateTradingPlan(plan: TradingPlans): string {
     if (!Number.isFinite(plan.atr?.average) || !(plan.atr?.average > 0)) return `${symbol} missing atr`;
     for (const side of ['long', 'short']) {
         const direction = raw[side]; if (!direction) return `${symbol} missing ${side} plan`;
+        if (direction.enabled === false) continue;
         const entryError = entryAreasValidationError(direction.entryAreas ?? []);
         if (entryError) return `${symbol} ${side} entryAreas ${entryError}`;
-        if (direction.enabled === false) continue;
         const targetError = finalTargetsValidationError(direction.finalTargets);
         if (targetError) return `${symbol} ${side} ${targetError}`;
         let hasTradebook = !!plan.rangeBoundReversalPlan;

@@ -49,11 +49,10 @@ export interface VwapCorrection {
 }
 
 
-/** Inclusive manual entry interval. Use a very small/large bound for an open end. */
-export interface EntryArea {
-    low: number,
-    high: number,
-}
+/** Inclusive manual interval. Omit either bound for an open end; at least one is required. */
+export type EntryArea =
+    | { low: number; high?: number }
+    | { low?: number; high: number };
 
 export interface SingleDirectionPlans {
     enabled: boolean,
@@ -61,7 +60,7 @@ export interface SingleDirectionPlans {
      * Allowed entry prices for this direction in both trading bots. Any one area may match.
      * Required; initialize to []. Empty lists block all entries in this direction.
      * Configured areas replace setup support/resistance entry boundaries.
-     * Bounds must be finite numbers; low <= high. No midpoint is calculated.
+     * At least one bound is required; provided bounds must be finite and low <= high. No midpoint is calculated.
      */
     entryAreas: EntryArea[],
     /** Zero or more explicit price targets. The sum of partialCount may not exceed ten. */
