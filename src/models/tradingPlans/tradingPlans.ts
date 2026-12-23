@@ -166,11 +166,11 @@ export const calculateTargets = (symbol: string, isLong: boolean) => {
     let breakoutTradeState = TradingState.getBreakoutTradeState(symbol, isLong);
     let topPlan = getTradingPlans(symbol);
     let directionalPlan = isLong ? topPlan.long : topPlan.short;
-    let finalTargets = directionalPlan.finalTargets;
+    let structuralTargets = directionalPlan.structuralTargets;
     let atr = Models.getAtr(symbol).average;
     let symbolData = Models.getSymbolData(symbol);
     let result: TradingPlansModels.SingleExitTarget[] = [];
-    finalTargets.forEach(target => {
+    structuralTargets.forEach(target => {
         let targetPrice = Models.getLevelFromSingleExitTarget(symbolData, isLong, target, atr, breakoutTradeState.entryPrice, breakoutTradeState.stopLossPrice);
         result.push({
             level: targetPrice,

@@ -3,7 +3,7 @@ import * as TradingState from '../models/tradingState';
 import * as TradingPlans from '../models/tradingPlans/tradingPlans';
 import { marketTime } from '../trading/core/marketdata/marketClock.ts';
 import { projectTargetCommitment, allowsTargetChange, type TargetCapture } from '../trading/core/controllers/targetCommitment.ts';
-import { allocateTargetPartials, type TargetPriceChange } from '../trading/core/controllers/targetPartials.ts';
+import { allocateTargetPartials, structuralTargetsValidationError, type TargetPriceChange } from '../trading/core/controllers/targetPartials.ts';
 
 let history: Record<string, any>[] = [];
 export function observeTargetOrders(orders: Record<string, any>[], account: Models.BrokerAccount) {
@@ -24,7 +24,12 @@ export function observeTargetOrders(orders: Record<string, any>[], account: Mode
 
 export function targetRows(symbol: string, isLong: boolean) {
     const config = TradingPlans.getTradingPlansWithoutDefault(symbol);
-    return (isLong ? config?.long : config?.short)?.finalTargets ?? [];
+    const direction = isLong ? config?.long : config?.short;
+    if (direction && direction.enabled !== false) {
+        const error = structuralTargetsValidationError(direction.structuralTargets);
+        if (error) throw new Error(`${symbol} ${isLong ? 'long' : 'short'} ${error}`);
+    }
+    return direction?.structuralTargets ?? [];
 }
 
 const lockField = (isLong: boolean) => isLong ? 'targetOverrideLong' : 'targetOverrideShort';

@@ -54,7 +54,7 @@ This document describes the tradebooks that the current factory can create. `src
 
 ## Shared entry and risk behavior
 
-- The core configuration validator requires a valid gap reference, ATR settings, both direction plans, final targets, and at least one configured tradebook reason for each enabled direction. A disabled direction does not create its gap definitions.
+- The core configuration validator requires a valid gap reference, ATR settings, both direction plans, structuralTargets, and at least one configured tradebook reason for each enabled direction. A disabled direction does not create its gap definitions.
 - Every active Bookmap tradebook calls `EntryRulesChecker.checkBasicGlobalEntryRules(...)` before submitting orders. That gate covers daily loss, liquidity, timing, watchlist, no-trade-zone, tradable-area, and related global checks.
 - The entry method determines both the risk multiplier and the exit-pair count. The current default methods are `1 R` and `0.1 R`.
 - `BookmapWallReversal` validates the configured support or resistance area before checking VWAP alignment and submitting the entry. Its entry area is normalized by the factory for range-bound plans.

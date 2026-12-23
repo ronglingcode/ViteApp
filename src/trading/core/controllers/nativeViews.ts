@@ -29,7 +29,7 @@ export function plannedTargetLevels(plan: StateObject | undefined): { price: num
     for (const side of ['long', 'short']) {
         const direction = plan?.[side];
         if (!direction?.enabled) continue;
-        for (const target of direction.finalTargets ?? []) {
+        for (const target of direction.structuralTargets ?? []) {
             const price = target.level;
             if (!Number.isFinite(price) || price <= 0) continue;
             const label = `${side === 'long' ? 'Long' : 'Short'} target${target.text?.trim() ? ': ' + target.text.trim() : ''}`;

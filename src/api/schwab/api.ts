@@ -257,7 +257,7 @@ function checkTargetMutation(order: any, oldOrder: string, options: TargetMutati
         TargetExits.requireTargetEntry(symbol, isLong);
         const net = Models.getPositionNetQuantity(symbol);
         if (!options.capture && (!net || (net > 0) !== isLong) && TargetExits.targetRows(symbol, isLong).length) {
-            throw new Error('Use the planned bracket entry to reserve final target exits');
+            throw new Error('Use the planned bracket entry to reserve structuralTargets exits');
         }
     } else if (!options.safetyClose && TargetExits.targetPolicy(symbol).active) {
         const pair = Models.getExitPairs(symbol).find(candidate => candidate.LIMIT?.orderID === oldOrder || candidate.STOP?.orderID === oldOrder);

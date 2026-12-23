@@ -4,6 +4,8 @@ import test from 'node:test';
 import ts from 'typescript';
 import * as Commitment from '../trading/core/controllers/targetCommitment.ts';
 import * as Partials from '../trading/core/controllers/targetPartials.ts';
+import { validateTradingPlan } from '../trading/core/configuration/tradingConfig.ts';
+import type { TradingPlans } from '../models/tradingPlans/tradingPlansModels.ts';
 import * as Clock from '../trading/core/marketdata/marketClock.ts';
 import { createBracketedEquityEntry } from '../api/schwab/entryOrderFactory.ts';
 
@@ -13,6 +15,20 @@ function load(path: string, mocks: Record<string, any>) {
     new Function('require', 'exports', compiled.outputText)((id: string) => mocks[id] ?? {}, result);
     return result;
 }
+
+test('enabled directions reject the old target key', () => {
+    const direction = { enabled: true, finalTargets: [{ level: 110, partialCount: 2 }] };
+    const plan = { symbol: 'AMD', analysis: { gap: { pdc: 100 } }, atr: { average: 2 },
+        long: direction, short: { enabled: false }, rangeBoundReversalPlan: {} };
+    assert.equal(validateTradingPlan(plan as unknown as TradingPlans), 'AMD long structuralTargets must be a list');
+    assert.equal(validateTradingPlan({ ...plan, long: { enabled: false }, short: direction } as unknown as TradingPlans),
+        'AMD short structuralTargets must be a list');
+    const target = load('../controllers/targetExits.ts', {
+        '../models/tradingPlans/tradingPlans': { getTradingPlansWithoutDefault: () => plan },
+        '../trading/core/controllers/targetPartials.ts': Partials,
+    });
+    assert.throws(() => target.targetRows('AMD', true), /AMD long structuralTargets must be a list/);
+});
 
 test('browser entry, broker fill policy, T/G and Override use one original lot and recorded requests', async () => {
     const rows = [{ level: 110, partialCount: 1 }, { level: 120, partialCount: 1 }];
@@ -25,7 +41,7 @@ test('browser entry, broker fill policy, T/G and Override use one original lot a
     const store = { getSymbolState: () => symbolState, getBreakoutTradeState: () => breakout, update: () => { saved = structuredClone(symbolState); } };
     const target = load('../controllers/targetExits.ts', {
         '../models/models': model, '../models/tradingState': store,
-        '../models/tradingPlans/tradingPlans': { getTradingPlansWithoutDefault: () => ({ long: { finalTargets: rows }, short: { finalTargets: [] } }) },
+        '../models/tradingPlans/tradingPlans': { getTradingPlansWithoutDefault: () => ({ long: { structuralTargets: rows }, short: { structuralTargets: [] } }) },
         '../trading/core/marketdata/marketClock.ts': Clock,
         '../trading/core/controllers/targetCommitment.ts': Commitment, '../trading/core/controllers/targetPartials.ts': Partials,
     });

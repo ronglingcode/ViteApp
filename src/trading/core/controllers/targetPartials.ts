@@ -6,14 +6,14 @@ export interface TargetRow { level: number; partialCount: number }
 export interface TargetPartial { quantity: number; target: number; stop: number; rowIndex?: number }
 export interface OriginalExitFill { executionId: string; price: number; quantity: number; lot: 'original' | 'add' | 'unknown' }
 
-export function finalTargetsValidationError(value: unknown): string {
-    if (!Array.isArray(value)) return 'finalTargets must be a list';
+export function structuralTargetsValidationError(value: unknown): string {
+    if (!Array.isArray(value)) return 'structuralTargets must be a list';
     let count = 0;
     for (const [index, row] of value.entries()) {
-        if (!row || !Number.isInteger(row.partialCount) || row.partialCount < 1) return `finalTargets[${index}] needs a positive integer partialCount`;
-        if (!Number.isFinite(row.level) || row.level <= 0) return `finalTargets[${index}] needs a positive level`;
+        if (!row || !Number.isInteger(row.partialCount) || row.partialCount < 1) return `structuralTargets[${index}] needs a positive integer partialCount`;
+        if (!Number.isFinite(row.level) || row.level <= 0) return `structuralTargets[${index}] needs a positive level`;
         count += row.partialCount;
-        if (count > ORIGINAL_PARTIALS) return 'finalTargets reserve more than ten partials';
+        if (count > ORIGINAL_PARTIALS) return 'structuralTargets reserve more than ten partials';
     }
     return '';
 }
@@ -29,7 +29,7 @@ export function completionPrice(entry: number, target: number, isLong: boolean):
 /** Allocate only the original lot. Later lots keep the existing momentum sizing and stop. */
 export function allocateTargetPartials(rows: readonly TargetRow[], quantity: number, entry: number, stop: number,
     isLong: boolean, momentumTargets: readonly number[]): TargetPartial[] {
-    const error = finalTargetsValidationError(rows);
+    const error = structuralTargetsValidationError(rows);
     if (error) throw new Error(error);
     if (!Number.isSafeInteger(quantity) || quantity < ORIGINAL_PARTIALS) throw new Error('Entry needs enough shares for ten partials');
     if (![entry, stop].every(price => Number.isFinite(price) && price > 0) || (isLong ? stop >= entry : stop <= entry)) {

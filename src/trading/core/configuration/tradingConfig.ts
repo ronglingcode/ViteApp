@@ -1,5 +1,5 @@
 import { entryAreasValidationError } from './entryAreas.ts';
-import { finalTargetsValidationError } from '../controllers/targetPartials.ts';
+import { structuralTargetsValidationError } from '../controllers/targetPartials.ts';
 import type { TradingPlans, BasePlan } from '../../../models/tradingPlans/tradingPlansModels';
 
 export const maxTradableStocksCount = 4;
@@ -44,7 +44,7 @@ export function validateTradingPlan(plan: TradingPlans): string {
         if (direction.enabled === false) continue;
         const entryError = entryAreasValidationError(direction.entryAreas ?? []);
         if (entryError) return `${symbol} ${side} entryAreas ${entryError}`;
-        const targetError = finalTargetsValidationError(direction.finalTargets);
+        const targetError = structuralTargetsValidationError(direction.structuralTargets);
         if (targetError) return `${symbol} ${side} ${targetError}`;
         let hasTradebook = !!plan.rangeBoundReversalPlan;
         for (const [name, fields] of Object.entries(reasons)) if (direction[name]) {
